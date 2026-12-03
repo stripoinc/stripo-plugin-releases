@@ -1,8 +1,8 @@
 {
   "package": "1.0.0",
-  "axeCore": "4.14.0",
+  "axeCore": "4.14.1",
   "rules": "1",
   "schema": "1",
-  "buildHash": "3f8111a4af68b06b93a9e0bcce58e3ec48c37f74b34e56cea9721d41cc58b7f8",
-  "sha256": "80d71ef215ec0840358c971e797c6d1188c78d710fb986ca15fd2f4306cdf03b"
+  "buildHash": "cf7074f4740932b8c44729e82a8cf1de38edba79d52671aa16b225249ceb66af",
+  "sha256": "eb062aa2dedb443d9bff9286a4fcab8abf5656a8f104ed1f961188bf1a4aa2f7"
 }

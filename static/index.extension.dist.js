@@ -2091,7 +2091,7 @@ class AmpDataServiceWidgetBlock extends Block$1 {
 const ampDataServiceWidget = new ExtensionBuilder$1().addControl(AmpDataServiceWidgetControl).withSettingsPanelRegistry(AmpDataServiceWidgetPanelRegistry).addBlock(AmpDataServiceWidgetBlock).build();
 const IMAGE_BLOCK_ID = "atomic-block-image-alias-extension";
 const TEXT_BLOCK_ID$1 = "atomic-block-text-alias-extension";
-let PanelRegistry$Q = class PanelRegistry extends SettingsPanelRegistry$1 {
+let PanelRegistry$R = class PanelRegistry extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[IMAGE_BLOCK_ID] = [
       new SettingsPanelTab$1(SettingsTab.SETTINGS, [BuiltInControlTypes.BLOCK_IMAGE.IMAGE])
@@ -2139,7 +2139,7 @@ class AtomicBlockTextAlias extends Block$1 {
     return `<${BlockType.BLOCK_TEXT} class="product-name" align="center"><h1>Hello world!</h1></${BlockType.BLOCK_TEXT}>`;
   }
 }
-const atomicBlockAlias = new ExtensionBuilder$1().addBlock(AtomicBlockImageAlias).withSettingsPanelRegistry(PanelRegistry$Q).addBlock(AtomicBlockTextAlias).build();
+const atomicBlockAlias = new ExtensionBuilder$1().addBlock(AtomicBlockImageAlias).withSettingsPanelRegistry(PanelRegistry$R).addBlock(AtomicBlockTextAlias).build();
 const BLOCK_ID$r = "structure-wth-ondocumentChange-hook";
 const CONTROL_ID$g = "structure-wth-ondocumentChange-hook-control";
 let StructureExtensionControl$1 = class StructureExtensionControl extends StructureMarginsBuiltInControl {
@@ -2205,7 +2205,7 @@ let StructureExtensionBlock$1 = class StructureExtensionBlock extends Block$1 {
     return BlockCompositionType.STRUCTURE;
   }
 };
-let PanelRegistry$P = class PanelRegistry2 extends SettingsPanelRegistry$1 {
+let PanelRegistry$Q = class PanelRegistry2 extends SettingsPanelRegistry$1 {
   registerBlockControls(_blockControlsMap) {
     _blockControlsMap[BLOCK_ID$r] = [
       new SettingsPanelTab$1("Settings", [
@@ -2214,7 +2214,7 @@ let PanelRegistry$P = class PanelRegistry2 extends SettingsPanelRegistry$1 {
     ];
   }
 };
-const blockWithDocumentChangedHook = new ExtensionBuilder$1().addBlock(StructureExtensionBlock$1).addControl(StructureExtensionControl$1).withSettingsPanelRegistry(PanelRegistry$P).build();
+const blockWithDocumentChangedHook = new ExtensionBuilder$1().addBlock(StructureExtensionBlock$1).addControl(StructureExtensionControl$1).withSettingsPanelRegistry(PanelRegistry$Q).build();
 const VISIBLE_ICON_SRC = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCI+PC9zdmc+";
 const HIDDEN_ICON_SRC = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMSIgaGVpZ2h0PSIxMSI+PC9zdmc+";
 const VISIBLE_BLOCK_ID = "blocks-panel-legacy-visible";
@@ -5107,7 +5107,7 @@ let ContainersColumn$1 = class ContainersColumn extends BaseBlockExtension$3 {
 const containerLayouts = new ExtensionBuilder$1().addBlock(SingleContainer$1).addBlock(ContainersRow$1).addBlock(ContainersRow2$1).addBlock(ContainersRow3).addBlock(ContainersColumn$1).build();
 const BLOCK_ID$o = "test-block-extension";
 const CONTROL_ID$f = "CONTROL_ID1";
-let PanelRegistry$O = class PanelRegistry3 extends SettingsPanelRegistry$1 {
+let PanelRegistry$P = class PanelRegistry3 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BLOCK_ID$o] = [new SettingsPanelTab$1(SettingsTab.SETTINGS, [CONTROL_ID$f])];
   }
@@ -5163,7 +5163,7 @@ class BlockExtensionCustomBlockBasic extends Block$1 {
     modifier.setAttribute("data-copied", "true");
   }
 }
-const customBlockBasic = new ExtensionBuilder$1().addControl(BlockControl).withSettingsPanelRegistry(PanelRegistry$O).addBlock(BlockExtensionCustomBlockBasic).build();
+const customBlockBasic = new ExtensionBuilder$1().addControl(BlockControl).withSettingsPanelRegistry(PanelRegistry$P).addBlock(BlockExtensionCustomBlockBasic).build();
 const BLOCK_ID$n = "test-context-action-block-extension";
 const CONTEXT_ACTION_ID$1 = "test-block-context-action";
 class BlockExtensionCustomBlockWithCustomContextAction extends Block$1 {
@@ -5283,7 +5283,7 @@ let CustomBlock$1 = class CustomBlock extends Block$1 {
         `;
   }
 };
-let PanelRegistry$N = class PanelRegistry4 extends SettingsPanelRegistry$1 {
+let PanelRegistry$O = class PanelRegistry4 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[TEST_STRUCTURE_ID] = [
       new SettingsPanelTab$1(
@@ -5344,7 +5344,7 @@ class CardOrientationControl extends Control$1 {
     });
   }
 }
-const extensionCustomBlockMultiRowModifier = new ExtensionBuilder$1().withSettingsPanelRegistry(PanelRegistry$N).addBlock(CustomBlock$1).addControl(CardOrientationControl).build();
+const extensionCustomBlockMultiRowModifier = new ExtensionBuilder$1().withSettingsPanelRegistry(PanelRegistry$O).addBlock(CustomBlock$1).addControl(CardOrientationControl).build();
 const BLOCK_ID$l = "custom-nested-blocks-extension";
 class CustomNestedBlocksExtension extends Block$1 {
   getId() {
@@ -5527,7 +5527,7 @@ let ExtendedTextColorControl$1 = class ExtendedTextColorControl extends TextColo
     };
   }
 };
-let PanelRegistry$M = class PanelRegistry5 extends SettingsPanelRegistry$1 {
+let PanelRegistry$N = class PanelRegistry5 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[STRUCTURE_ID$4] = [
       new SettingsPanelTab$1(
@@ -5562,7 +5562,7 @@ let TextFixedHeightControl$2 = class TextFixedHeightControl extends TextFixedHei
     };
   }
 };
-const customRendererControls = new ExtensionBuilder$1().addBlock(CustomRendererStructureExtension$2).addBlock(CustomRendererImageBlockExtension).addControl(ExtendedImageSizeControl$1).addControl(ExtendedFontFamilyControl).addControl(TextFixedHeightControl$2).addControl(ExtendedTextColorControl$1).withSettingsPanelRegistry(PanelRegistry$M).build();
+const customRendererControls = new ExtensionBuilder$1().addBlock(CustomRendererStructureExtension$2).addBlock(CustomRendererImageBlockExtension).addControl(ExtendedImageSizeControl$1).addControl(ExtendedFontFamilyControl).addControl(TextFixedHeightControl$2).addControl(ExtendedTextColorControl$1).withSettingsPanelRegistry(PanelRegistry$N).build();
 const STRUCTURE_ID$3 = "custom-renderer-structure";
 const TEXT_BLOCK_ID = "custom-renderer-text-block";
 let CustomRendererStructureExtension$1 = class CustomRendererStructureExtension2 extends Block$1 {
@@ -5929,7 +5929,7 @@ class StructureExtensionBlock2 extends Block$1 {
     return BlockCompositionType.STRUCTURE;
   }
 }
-let PanelRegistry$L = class PanelRegistry6 extends SettingsPanelRegistry$1 {
+let PanelRegistry$M = class PanelRegistry6 extends SettingsPanelRegistry$1 {
   registerBlockControls(_blockControlsMap) {
     _blockControlsMap[BLOCK_ID$i] = [
       new SettingsPanelTab$1("Settings", [
@@ -5938,7 +5938,7 @@ let PanelRegistry$L = class PanelRegistry6 extends SettingsPanelRegistry$1 {
     ];
   }
 };
-const blockWithHtmlSettingsPanelName = new ExtensionBuilder$1().addBlock(StructureExtensionBlock2).addControl(StructureExtensionControl2).withSettingsPanelRegistry(PanelRegistry$L).withLocalization({
+const blockWithHtmlSettingsPanelName = new ExtensionBuilder$1().addBlock(StructureExtensionBlock2).addControl(StructureExtensionControl2).withSettingsPanelRegistry(PanelRegistry$M).withLocalization({
   "en": {
     "CUSTOM STRUCTURE": "EN CUSTOM STRUCTURE"
   },
@@ -6273,7 +6273,7 @@ class SelectProductItemsControl extends Control$1 {
     this.node = node;
   }
 }
-let PanelRegistry$K = class PanelRegistry7 extends SettingsPanelRegistry$1 {
+let PanelRegistry$L = class PanelRegistry7 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[PRODUCT_BLOCK_ID] = [
       new SettingsPanelTab$1(
@@ -6285,7 +6285,7 @@ let PanelRegistry$K = class PanelRegistry7 extends SettingsPanelRegistry$1 {
     ];
   }
 };
-const extensionMultirowModifierBlock = new ExtensionBuilder$1().addBlock(ProductBlock).addControl(SelectProductItemsControl).withSettingsPanelRegistry(PanelRegistry$K).build();
+const extensionMultirowModifierBlock = new ExtensionBuilder$1().addBlock(ProductBlock).addControl(SelectProductItemsControl).withSettingsPanelRegistry(PanelRegistry$L).build();
 const BLOCK_ID$f = "multi-row-root-attributes";
 const CONTROL_ID$d = "multi-row-root-attributes-layout";
 const ORIENTATION_FIELD = "multiRowRootAttributesOrientation";
@@ -7036,7 +7036,7 @@ class ExtensionControl extends Control$1 {
     });
   }
 }
-let PanelRegistry$J = class PanelRegistry8 extends SettingsPanelRegistry$1 {
+let PanelRegistry$K = class PanelRegistry8 extends SettingsPanelRegistry$1 {
   registerBlockControls(_blockControlsMap) {
     _blockControlsMap[BLOCK_ID$a] = [
       new SettingsPanelTab$1("Settings", [
@@ -7045,7 +7045,7 @@ let PanelRegistry$J = class PanelRegistry8 extends SettingsPanelRegistry$1 {
     ];
   }
 };
-const blockNamesExtension = new ExtensionBuilder$1().addBlock(ExtendedBlock).addBlock(ExtensionContainer).addControl(ExtensionControl).withSettingsPanelRegistry(PanelRegistry$J).build();
+const blockNamesExtension = new ExtensionBuilder$1().addBlock(ExtendedBlock).addBlock(ExtensionContainer).addControl(ExtensionControl).withSettingsPanelRegistry(PanelRegistry$K).build();
 const CUSTOM_BLOCK_ID = "custom-markup-block";
 const BUTTON_ALIGN_CONTROL_ID$1 = "buttonAlignBuiltInControl";
 let ButtonAlignControl$1 = class ButtonAlignControl extends ButtonAlignBuiltInControl {
@@ -7399,7 +7399,7 @@ const TEXT_COLOR_COMPUTED = "textColorComputed";
 const FONT_FAMILY_ATTR = "fontFamilyAttr";
 const CONTAINER = "container-extension";
 const CONTAINER_WITH_CUSTOM_RENDERER = "container-with-custom-renderer-extension";
-let PanelRegistry$I = class PanelRegistry9 extends SettingsPanelRegistry$1 {
+let PanelRegistry$J = class PanelRegistry9 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[CONTAINER] = [
       new SettingsPanelTab$1(SettingsTab.SETTINGS, [TEXT_COLOR_ATTR, TEXT_COLOR_COMPUTED, FONT_FAMILY_ATTR])
@@ -7504,7 +7504,7 @@ let CustomRenderer$1 = class CustomRenderer4 extends BlockRenderer {
     return "<h1>Custom renderer content</h1>";
   }
 };
-const controlStyleReading = new ExtensionBuilder$1().addBlock(ContainerExtension$1).addBlock(ContainerWithCustomRendererExtension).addControl(TextColorAttrControl).addControl(TextColorComputedControl).addControl(FontFamilyControl).withSettingsPanelRegistry(PanelRegistry$I).build();
+const controlStyleReading = new ExtensionBuilder$1().addBlock(ContainerExtension$1).addBlock(ContainerWithCustomRendererExtension).addControl(TextColorAttrControl).addControl(TextColorComputedControl).addControl(FontFamilyControl).withSettingsPanelRegistry(PanelRegistry$J).build();
 const ID$U = "unresolved-button-link-repro";
 class UnresolvedButtonLinkReproBlock extends Block$1 {
   getId() {
@@ -8024,7 +8024,7 @@ class ExtendedButtonAlignControl extends ButtonAlignBuiltInControl {
 }
 const buttonAlignControlExtension = new ExtensionBuilder$1().addControl(ExtendedButtonAlignControl).withSettingsPanelRegistry(ButonPanelRegistry$3).build();
 const ID$R = "extendedButtonBackground";
-let PanelRegistry$H = class PanelRegistry10 extends SettingsPanelRegistry$1 {
+let PanelRegistry$I = class PanelRegistry10 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_BUTTON][0].addControl(ID$R, 0);
   }
@@ -8042,9 +8042,9 @@ class ExtendedButtonBackgroundControl extends ButtonBackgroundColorBuiltInContro
     return this.api.getDocumentModifier().modifyHtml(block).setClass("custom-background-applied");
   }
 }
-const extensionButtonBackgroundControl = new ExtensionBuilder$1().addControl(ExtendedButtonBackgroundControl).withSettingsPanelRegistry(PanelRegistry$H).build();
+const extensionButtonBackgroundControl = new ExtensionBuilder$1().addControl(ExtendedButtonBackgroundControl).withSettingsPanelRegistry(PanelRegistry$I).build();
 const ID$Q = "extendedButtonBorder";
-let PanelRegistry$G = class PanelRegistry11 extends SettingsPanelRegistry$1 {
+let PanelRegistry$H = class PanelRegistry11 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_BUTTON] = [
       new SettingsPanelTab$1(SettingsTab.STYLES, [ID$Q])
@@ -8068,7 +8068,7 @@ class ExtendedButtonBorderControl extends ButtonBorderBuiltInControl {
     return this.api.getDocumentModifier().modifyHtml(block).setClass("custom-button-border-applied");
   }
 }
-const buttonBorderControlExtension = new ExtensionBuilder$1().withSettingsPanelRegistry(PanelRegistry$G).addControl(ExtendedButtonBorderControl).build();
+const buttonBorderControlExtension = new ExtensionBuilder$1().withSettingsPanelRegistry(PanelRegistry$H).addControl(ExtendedButtonBorderControl).build();
 const ID$P = "extendedButtonBorderRadius";
 let ButonPanelRegistry$2 = class ButonPanelRegistry2 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
@@ -8098,7 +8098,7 @@ class ExtendedButtonBorderRadiusControl extends ButtonBorderRadiusBuiltInControl
 }
 const buttonBorderRadiusExtension = new ExtensionBuilder$1().addControl(ExtendedButtonBorderRadiusControl).withSettingsPanelRegistry(ButonPanelRegistry$2).build();
 const ID$O = "extendedButtonColor";
-let PanelRegistry$F = class PanelRegistry12 extends SettingsPanelRegistry$1 {
+let PanelRegistry$G = class PanelRegistry12 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_BUTTON][0].addControl(ID$O, 0);
   }
@@ -8116,7 +8116,7 @@ class ExtendedButtonColorControl extends ButtonColorBuiltInControl {
     return this.api.getDocumentModifier().modifyHtml(block).setClass("custom-button-color-applied");
   }
 }
-const buttonColorControlExtension = new ExtensionBuilder$1().addControl(ExtendedButtonColorControl).withSettingsPanelRegistry(PanelRegistry$F).build();
+const buttonColorControlExtension = new ExtensionBuilder$1().addControl(ExtendedButtonColorControl).withSettingsPanelRegistry(PanelRegistry$G).build();
 const ID$N = "builtInButtonFitToContainer";
 let ButtonPanelRegistry$f = class ButtonPanelRegistry extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
@@ -8302,7 +8302,7 @@ class ExtendedButtonMarginsControl extends ButtonMarginsBuiltInControl {
 }
 const extensionButtonMarginsControl = new ExtensionBuilder$1().addControl(ExtendedButtonMarginsControl).withSettingsPanelRegistry(ButonPanelRegistry4).build();
 const ID$J = "extendedButtonPaddingsControl";
-let PanelRegistry$E = class PanelRegistry13 extends SettingsPanelRegistry$1 {
+let PanelRegistry$F = class PanelRegistry13 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.STRIPE][0].addControl(ID$J, 0);
   }
@@ -8326,7 +8326,7 @@ class ExtendedButtonInternalIndents extends ButtonPaddingsBuiltInControl {
 const extendedButtonPaddingsControl = new ExtensionBuilder$1().addControl(ExtendedButtonInternalIndents).withLocalization({ "en": {
   "Extended buttons paddings desktop": "EN Extended buttons paddings desktop",
   "Extended buttons paddings mobile": "EN Extended buttons paddings mobile"
-} }).withSettingsPanelRegistry(PanelRegistry$E).build();
+} }).withSettingsPanelRegistry(PanelRegistry$F).build();
 const ID$I = "extendedButtonText";
 let ButtonPanelRegistry$b = class ButtonPanelRegistry5 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
@@ -8444,7 +8444,7 @@ class ExtensionBuiltInButtonTextStyleAndColor extends ButtonTextStyleAndFontColo
 }
 const extensionButtonTextStyleAndColorControl = new ExtensionBuilder$1().addControl(ExtensionBuiltInButtonTextStyleAndColor).withSettingsPanelRegistry(ButtonPanelRegistry$8).build();
 const ID$E = "extendedContainerBackgroundColor";
-let PanelRegistry$D = class PanelRegistry14 extends SettingsPanelRegistry$1 {
+let PanelRegistry$E = class PanelRegistry14 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.CONTAINER][0].addControl(ID$E, 0);
   }
@@ -8462,9 +8462,9 @@ class ExtendedContainerBackgroundColorControl extends ContainerBackgroundColorBu
     return this.api.getDocumentModifier().modifyHtml(block).setClass("custom-container-bg-color-applied");
   }
 }
-const extensionContainerBackgroundControl = new ExtensionBuilder$1().addControl(ExtendedContainerBackgroundColorControl).withSettingsPanelRegistry(PanelRegistry$D).build();
+const extensionContainerBackgroundControl = new ExtensionBuilder$1().addControl(ExtendedContainerBackgroundColorControl).withSettingsPanelRegistry(PanelRegistry$E).build();
 const ID$D = "extendedContainerBackgroundImage";
-let PanelRegistry$C = class PanelRegistry15 extends SettingsPanelRegistry$1 {
+let PanelRegistry$D = class PanelRegistry15 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.CONTAINER][0].addControl(ID$D, 0);
   }
@@ -8489,9 +8489,9 @@ class ExtendedContainerBackgroundImageControl extends ContainerBackgroundImageBu
     return this.api.getDocumentModifier().modifyHtml(block).setClass("custom-container-bg-image-applied");
   }
 }
-const extensionContainerBackgroundImageControl = new ExtensionBuilder$1().addControl(ExtendedContainerBackgroundImageControl).withSettingsPanelRegistry(PanelRegistry$C).build();
+const extensionContainerBackgroundImageControl = new ExtensionBuilder$1().addControl(ExtendedContainerBackgroundImageControl).withSettingsPanelRegistry(PanelRegistry$D).build();
 const ID$C = "extendedContainerBorder";
-let PanelRegistry$B = class PanelRegistry16 extends SettingsPanelRegistry$1 {
+let PanelRegistry$C = class PanelRegistry16 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.CONTAINER] = [
       new SettingsPanelTab$1(SettingsTab.SETTINGS, [ID$C])
@@ -8521,9 +8521,9 @@ class ExtendedContainerBorderControl extends ContainerBorderBuiltInControl {
     return modifier;
   }
 }
-const extensionContainerBorderControl = new ExtensionBuilder$1().withSettingsPanelRegistry(PanelRegistry$B).addControl(ExtendedContainerBorderControl).build();
+const extensionContainerBorderControl = new ExtensionBuilder$1().withSettingsPanelRegistry(PanelRegistry$C).addControl(ExtendedContainerBorderControl).build();
 const ID$B = "extendedContainerBorderRadius";
-let PanelRegistry$A = class PanelRegistry17 extends SettingsPanelRegistry$1 {
+let PanelRegistry$B = class PanelRegistry17 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.STRUCTURE] = [
       new SettingsPanelTab$1(SettingsTab.STYLES, [ID$B])
@@ -8547,7 +8547,7 @@ class ExtendedContainerBorderRadiusControl extends ContainerBorderRadiusBuiltInC
     return modifier;
   }
 }
-const extensionContainerBorderRadiusControl = new ExtensionBuilder$1().withSettingsPanelRegistry(PanelRegistry$A).addControl(ExtendedContainerBorderRadiusControl).build();
+const extensionContainerBorderRadiusControl = new ExtensionBuilder$1().withSettingsPanelRegistry(PanelRegistry$B).addControl(ExtendedContainerBorderRadiusControl).build();
 const ID$A = "extendedContainerVisibility";
 let ButtonPanelRegistry$7 = class ButtonPanelRegistry9 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
@@ -8577,7 +8577,7 @@ class ExtendedContainerVisibilityControl extends ContainerVisibilityBuiltInContr
 }
 const extensionContainerVisibilityControl = new ExtensionBuilder$1().addControl(ExtendedContainerVisibilityControl).withSettingsPanelRegistry(ButtonPanelRegistry$7).build();
 const ID$z = "extendedBlockPaddings_text";
-let PanelRegistry$z = class PanelRegistry18 extends SettingsPanelRegistry$1 {
+let PanelRegistry$A = class PanelRegistry18 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_TEXT][0] = new SettingsPanelTab$1(SettingsTab.SETTINGS, [
       ID$z
@@ -8609,10 +8609,10 @@ const extendedBlockPaddingsControl = new ExtensionBuilder$1().addControl(Extende
   "uk": {
     "Extended block paddings": "Зовнішні відступи блоку текст"
   }
-}).withSettingsPanelRegistry(PanelRegistry$z).build();
+}).withSettingsPanelRegistry(PanelRegistry$A).build();
 const TEXT_ID = "extendedBlockPaddingsMultipleText";
 const BUTTON_ID$1 = "extendedBlockPaddingsMultipleButton";
-let PanelRegistry$y = class PanelRegistry19 extends SettingsPanelRegistry$1 {
+let PanelRegistry$z = class PanelRegistry19 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.STRIPE][0].addControl(TEXT_ID, 0);
     controls2[BlockType.STRIPE][0].addControl(BUTTON_ID$1, 1);
@@ -8640,9 +8640,9 @@ let ExtendedBlockButtonMarginsControl$1 = class ExtendedBlockButtonMarginsContro
     };
   }
 };
-const extensionMultiplePaddings = new ExtensionBuilder$1().addControl(ExtendedBlockTextPaddingsControl$1).addControl(ExtendedBlockButtonMarginsControl$1).withSettingsPanelRegistry(PanelRegistry$y).build();
+const extensionMultiplePaddings = new ExtensionBuilder$1().addControl(ExtendedBlockTextPaddingsControl$1).addControl(ExtendedBlockButtonMarginsControl$1).withSettingsPanelRegistry(PanelRegistry$z).build();
 const CUSTOM_TITLE_CONTROL_ID = "extensionCustomTitle";
-let PanelRegistry$x = class PanelRegistry20 extends SettingsPanelRegistry$1 {
+let PanelRegistry$y = class PanelRegistry20 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     const controlIds = controls2["MESSAGE_SETTINGS"][0].getControlsIds();
     controls2["MESSAGE_SETTINGS"][0].deleteControl(controlIds[0]);
@@ -8689,7 +8689,7 @@ class CustomTitleControl extends Control$1 {
     });
   }
 }
-const extensionCustomTitle = new ExtensionBuilder$1().addControl(CustomTitleControl).withSettingsPanelRegistry(PanelRegistry$x).build();
+const extensionCustomTitle = new ExtensionBuilder$1().addControl(CustomTitleControl).withSettingsPanelRegistry(PanelRegistry$y).build();
 const ID$y = "custom-title";
 class CustomTitleWithPopoverPanelRegistry extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
@@ -8777,12 +8777,72 @@ class CustomTitle extends Control$1 {
   }
 }
 const customTitleWithPopover = new ExtensionBuilder$1().addControl(CustomTitle).addUiElement(CustomTitleElement).withSettingsPanelRegistry(CustomTitleWithPopoverPanelRegistry).build();
+const TRANSITION_CONTROL = "ed5949-transition-control";
+const ROOT_A = "ed5949-root-a";
+const ROOT_B = "ed5949-root-b";
+let PanelRegistry$x = class PanelRegistry21 extends SettingsPanelRegistry$1 {
+  registerBlockControls(controls2) {
+    controls2[ROOT_A] = [new SettingsPanelTab$1(SettingsTab.STYLES, [TRANSITION_CONTROL])];
+    controls2[ROOT_B] = [new SettingsPanelTab$1(SettingsTab.DATA, [TRANSITION_CONTROL])];
+    controls2[BlockType.BLOCK_BUTTON] = [
+      new SettingsPanelTab$1(SettingsTab.STYLES, [BuiltInControlTypes.BLOCK_BUTTON.BORDER]),
+      new SettingsPanelTab$1(SettingsTab.DATA, [BuiltInControlTypes.BLOCK_BUTTON.BORDER])
+    ];
+    controls2[BlockType.BLOCK_TEXT] = [
+      new SettingsPanelTab$1(SettingsTab.SETTINGS, [BuiltInControlTypes.BLOCK_TEXT.PARAGRAPH_STYLE]),
+      new SettingsPanelTab$1(SettingsTab.STYLES, ["displayConditionsV2"])
+    ];
+  }
+};
+class TransitionControl extends Control$1 {
+  getId() {
+    return TRANSITION_CONTROL;
+  }
+  getTemplate() {
+    const tag = UIElementType$1.BUTTON;
+    return `<${tag} ${UEAttr$1.BUTTON.name}="switchRoot" ${UEAttr$1.BUTTON.caption}="Switch extension root"></${tag}>`;
+  }
+  onTemplateNodeUpdated(node) {
+    this.node = node;
+  }
+  onRender() {
+    this.api.onValueChanged("switchRoot", () => {
+      this.api.getDocumentModifier().modifyHtml(this.node).setAttribute("esd-extension-block-id", ROOT_B).apply(new ModificationDescription$1("Switch ED5949 extension root"));
+    });
+  }
+}
+class TransitionBlockA extends Block$1 {
+  getId() {
+    return ROOT_A;
+  }
+  getName() {
+    return "Transition A";
+  }
+  getDescription() {
+    return "ED5949 selected root marker transition";
+  }
+  getIcon() {
+    return "new-window";
+  }
+  getTemplate() {
+    return '<td style="padding:20px"><img src="https://example.com/transition.png" width="120" height="80"></td>';
+  }
+}
+class TransitionBlockB extends TransitionBlockA {
+  getId() {
+    return ROOT_B;
+  }
+  getName() {
+    return "Transition B";
+  }
+}
+const displayConditionsRegression = new ExtensionBuilder$1().addBlock(TransitionBlockA).addBlock(TransitionBlockB).addControl(TransitionControl).withSettingsPanelRegistry(PanelRegistry$x).build();
 const BLOCK_ID$8 = "element-lock-category-block";
 const STYLE_CONTROL_ID = "elLockStyleControl";
 const CONTENT_CONTROL_ID = "elLockContentControl";
 const STYLE_SWITCHER_NAME = "styleSwitch";
 const CONTENT_SWITCHER_NAME = "contentSwitch";
-let PanelRegistry$w = class PanelRegistry21 extends SettingsPanelRegistry$1 {
+let PanelRegistry$w = class PanelRegistry22 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BLOCK_ID$8] = [new SettingsPanelTab$1(SettingsTab.SETTINGS, [STYLE_CONTROL_ID, CONTENT_CONTROL_ID])];
   }
@@ -8869,7 +8929,7 @@ class ElementLockCategoryBlock extends Block$1 {
 const elementLockCategoryControl = new ExtensionBuilder$1().addControl(StyleControl).addControl(ContentControl).withSettingsPanelRegistry(PanelRegistry$w).addBlock(ElementLockCategoryBlock).build();
 const BACKGROUND_CONTROL$2 = "backgroundControl";
 const ID$x = "expandableControlExtension";
-let PanelRegistry$v = class PanelRegistry22 extends SettingsPanelRegistry$1 {
+let PanelRegistry$v = class PanelRegistry23 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_BUTTON][0].addControl(ID$x, 0);
   }
@@ -8998,7 +9058,7 @@ let TextFixedHeightControl$1 = class TextFixedHeightControl2 extends TextFixedHe
     };
   }
 };
-let PanelRegistry$u = class PanelRegistry23 extends SettingsPanelRegistry$1 {
+let PanelRegistry$u = class PanelRegistry24 extends SettingsPanelRegistry$1 {
   registerBlockControls(_blockControlsMap) {
     _blockControlsMap[PRODUCT_STRUCTURE_ID$3] = [
       new SettingsPanelTab$1("Settings", [
@@ -9158,7 +9218,7 @@ class CustomBlock2 extends Block$1 {
     return "<td><h1>Test block extension</h1></td>";
   }
 }
-let PanelRegistry$t = class PanelRegistry24 extends SettingsPanelRegistry$1 {
+let PanelRegistry$t = class PanelRegistry25 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BLOCK_ID$6] = [
       new SettingsPanelTab$1(
@@ -9393,7 +9453,7 @@ const DISABLED_ID = "disabledNestedControlExtension";
 const BACKGROUND_CONTROL$1 = "backgroundControl";
 const DISABLED_BACKGROUND_CONTROL = "disabledBackgroundControl";
 const BACKGROUND_SWITCHER = "backgroundSwitcher";
-let PanelRegistry$s = class PanelRegistry25 extends SettingsPanelRegistry$1 {
+let PanelRegistry$s = class PanelRegistry26 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_BUTTON][0].addControl(ID$w, 0);
     controls2[BlockType.BLOCK_TEXT][0].addControl(DISABLED_ID, 0);
@@ -9459,7 +9519,7 @@ class NestedControlExtension2 extends Control$1 {
             </{NESTED_CONTROL}>`;
   }
 }
-let PanelRegistry$r = class PanelRegistry26 extends SettingsPanelRegistry$1 {
+let PanelRegistry$r = class PanelRegistry27 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_TEXT][0].addControl(NESTED_ID, 0);
   }
@@ -9468,7 +9528,7 @@ const nestedControlVisibility = new ExtensionBuilder$1().addControl(NestedContro
 const CONTROL_ID$a = "reinitializedControlExtension";
 const ELEMENT_ID = "reinitializedElementExtension";
 const SWITCHER_NAME$4 = "switcher";
-let PanelRegistry$q = class PanelRegistry27 extends SettingsPanelRegistry$1 {
+let PanelRegistry$q = class PanelRegistry28 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_BUTTON][0].addControl(CONTROL_ID$a, 0);
   }
@@ -9638,7 +9698,7 @@ class SelectChangeSecondPanel extends Control$1 {
     });
   }
 }
-let PanelRegistry$p = class PanelRegistry28 extends SettingsPanelRegistry$1 {
+let PanelRegistry$p = class PanelRegistry29 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BLOCK_ID$5] = [
       new SettingsPanelTab$1(FIRST_TAB_ID, [SELECT_CHANGE_FIRST_TAB_ID, SELECT_CHANGE_SECOND_TAB_ID]).withLabel(this.api.translate("First tab")),
@@ -9651,7 +9711,7 @@ const ID$v = "stateChangeSubscriberExtension";
 const LABEL_NAME = "label";
 const LABEL_THEME_NAME = "labelTheme";
 const SWITCHER_NAME$3 = "switcher";
-let PanelRegistry$o = class PanelRegistry29 extends SettingsPanelRegistry$1 {
+let PanelRegistry$o = class PanelRegistry30 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_BUTTON][0].addControl(ID$v, 0);
   }
@@ -9708,7 +9768,7 @@ class StateChangeSubscriberExtension extends Control$1 {
 }
 const stateChangeSubscriber = new ExtensionBuilder$1().addControl(StateChangeSubscriberExtension).withSettingsPanelRegistry(PanelRegistry$o).build();
 const ID$u = "variableModeExtendedControl";
-let PanelRegistry$n = class PanelRegistry30 extends SettingsPanelRegistry$1 {
+let PanelRegistry$n = class PanelRegistry31 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_BUTTON][0].addControl(ID$u, 0);
   }
@@ -9732,7 +9792,7 @@ class VariableModeExtendedControl extends ButtonBlockBackgroundColorBuiltInContr
 const variableModeExtendedControl = new ExtensionBuilder$1().addControl(VariableModeExtendedControl).withSettingsPanelRegistry(PanelRegistry$n).build();
 const CONTROL_ID$9 = "variableVisibilityControl";
 const SWITCHER_NAME$2 = "switcher";
-let PanelRegistry$m = class PanelRegistry31 extends SettingsPanelRegistry$1 {
+let PanelRegistry$m = class PanelRegistry32 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_BUTTON][1] = new SettingsPanelTab$1(SettingsTab.STYLES, [CONTROL_ID$9]);
     controls2[BlockType.BLOCK_IMAGE][0].addControl(CONTROL_ID$9, 0);
@@ -9772,7 +9832,7 @@ class VariableVisibilityControl extends Control$1 {
 }
 const variableVisibilityControl = new ExtensionBuilder$1().addControl(VariableVisibilityControl).withSettingsPanelRegistry(PanelRegistry$m).build();
 const BUTTON_ID = "extendedBlockPaddingsMultipleButton";
-let PanelRegistry$l = class PanelRegistry32 extends SettingsPanelRegistry$1 {
+let PanelRegistry$l = class PanelRegistry33 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_BUTTON] = [
       new SettingsPanelTab$1(SettingsTab.SETTINGS, [BUTTON_ID])
@@ -9848,7 +9908,7 @@ class ExtendedImageMarginsControl extends ImageMarginsBuiltInControl {
 }
 const imageMarginsControlExtension = new ExtensionBuilder$1().addControl(ExtendedImageMarginsControl).withSettingsPanelRegistry(ButtonPanelRegistry$5).build();
 const ID$r = "extendedImageSize";
-let PanelRegistry$k = class PanelRegistry33 extends SettingsPanelRegistry$1 {
+let PanelRegistry$k = class PanelRegistry34 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_IMAGE] = [
       new SettingsPanelTab$1(
@@ -10002,7 +10062,7 @@ class ExtendedImageVisibilityControl extends ImageVisibilityBuiltInControl {
 }
 const extensionImageVisibilityControl = new ExtensionBuilder$1().addControl(ExtendedImageVisibilityControl).withSettingsPanelRegistry(ButtonPanelRegistry$4).build();
 const ID$p = "extendedSpacerBackgroundColor";
-let PanelRegistry$j = class PanelRegistry34 extends SettingsPanelRegistry$1 {
+let PanelRegistry$j = class PanelRegistry35 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_SPACER] = [
       new SettingsPanelTab$1(
@@ -10029,7 +10089,7 @@ class ExtendedSpacerBackgroundColorControl extends SpacerBackgroundColorBuiltInC
 }
 const extensionSpacerBackgroundColorControl = new ExtensionBuilder$1().addControl(ExtendedSpacerBackgroundColorControl).withSettingsPanelRegistry(PanelRegistry$j).build();
 const ID$o = "extendedSpacerMargins";
-let PanelRegistry$i = class PanelRegistry35 extends SettingsPanelRegistry$1 {
+let PanelRegistry$i = class PanelRegistry36 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_SPACER] = [
       new SettingsPanelTab$1(
@@ -10057,7 +10117,7 @@ class ExtendedSpacerMarginsControl extends SpacerMarginsBuiltInControl {
 }
 const extensionSpacerMarginsControl = new ExtensionBuilder$1().addControl(ExtendedSpacerMarginsControl).withSettingsPanelRegistry(PanelRegistry$i).build();
 const ID$n = "extendedStructureAdapt";
-let PanelRegistry$h = class PanelRegistry36 extends SettingsPanelRegistry$1 {
+let PanelRegistry$h = class PanelRegistry37 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.STRUCTURE] = [
       new SettingsPanelTab$1(
@@ -10097,7 +10157,7 @@ class ExtendedStructureAdaptControl extends StructureAdaptBuiltInControl {
 }
 const extensionStructureAdaptControl = new ExtensionBuilder$1().addControl(ExtendedStructureAdaptControl).withSettingsPanelRegistry(PanelRegistry$h).build();
 const ID$m = "extendedStructureBackgroundColor";
-let PanelRegistry$g = class PanelRegistry37 extends SettingsPanelRegistry$1 {
+let PanelRegistry$g = class PanelRegistry38 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.STRUCTURE][0].addControl(ID$m, 0);
   }
@@ -10206,7 +10266,7 @@ class CustomRendererStructureBackgroundColorControl extends StructureBackgroundC
     return [root];
   }
 }
-let PanelRegistry$f = class PanelRegistry38 extends SettingsPanelRegistry$1 {
+let PanelRegistry$f = class PanelRegistry39 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[STRUCTURE_ID$1] = [
       new SettingsPanelTab$1(SettingsTab.SETTINGS, [CONTROL_ID$8])
@@ -10215,7 +10275,7 @@ let PanelRegistry$f = class PanelRegistry38 extends SettingsPanelRegistry$1 {
 };
 const structureBackgroundColorCustomRenderer = new ExtensionBuilder$1().addBlock(CustomRendererStructureExtension3).addControl(CustomRendererStructureBackgroundColorControl).withSettingsPanelRegistry(PanelRegistry$f).build();
 const ID$l = "extendedStructureBackgroundImage";
-let PanelRegistry$e = class PanelRegistry39 extends SettingsPanelRegistry$1 {
+let PanelRegistry$e = class PanelRegistry40 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.STRUCTURE][0].addControl(ID$l, 0);
   }
@@ -10242,7 +10302,7 @@ class ExtendedStructureBackgroundImageControl extends StructureBackgroundImageBu
 }
 const extensionStructureBackgroundImageControl = new ExtensionBuilder$1().addControl(ExtendedStructureBackgroundImageControl).withSettingsPanelRegistry(PanelRegistry$e).build();
 const ID$k = "extendedStructureBorder";
-let PanelRegistry$d = class PanelRegistry40 extends SettingsPanelRegistry$1 {
+let PanelRegistry$d = class PanelRegistry41 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.STRUCTURE][0].addControl(ID$k, 0);
   }
@@ -10267,7 +10327,7 @@ class ExtendedStructureBorderControl extends StructureBorderBuiltInControl {
 }
 const structureBorderControlExtension = new ExtensionBuilder$1().withSettingsPanelRegistry(PanelRegistry$d).addControl(ExtendedStructureBorderControl).build();
 const ID$j = "extendedStructureMargins";
-let PanelRegistry$c = class PanelRegistry41 extends SettingsPanelRegistry$1 {
+let PanelRegistry$c = class PanelRegistry42 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.STRUCTURE][0].addControl(ID$j, 0);
   }
@@ -10291,7 +10351,7 @@ const extensionStructureMarginsControl = new ExtensionBuilder$1().addControl(Ext
   "Extended structure margins mobile": "EN Extended structure margins mobile"
 } }).withSettingsPanelRegistry(PanelRegistry$c).build();
 const ID$i = "extendedStructurePaddings";
-let PanelRegistry$b = class PanelRegistry42 extends SettingsPanelRegistry$1 {
+let PanelRegistry$b = class PanelRegistry43 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.STRIPE][0].addControl(ID$i, 0);
   }
@@ -10345,7 +10405,7 @@ class ExtendedStructureVisibilityControl extends StructureVisibilityBuiltInContr
 }
 const extensionStructureVisibilityControl = new ExtensionBuilder$1().addControl(ExtendedStructureVisibilityControl).withSettingsPanelRegistry(ButtonPanelRegistry$3).build();
 const ID$g = "extendedTextAlign";
-let PanelRegistry$a = class PanelRegistry43 extends SettingsPanelRegistry$1 {
+let PanelRegistry$a = class PanelRegistry44 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_TEXT] = [
       new SettingsPanelTab$1(SettingsTab.SETTINGS, [ID$g])
@@ -10372,7 +10432,7 @@ class ExtendedTextAlignControl extends TextAlignBuiltInControl {
 }
 const extensionTextAlignControl = new ExtensionBuilder$1().addControl(ExtendedTextAlignControl).withSettingsPanelRegistry(PanelRegistry$a).build();
 const ID$f = "builtInTextBlockBackground";
-let PanelRegistry$9 = class PanelRegistry44 extends SettingsPanelRegistry$1 {
+let PanelRegistry$9 = class PanelRegistry45 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_TEXT][0].addControl(ID$f, 0);
   }
@@ -10392,7 +10452,7 @@ class ExtendedTextBlockBackgroundControl extends TextBlockBackgroundBuiltInContr
 }
 const extensionTextBlockBackgroundControl = new ExtensionBuilder$1().addControl(ExtendedTextBlockBackgroundControl).withSettingsPanelRegistry(PanelRegistry$9).build();
 const ID$e = "extendedTextColor";
-let PanelRegistry$8 = class PanelRegistry45 extends SettingsPanelRegistry$1 {
+let PanelRegistry$8 = class PanelRegistry46 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_TEXT][0].addControl(ID$e, 0);
   }
@@ -10441,7 +10501,7 @@ class ExtendedTextFixedHeightControl extends TextFixedHeightBuiltInControl {
 }
 const textFixedHeightControlExtension = new ExtensionBuilder$1().addControl(ExtendedTextFixedHeightControl).withSettingsPanelRegistry(ButtonPanelRegistry$2).build();
 const ID$c = "extendedTextLineSpacing";
-let PanelRegistry$7 = class PanelRegistry46 extends SettingsPanelRegistry$1 {
+let PanelRegistry$7 = class PanelRegistry47 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_TEXT] = [
       new SettingsPanelTab$1(SettingsTab.SETTINGS, [ID$c])
@@ -10491,7 +10551,7 @@ class ExtendedBlockTextPaddingsControl2 extends TextPaddingsBuiltInControl {
 }
 const textPaddingsControlExtension = new ExtensionBuilder$1().addControl(ExtendedBlockTextPaddingsControl2).withSettingsPanelRegistry(ButtonPanelRegistry$1).build();
 const ID$a = "extendedTextSize";
-let PanelRegistry$6 = class PanelRegistry47 extends SettingsPanelRegistry$1 {
+let PanelRegistry$6 = class PanelRegistry48 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_TEXT][0].addControl(ID$a, 0);
   }
@@ -10511,7 +10571,7 @@ class ExtendedTextSizeControl extends TextSizeBuiltInControl {
 }
 const textSizeControlExtension = new ExtensionBuilder$1().addControl(ExtendedTextSizeControl).withSettingsPanelRegistry(PanelRegistry$6).build();
 const ID$9 = "extendedTextStyle";
-let PanelRegistry$5 = class PanelRegistry48 extends SettingsPanelRegistry$1 {
+let PanelRegistry$5 = class PanelRegistry49 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_TEXT][0].addControl(ID$9, 0);
   }
@@ -13120,7 +13180,7 @@ class MyExternalImageLibraryTab extends ExternalImageLibraryTab {
     this.ui.initialize(container, onImageSelect, isModuleNode);
   }
 }
-const extension$3 = new ExtensionBuilder$1().withExternalImageLibraryTab(MyExternalImageLibraryTab).withLocalization({
+const extension$4 = new ExtensionBuilder$1().withExternalImageLibraryTab(MyExternalImageLibraryTab).withLocalization({
   "en": {
     "Custom Images": "Custom Images"
   },
@@ -13578,7 +13638,7 @@ const DISABLE_INSERTION = "disable-insertion";
 const defaultSelectedType = BlockType.BLOCK_BUTTON;
 const AVAILABLE_BLOCKS = [BlockType.BLOCK_TEXT, BlockType.BLOCK_IMAGE, BlockType.BLOCK_BUTTON, STRUCTURE_ID, CONTAINER_ID, BLOCK_ID$3];
 let blockInstance;
-let PanelRegistry$4 = class PanelRegistry49 extends SettingsPanelRegistry$1 {
+let PanelRegistry$4 = class PanelRegistry50 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[STRUCTURE_ID] = [new SettingsPanelTab$1(SettingsTab.SETTINGS, [CONTROL_ID$6])];
     controls2[CONTAINER_ID] = [new SettingsPanelTab$1(SettingsTab.SETTINGS, [CONTROL_ID$6])];
@@ -13888,7 +13948,7 @@ class DropdownProblemSettingsPanelRegistry extends SettingsPanelRegistry$1 {
     ];
   }
 }
-const extension$2 = new ExtensionBuilder$1().withIconsRegistry(DropdownProblemIconsRegistry).withSettingsPanelRegistry(DropdownProblemSettingsPanelRegistry).addControl(DropdownProblemControl).addBlock(DropdownProblemBlock).build();
+const extension$3 = new ExtensionBuilder$1().withIconsRegistry(DropdownProblemIconsRegistry).withSettingsPanelRegistry(DropdownProblemSettingsPanelRegistry).addControl(DropdownProblemControl).addBlock(DropdownProblemBlock).build();
 class ExternalAiAssistant {
   externalAiAssistant;
   dataSelectCallback = () => {
@@ -13947,13 +14007,19 @@ class ExternalImagesLibraryExample {
     if (!e.target.matches("img")) {
       return;
     }
+    const url = e.target.getAttribute("src");
     const exampleOfCallbackImageObject = {
       originalName: "9091542014595406.png",
       width: 600,
       height: 410,
       size: 169e3,
-      url: e.target.getAttribute("src"),
-      altText: "text image alt"
+      url,
+      altText: "text image alt",
+      ...url.endsWith("/95981542014634835.png") ? {
+        originalName: "Second library image.png",
+        altText: "second image alt",
+        labels: { License: "CC0" }
+      } : {}
     };
     this.imageSelectCallback(exampleOfCallbackImageObject);
     this.close();
@@ -14636,7 +14702,7 @@ class ExternalMergeTagsPopupUiElement extends UIElement$1 {
     });
   }
 }
-const extensionBuilder$3 = new ExtensionBuilder$1().addUiElement(ExternalMergeTagsPopupUiElement).withExternalMergeTagsLibrary(DemoExternalMergeTagsLibrary).withLocalization({
+const extensionBuilder$4 = new ExtensionBuilder$1().addUiElement(ExternalMergeTagsPopupUiElement).withExternalMergeTagsLibrary(DemoExternalMergeTagsLibrary).withLocalization({
   en: {
     "Open external merge tags": "Open external merge tags"
   },
@@ -14644,8 +14710,8 @@ const extensionBuilder$3 = new ExtensionBuilder$1().addUiElement(ExternalMergeTa
     "Open external merge tags": "Відкрити зовнішні мержтеги"
   }
 }).withUiElementTagRegistry(ExternalMergeTagsPopupRegistry);
-extensionBuilder$3.withIconsRegistry(CustomMergeTagIconsRegistry);
-const externalMergeTagsPopup = extensionBuilder$3.build();
+extensionBuilder$4.withIconsRegistry(CustomMergeTagIconsRegistry);
+const externalMergeTagsPopup = extensionBuilder$4.build();
 class ExternalSmartElementsLibrary {
   externalLibrary;
   dataSelectCallback = () => {
@@ -14715,7 +14781,7 @@ class ExternalVideoLibrary {
       urlImage,
       urlVideo,
       hasCustomButton,
-      altText: "text video alt"
+      altText: originalName ? "text video alt" : ""
     };
     this.videoSelectCallback(exampleOfCallbackVideoObject);
     this.close();
@@ -14768,7 +14834,7 @@ class ClassicBlockIcons2 extends IconsRegistry {
     iconsMap["robot"] = icon;
   }
 }
-let PanelRegistry$3 = class PanelRegistry50 extends SettingsPanelRegistry$1 {
+let PanelRegistry$3 = class PanelRegistry51 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.BLOCK_BUTTON] = [new SettingsPanelTab$1(SettingsTab.SETTINGS, [CONTROL_ID$4])];
   }
@@ -14841,7 +14907,7 @@ class UiMessageControl extends Control$1 {
 }
 const extensionUIMessageElement = new ExtensionBuilder$1().addControl(UiMessageControl).withSettingsPanelRegistry(PanelRegistry$3).withIconsRegistry(ClassicBlockIcons2).build();
 const UI_SELECT_TAG_ID = "ui-select-tag";
-let PanelRegistry$2 = class PanelRegistry51 extends SettingsPanelRegistry$1 {
+let PanelRegistry$2 = class PanelRegistry52 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BlockType.STRUCTURE][0] = new SettingsPanelTab$1(
       SettingsTab.SETTINGS,
@@ -14888,7 +14954,7 @@ const BUTON_TEXT = "button-text";
 const HEADER_TEXT = "header-text";
 const SPACER_HEIGHT = "spacer-height";
 const DISABLE_BUTTON = "disable-button";
-let PanelRegistry$1 = class PanelRegistry52 extends SettingsPanelRegistry$1 {
+let PanelRegistry$1 = class PanelRegistry53 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BLOCK_ID$1] = [new SettingsPanelTab$1(SettingsTab.SETTINGS, [CONTROL_ID$3])];
   }
@@ -15096,7 +15162,7 @@ function getElement(name, height, colour) {
                    ${name}
           </div>`;
 }
-class PanelRegistry53 extends SettingsPanelRegistry$1 {
+class PanelRegistry54 extends SettingsPanelRegistry$1 {
   registerBlockControls(controls2) {
     controls2[BLOCK_ID] = [new SettingsPanelTab$1(SettingsTab.SETTINGS, [CONTROL_ID$1])];
   }
@@ -15263,7 +15329,7 @@ class RepeatableBlock extends Block$1 {
             </td>`;
   }
 }
-const repeatable = new ExtensionBuilder$1().addControl(RepeatableControl).withSettingsPanelRegistry(PanelRegistry53).addBlock(RepeatableBlock).build();
+const repeatable = new ExtensionBuilder$1().addControl(RepeatableControl).withSettingsPanelRegistry(PanelRegistry54).addBlock(RepeatableBlock).build();
 const CONTROL_ID = "rich-text-attrs";
 const MARKUP_ELEMENT = "markupRichText";
 const RUNTIME_ELEMENT = "runtimeRichText";
@@ -16451,7 +16517,7 @@ class WidgetsApi {
       })
     }, api);
     if (!response.ok) {
-      const errorText = response.text();
+      const errorText = await response.text();
       console.error(`Failed to get widgets ${widgetId} config: ${response.status} ${errorText}`);
       throw new Error(`Failed to get widgets ${widgetId} config: ${response.status}`);
     }
@@ -16682,25 +16748,48 @@ class WidgetService {
     isBackgroundChange = false,
     isActual = () => true
   }) {
-    const payload = await WidgetsApi.loadWidgetTemplate({
+    const loaded = await WidgetService.loadWidgetModification({
       widgetId: WidgetsBlockConfigUtils.getWidgetId(updatedNodeConfig),
       jsonConfig: WidgetsBlockConfigUtils.getJsonConfig(updatedNodeConfig),
+      widgetConfig: widgetConfig2,
       api
     });
     if (!isActual()) {
       return false;
     }
-    const widgetInnerHtml = WidgetsMarkupUtils.prepareExternalWidgetMarkup({
-      widgetMarkupString: payload.module,
-      showAmpOnlyForBothMimeTypeView: widgetConfig2.showAmpOnlyForBothMimeTypeView,
-      innerHtml: true
-    });
+    WidgetService.writeWidgetModification({ documentModifier, node, loaded }).apply(new ModificationDescription2(versionHistoryMessage).asHidden(isBackgroundChange));
+    return true;
+  }
+  /**
+   * Asks the widget service to render the JSON config. The single request both the widgets panel and
+   * the data filling of a smart element regenerate a widget with.
+   *
+   * @returns {Promise<{innerHtml: string, jsonConfig: object}>} the widget HTML ready for the block and
+   * the config as the widget service has normalized it
+   */
+  static async loadWidgetModification({ widgetId, jsonConfig, widgetConfig: widgetConfig2, api }) {
+    const payload = await WidgetsApi.loadWidgetTemplate({ widgetId, jsonConfig, api });
+    return {
+      innerHtml: WidgetsMarkupUtils.prepareExternalWidgetMarkup({
+        widgetMarkupString: payload.module,
+        showAmpOnlyForBothMimeTypeView: widgetConfig2.showAmpOnlyForBothMimeTypeView,
+        innerHtml: true
+      }),
+      jsonConfig: payload.config
+    };
+  }
+  /**
+   * Writes a loaded widget into its block without applying the modification, so the caller decides
+   * which patch the change belongs to.
+   *
+   * @returns the node modifier, ready for `apply`
+   */
+  static writeWidgetModification({ documentModifier, node, loaded }) {
     const widgetNodeConfig = WidgetsBlockConfigUtils.updateConfigJsonConfig({
-      jsonConfig: payload.config,
+      jsonConfig: loaded.jsonConfig,
       currentConfig: node.getNodeConfig()
     });
-    documentModifier.modifyHtml(node).setHiddenElementState(WidgetsBlockConfigUtils.getHiddenWidgetState(widgetNodeConfig)).setNodeConfig(widgetNodeConfig).setInnerHtml(widgetInnerHtml).apply(new ModificationDescription2(versionHistoryMessage).asHidden(isBackgroundChange));
-    return true;
+    return documentModifier.modifyHtml(node).setHiddenElementState(WidgetsBlockConfigUtils.getHiddenWidgetState(widgetNodeConfig)).setNodeConfig(widgetNodeConfig).setInnerHtml(loaded.innerHtml);
   }
   static async applyWidgetAmpServiceUrlModification({ ampServiceUrl, widgetConfig: widgetConfig2, documentModifier, node, versionHistoryMessage, api }) {
     const updatedNodeConfig = WidgetsBlockConfigUtils.updateConfigAmpServiceUrl({
@@ -16717,8 +16806,339 @@ class WidgetService {
     });
   }
 }
+const FORBIDDEN_SEGMENTS = /* @__PURE__ */ new Set(["__proto__", "prototype", "constructor"]);
+const LIST_INDEX_RE = /^(?:0|[1-9][0-9]*)$/;
+const DATA_PATH_PART_RE = /^([A-Za-z_][A-Za-z0-9_]*)((?:\[(?:0|[1-9][0-9]*)\])*)$/;
+const LIST_ITEMS_MARKER = "[]";
+function resolveJsonConfigField(jsonConfig, segments) {
+  let parent = void 0;
+  let key = void 0;
+  let value = jsonConfig;
+  for (const segment of segments) {
+    if (FORBIDDEN_SEGMENTS.has(segment)) {
+      return void 0;
+    }
+    if (Array.isArray(value)) {
+      if (!LIST_INDEX_RE.test(segment) || Number(segment) >= value.length) {
+        return void 0;
+      }
+    } else if (!isPlainObject$3(value) || !Object.hasOwn(value, segment)) {
+      return void 0;
+    }
+    parent = value;
+    key = Array.isArray(value) ? Number(segment) : segment;
+    value = value[key];
+  }
+  return parent ? { parent, key, value } : void 0;
+}
+function parseDataFieldPath(path) {
+  if (typeof path !== "string") {
+    return void 0;
+  }
+  if (!path) {
+    return [];
+  }
+  const segments = [];
+  for (const part of path.split(".")) {
+    const match = DATA_PATH_PART_RE.exec(part);
+    if (!match || FORBIDDEN_SEGMENTS.has(match[1])) {
+      return void 0;
+    }
+    segments.push(match[1], ...[...match[2].matchAll(/\[(\d+)\]/g)].map((index) => index[1]));
+  }
+  return segments;
+}
+function splitListItemPath(path) {
+  const markerIndex = typeof path === "string" ? path.indexOf(LIST_ITEMS_MARKER) : -1;
+  if (markerIndex <= 0) {
+    return void 0;
+  }
+  const rest = path.slice(markerIndex + LIST_ITEMS_MARKER.length);
+  if (rest && !rest.startsWith(".")) {
+    return void 0;
+  }
+  return { listPath: path.slice(0, markerIndex), itemPath: rest.slice(1) };
+}
+function readDataFieldValue(jsonConfig, path) {
+  const listItem = splitListItemPath(path);
+  if (!listItem) {
+    return readAtSegments(jsonConfig, parseDataFieldPath(path));
+  }
+  const list = readAtSegments(jsonConfig, parseDataFieldPath(listItem.listPath));
+  const itemSegments = parseDataFieldPath(listItem.itemPath);
+  if (!Array.isArray(list) || !itemSegments) {
+    return void 0;
+  }
+  return list.map((item) => readAtSegments(item, itemSegments));
+}
+function writeDataFieldValue(jsonConfig, path, value) {
+  const segments = parseDataFieldPath(path);
+  if (!segments?.length || !isPlainObject$3(jsonConfig)) {
+    return false;
+  }
+  let container = jsonConfig;
+  for (let index = 0; index < segments.length - 1; index++) {
+    const key2 = toContainerKey(container, segments[index]);
+    if (key2 === void 0) {
+      return false;
+    }
+    if (!isPlainObject$3(container[key2]) && !Array.isArray(container[key2])) {
+      if (Object.hasOwn(container, key2) && container[key2] !== null && container[key2] !== void 0) {
+        return false;
+      }
+      container[key2] = LIST_INDEX_RE.test(segments[index + 1]) ? [] : {};
+    }
+    container = container[key2];
+  }
+  const key = toContainerKey(container, segments[segments.length - 1]);
+  if (key === void 0) {
+    return false;
+  }
+  container[key] = value;
+  return true;
+}
+function readAtSegments(value, segments) {
+  if (!segments) {
+    return void 0;
+  }
+  if (!segments.length) {
+    return value;
+  }
+  return resolveJsonConfigField(value, segments)?.value;
+}
+function toContainerKey(container, segment) {
+  if (Array.isArray(container)) {
+    return LIST_INDEX_RE.test(segment) && Number(segment) <= container.length ? Number(segment) : void 0;
+  }
+  return isPlainObject$3(container) && !LIST_INDEX_RE.test(segment) ? segment : void 0;
+}
+function isPlainObject$3(value) {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+const MIN_LAYOUTS_FOR_STRIP = 2;
+function getWidgetLayouts(widgetConfig2) {
+  return Array.isArray(widgetConfig2?.layouts) ? widgetConfig2.layouts.filter((layout) => layout?.id) : [];
+}
+function hasLayoutsStrip(layouts) {
+  return layouts.length >= MIN_LAYOUTS_FOR_STRIP;
+}
+function resolveSelectedLayoutId(layouts, jsonConfig) {
+  const currentLayout = jsonConfig?.layout;
+  const selected = layouts.find((layout) => layout.id === currentLayout) || layouts.find((layout) => Array.isArray(layout.aliases) && layout.aliases.includes(currentLayout)) || layouts[0];
+  return selected?.id;
+}
+function planLayoutSwitch({ layouts, jsonConfig, targetLayoutId, memory = {} }) {
+  const currentLayoutId = resolveSelectedLayoutId(layouts, jsonConfig);
+  const currentFields = getPresetFields(layouts, currentLayoutId);
+  const targetFields = getPresetFields(layouts, targetLayoutId);
+  const transferJsonConfig = { ...structuredClone(jsonConfig || {}), layout: targetLayoutId };
+  const resetJsonConfig = structuredClone(transferJsonConfig);
+  if (!currentFields || !targetFields || currentLayoutId === targetLayoutId) {
+    return { hasUserChanges: false, transferJsonConfig, resetJsonConfig, memory };
+  }
+  const targetMemory = new Map((memory[targetLayoutId] || []).map((field) => [getFieldKey(field.path), field.value]));
+  let hasUserChanges = false;
+  (/* @__PURE__ */ new Set([...currentFields.keys(), ...targetFields.keys()])).forEach((key) => {
+    const currentPreset = currentFields.get(key);
+    const targetPreset = targetFields.get(key);
+    if (!targetPreset) {
+      return;
+    }
+    const path = targetPreset.path;
+    const value = getValueAt(jsonConfig, path);
+    const targetValue = targetMemory.has(key) ? targetMemory.get(key) : targetPreset.value;
+    if (!currentPreset) {
+      value === void 0 && setValueAt(transferJsonConfig, resetJsonConfig, path, targetValue);
+      return;
+    }
+    if (isSameValue(currentPreset.value, targetPreset.value)) {
+      return;
+    }
+    const userChanged = value !== void 0 && !isSameValue(value, currentPreset.value) && !isSameValue(value, targetPreset.value);
+    if (userChanged) {
+      hasUserChanges = true;
+      setValueAt(resetJsonConfig, void 0, path, targetValue);
+    } else {
+      setValueAt(transferJsonConfig, resetJsonConfig, path, targetValue);
+    }
+  });
+  const updatedMemory = rememberLayoutValues(memory, currentLayoutId, currentFields, jsonConfig);
+  delete updatedMemory[targetLayoutId];
+  return { hasUserChanges, transferJsonConfig, resetJsonConfig, memory: updatedMemory };
+}
+function rememberLayoutSettings({ layouts, previousJsonConfig, jsonConfig, memory = {} }) {
+  const previousLayoutId = resolveSelectedLayoutId(layouts, previousJsonConfig);
+  const previousFields = getPresetFields(layouts, previousLayoutId);
+  if (!previousFields || previousLayoutId === resolveSelectedLayoutId(layouts, jsonConfig)) {
+    return memory;
+  }
+  return rememberLayoutValues(memory, previousLayoutId, previousFields, previousJsonConfig);
+}
+function rememberLayoutValues(memory, layoutId, presetFields, jsonConfig) {
+  const changedFields = [...presetFields.values()].map(({ path, value }) => ({ path, value: getValueAt(jsonConfig, path), presetValue: value })).filter(({ value, presetValue }) => value !== void 0 && !isSameValue(value, presetValue)).map(({ path, value }) => ({ path, value: structuredClone(value) }));
+  const updatedMemory = { ...memory };
+  if (changedFields.length) {
+    updatedMemory[layoutId] = changedFields;
+  } else {
+    delete updatedMemory[layoutId];
+  }
+  return updatedMemory;
+}
+function getPresetFields(layouts, layoutId) {
+  const preset = layouts.find((layout) => layout.id === layoutId)?.preset;
+  if (!isPlainObject$2(preset)) {
+    return void 0;
+  }
+  const fields = /* @__PURE__ */ new Map();
+  const collect = (value, path) => {
+    if (isPlainObject$2(value)) {
+      Object.keys(value).forEach((key) => collect(value[key], [...path, key]));
+    } else {
+      fields.set(getFieldKey(path), { path, value });
+    }
+  };
+  collect(preset, []);
+  return fields;
+}
+function getFieldKey(path) {
+  return JSON.stringify(path);
+}
+function getValueAt(jsonConfig, path) {
+  return path.reduce((value, key) => isPlainObject$2(value) ? value[key] : void 0, jsonConfig);
+}
+function setValueAt(jsonConfig, otherJsonConfig, path, value) {
+  [jsonConfig, otherJsonConfig].filter(Boolean).forEach((config) => {
+    const parent = path.slice(0, -1).reduce((object, key) => {
+      if (!isPlainObject$2(object[key])) {
+        object[key] = {};
+      }
+      return object[key];
+    }, config);
+    parent[path[path.length - 1]] = structuredClone(value);
+  });
+}
+function isSameValue(value, otherValue) {
+  return JSON.stringify(normalizeValue(value)) === JSON.stringify(normalizeValue(otherValue));
+}
+function normalizeValue(value) {
+  if (typeof value === "string" && /^#[0-9a-f]{3,8}$/i.test(value)) {
+    return value.toLowerCase();
+  }
+  return Array.isArray(value) ? value.map(normalizeValue) : value;
+}
+function isPlainObject$2(value) {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+const PORT_VERSION = 1;
+const FIELD_KEY_RE = /^[a-z][a-z0-9_]*$/;
+const SCALAR_TYPES = /* @__PURE__ */ new Set(["text", "html", "number", "integer", "image", "url"]);
+const LIST_TYPE = "list";
+const FALLBACK_WIDGET_KEY = "widget";
+function buildWidgetDataBinding(widgetConfig2, getApi) {
+  const translate = (text) => getApi()?.translate?.(text) ?? text;
+  const fields = toDataFields(widgetConfig2?.dataFields, translate);
+  if (!fields.length) {
+    return void 0;
+  }
+  const layouts = getWidgetLayouts(widgetConfig2);
+  return {
+    version: PORT_VERSION,
+    widgetKey: toWidgetKey(widgetConfig2.name),
+    widgetName: translate(widgetConfig2.name),
+    fields,
+    // A widget without layouts renders every field, so it has no layout to filter by
+    resolveLayoutId: (jsonConfig) => resolveSelectedLayoutId(layouts, jsonConfig),
+    read: (jsonConfig, path) => readDataFieldValue(jsonConfig, path),
+    write: (jsonConfig, writes) => writeDataValues(jsonConfig, writes, widgetConfig2.initialJsonConfig, fields),
+    loadMarkup: (jsonConfig) => WidgetService.loadWidgetModification({
+      widgetId: widgetConfig2.widgetId,
+      jsonConfig,
+      widgetConfig: widgetConfig2,
+      api: getApi()
+    }),
+    writeMarkup: (node, markup, documentModifier) => {
+      WidgetService.writeWidgetModification({ documentModifier, node, loaded: markup });
+    }
+  };
+}
+function writeDataValues(jsonConfig, writes, starterJsonConfig, fields = []) {
+  const updatedJsonConfig = structuredClone(jsonConfig ?? {});
+  (writes?.values ?? []).forEach(({ path, value }) => writeDataFieldValue(updatedJsonConfig, path, value));
+  (writes?.lists ?? []).forEach(({ path, max, items }) => {
+    const templates = [updatedJsonConfig, starterJsonConfig].map((config) => readDataFieldValue(config, path)).find((list) => Array.isArray(list) && list.length) ?? [];
+    const contentPaths = (fields.find((field) => field.type === LIST_TYPE && field.path === path)?.itemFields ?? []).map((itemField) => itemField.path).filter(Boolean);
+    writeDataFieldValue(updatedJsonConfig, path, items.slice(0, max).map((item, index) => toListItem(templates[index] ?? templates[0], item, contentPaths)));
+  });
+  return updatedJsonConfig;
+}
+function toListItem(template, item, emptiedPaths) {
+  if (Object.hasOwn(item, "")) {
+    return item[""];
+  }
+  const listItem = isPlainObject$1(template) ? structuredClone(template) : {};
+  emptiedPaths.forEach((path) => writeDataFieldValue(listItem, path, ""));
+  Object.keys(item).forEach((path) => writeDataFieldValue(listItem, path, item[path]));
+  return listItem;
+}
+function toDataFields(dataFields, translate) {
+  if (!Array.isArray(dataFields)) {
+    return [];
+  }
+  const keys = /* @__PURE__ */ new Set();
+  return dataFields.map((field) => field?.type === LIST_TYPE ? toListField(field, translate) : toScalarField(field, translate, true)).filter((field) => {
+    if (!field || keys.has(field.key)) {
+      return false;
+    }
+    keys.add(field.key);
+    return true;
+  });
+}
+function toScalarField(field, translate, requirePath) {
+  const segments = parseDataFieldPath(field?.path);
+  if (!isPlainObject$1(field) || !FIELD_KEY_RE.test(field.key) || !SCALAR_TYPES.has(field.type) || typeof field.label !== "string" || !segments || requirePath && !segments.length) {
+    return void 0;
+  }
+  return {
+    key: field.key,
+    path: field.path,
+    label: translate(field.label),
+    type: field.type,
+    ...toLayouts(field.layouts)
+  };
+}
+function toListField(field, translate) {
+  if (!FIELD_KEY_RE.test(field.key) || typeof field.label !== "string" || !parseDataFieldPath(field.path)?.length || !Number.isInteger(field.max) || field.max < 1 || !Array.isArray(field.itemFields)) {
+    return void 0;
+  }
+  const itemKeys = /* @__PURE__ */ new Set();
+  const itemFields = field.itemFields.map((itemField) => toScalarField(itemField, translate, false)).filter((itemField) => itemField && !itemKeys.has(itemField.key) && itemKeys.add(itemField.key)).map(({ key, path, label, type }) => ({ key, path, label, type }));
+  if (!itemFields.length) {
+    return void 0;
+  }
+  return {
+    key: field.key,
+    path: field.path,
+    label: translate(field.label),
+    type: LIST_TYPE,
+    ...Number.isInteger(field.min) && field.min > 0 ? { min: field.min } : {},
+    max: field.max,
+    ...toLayouts(field.layouts),
+    itemFields
+  };
+}
+function toLayouts(layouts) {
+  const ids = Array.isArray(layouts) ? layouts.filter((id) => typeof id === "string" && id) : [];
+  return ids.length ? { layouts: ids } : {};
+}
+function toWidgetKey(name) {
+  const key = String(name ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  return /^[a-z]/.test(key) ? key : FALLBACK_WIDGET_KEY;
+}
+function isPlainObject$1(value) {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
 class WidgetsBlockBuilder {
-  static buildBlock(widgetConfig2) {
+  static buildBlock(widgetConfig2, analyticsContext2 = { getFromDeeplink: () => false }) {
     return class extends Block {
       getId() {
         return widgetConfig2.widgetId;
@@ -16756,7 +17176,8 @@ class WidgetsBlockBuilder {
           void WidgetService.initializeWidgetLocation({ editorLocationUrl, config, widgetConfig: widgetConfig2, api: this.api });
         }
         this.api.sendEvent && this.api.sendEvent("widget_created", {
-          name: widgetConfig2.name
+          name: widgetConfig2.name,
+          fromDeeplink: analyticsContext2.getFromDeeplink()
         });
       }
       allowInnerBlocksSelection() {
@@ -16770,6 +17191,16 @@ class WidgetsBlockBuilder {
       }
       canBeSavedAsModule() {
         return true;
+      }
+      /**
+       * Not part of the public Block: the editor core asks a widget block for the config parameters
+       * a smart element can fill from its data source.
+       */
+      getDataBinding() {
+        if (this.dataBinding === void 0) {
+          this.dataBinding = buildWidgetDataBinding(widgetConfig2, () => this.api) ?? null;
+        }
+        return this.dataBinding ?? void 0;
       }
     };
   }
@@ -16904,6 +17335,10 @@ class HoveredIconUiElement extends UIElement {
     }
     if (scrollable) {
       revealInContainer(scrollable, item, false);
+    }
+    if (item.getBoundingClientRect().width && this.reportedHintToken !== this.hintToken) {
+      this.reportedHintToken = this.hintToken;
+      this.api.sendEvent("widgets_hint_shown", { target: "widget_card" });
     }
   }
   static #bindRoot(root) {
@@ -17853,7 +18288,7 @@ function buildCategorySection(category) {
     `;
 }
 class WidgetsPanelBuilder {
-  static buildWidgetsPanel(widgetsConfig2) {
+  static buildWidgetsPanel(widgetsConfig2, analyticsContext2 = { getFromDeeplink: () => false }) {
     const CATEGORIES = groupWidgetsByCategory(widgetsConfig2).map((category, index) => ({
       ...category,
       headerName: `category${index}Header`,
@@ -17937,6 +18372,9 @@ class WidgetsPanelBuilder {
         this.#revealHintWidget();
         return this.#hintWidgetId;
       }
+      setAnalyticsContext(getFromDeeplink) {
+        analyticsContext2.getFromDeeplink = getFromDeeplink || (() => false);
+      }
       clearHintWidget() {
         this.#hintWidgetId = null;
         if (this.#rendered) {
@@ -18018,401 +18456,29 @@ class WidgetsPanelBuilder {
     };
   }
 }
-const ICON_DATA_URI$3 = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"%3E%3C/svg%3E';
+const ICON_DATA_URI$4 = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"%3E%3C/svg%3E';
 const buildWidgetConfig$2 = (id, name, category) => ({
   widgetId: id,
   type: "BLOCK",
   name,
   category,
-  iconUrl: ICON_DATA_URI$3,
-  hoverIconUrl: ICON_DATA_URI$3,
+  iconUrl: ICON_DATA_URI$4,
+  hoverIconUrl: ICON_DATA_URI$4,
   allowInnerBlocksSelection: false,
   showAmpOnlyForBothMimeTypeView: false,
   hasDataService: false,
   initialJsonConfig: {},
   initialTemplate: `<div data-widget="${id}"></div>`
 });
-const widgetsConfig$2 = [
+const widgetsConfig$3 = [
   buildWidgetConfig$2("22222222-2222-2222-2222-222222222222", "Wheel of Fortune", "GAMIFICATION"),
   buildWidgetConfig$2("11111111-1111-1111-1111-111111111111", "List", "UTILITY_CONTENT"),
   buildWidgetConfig$2("33333333-3333-3333-3333-333333333333", "Poll", "FORMS"),
   buildWidgetConfig$2("44444444-4444-4444-4444-444444444444", "Puzzle Quiz", "GAMIFICATION")
 ];
-const extensionBuilder$2 = new ExtensionBuilder$1().addStyles(panelStyles).addModulesPanelTab(WidgetsPanelBuilder.buildWidgetsPanel(widgetsConfig$2)).addUiElement(HoveredIconUiElement).addUiElement(NavHeaderUiElement);
-widgetsConfig$2.forEach((widgetConfig2) => extensionBuilder$2.addBlock(WidgetsBlockBuilder.buildBlock(widgetConfig2)));
-const widgetsCategoriesPanel = extensionBuilder$2.build();
-const cs = {
-  "Widgets": "Widgety",
-  "AI Assistant": "AI asistent",
-  "Describe what you want to modify...": "Popište, co chcete upravit...",
-  "Attach Image": "Připojit obrázek",
-  "widget has been updated": "widget byl aktualizován",
-  "Search by name": "Hledat podle názvu",
-  "No widgets found": "Nebyly nalezeny žádné widgety",
-  "Utility / Content": "Nástroje / Obsah",
-  "Forms": "Formuláře",
-  "Gamification": "Gamifikace",
-  "eCommerce": "E-commerce",
-  "Personalized Images": "Personalizované obrázky",
-  "Layouts": "Rozvržení",
-  "Show layouts": "Zobrazit rozvržení",
-  "Hide layouts": "Skrýt rozvržení",
-  "layout has been changed": "rozvržení bylo změněno",
-  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Změnili jste vzhled tohoto rozvržení. Přenést změny do „{layoutName}“?",
-  "Transfer": "Přenést",
-  "Do not transfer": "Nepřenášet",
-  "Cancel": "Zrušit",
-  "Color": "Barva",
-  "Close": "Zavřít",
-  "More actions": "Další akce",
-  "Manage Options": "Spravovat možnosti",
-  "Styles": "Styly",
-  "Data Storage": "Úložiště dat",
-  "Storage is not chosen": "Úložiště není vybráno",
-  "Let me show or hide the content elements of this widget.": "Umožni mi zobrazit nebo skrýt obsahové prvky tohoto widgetu.",
-  "Let me change the styles of this widget.": "Umožni mi změnit styly tohoto widgetu."
-};
-const de = {
-  "Widgets": "Widgets",
-  "AI Assistant": "KI-Assistent",
-  "Describe what you want to modify...": "Beschreiben Sie, was Sie ändern möchten...",
-  "Attach Image": "Bild anhängen",
-  "widget has been updated": "widget wurde aktualisiert",
-  "Search by name": "Nach Namen suchen",
-  "No widgets found": "Keine Widgets gefunden",
-  "Utility / Content": "Utility / Inhalt",
-  "Forms": "Formulare",
-  "Gamification": "Gamification",
-  "eCommerce": "E-Commerce",
-  "Personalized Images": "Personalisierte Bilder",
-  "Layouts": "Layouts",
-  "Show layouts": "Layouts anzeigen",
-  "Hide layouts": "Layouts ausblenden",
-  "layout has been changed": "Layout wurde geändert",
-  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Sie haben das Design dieses Layouts geändert. Änderungen auf „{layoutName}“ übertragen?",
-  "Transfer": "Übertragen",
-  "Do not transfer": "Nicht übertragen",
-  "Cancel": "Abbrechen",
-  "Color": "Farbe",
-  "Close": "Schließen",
-  "More actions": "Weitere Aktionen",
-  "Manage Options": "Optionen verwalten",
-  "Styles": "Stile",
-  "Data Storage": "Datenspeicher",
-  "Storage is not chosen": "Kein Speicher ausgewählt",
-  "Let me show or hide the content elements of this widget.": "Lass mich die Inhaltselemente dieses Widgets ein- oder ausblenden.",
-  "Let me change the styles of this widget.": "Lass mich die Stile dieses Widgets ändern."
-};
-const en = {
-  "Widgets": "Widgets",
-  "AI Assistant": "AI Assistant",
-  "Describe what you want to modify...": "Describe what you want to modify...",
-  "Attach Image": "Attach Image",
-  "widget has been updated": "widget has been updated",
-  "Search by name": "Search by name",
-  "No widgets found": "No widgets found",
-  "Utility / Content": "Utility / Content",
-  "Forms": "Forms",
-  "Gamification": "Gamification",
-  "eCommerce": "eCommerce",
-  "Personalized Images": "Personalized Images",
-  "Layouts": "Layouts",
-  "Show layouts": "Show layouts",
-  "Hide layouts": "Hide layouts",
-  "layout has been changed": "layout has been changed",
-  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': 'You changed the design of this layout. Transfer the changes to "{layoutName}"?',
-  "Transfer": "Transfer",
-  "Do not transfer": "Do not transfer",
-  "Cancel": "Cancel",
-  "Color": "Color",
-  "Close": "Close",
-  "More actions": "More actions",
-  "Manage Options": "Manage Options",
-  "Styles": "Styles",
-  "Data Storage": "Data Storage",
-  "Storage is not chosen": "Storage is not chosen",
-  "Let me show or hide the content elements of this widget.": "Let me show or hide the content elements of this widget.",
-  "Let me change the styles of this widget.": "Let me change the styles of this widget."
-};
-const es = {
-  "Widgets": "Widgets",
-  "AI Assistant": "Asistente de IA",
-  "Describe what you want to modify...": "Describe lo que quieres modificar...",
-  "Attach Image": "Adjuntar imagen",
-  "widget has been updated": "el widget ha sido actualizado",
-  "Search by name": "Buscar por nombre",
-  "No widgets found": "No se encontraron widgets",
-  "Utility / Content": "Utilidad / Contenido",
-  "Forms": "Formularios",
-  "Gamification": "Gamificación",
-  "eCommerce": "Comercio electrónico",
-  "Personalized Images": "Imágenes personalizadas",
-  "Layouts": "Diseños",
-  "Show layouts": "Mostrar diseños",
-  "Hide layouts": "Ocultar diseños",
-  "layout has been changed": "se ha cambiado el diseño",
-  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Has cambiado el estilo de este diseño. ¿Transferir los cambios a «{layoutName}»?",
-  "Transfer": "Transferir",
-  "Do not transfer": "No transferir",
-  "Cancel": "Cancelar",
-  "Color": "Color",
-  "Close": "Cerrar",
-  "More actions": "Más acciones",
-  "Manage Options": "Gestionar opciones",
-  "Styles": "Estilos",
-  "Data Storage": "Almacenamiento de datos",
-  "Storage is not chosen": "No se ha elegido ningún almacenamiento",
-  "Let me show or hide the content elements of this widget.": "Permíteme mostrar u ocultar los elementos de contenido de este widget.",
-  "Let me change the styles of this widget.": "Permíteme cambiar los estilos de este widget."
-};
-const fr = {
-  "Widgets": "Widgets",
-  "AI Assistant": "Assistant IA",
-  "Describe what you want to modify...": "Décrivez ce que vous souhaitez modifier...",
-  "Attach Image": "Joindre une image",
-  "widget has been updated": "le widget a été mis à jour",
-  "Search by name": "Rechercher par nom",
-  "No widgets found": "Aucun widget trouvé",
-  "Utility / Content": "Utilitaires / Contenu",
-  "Forms": "Formulaires",
-  "Gamification": "Gamification",
-  "eCommerce": "E-commerce",
-  "Personalized Images": "Images personnalisées",
-  "Layouts": "Mises en page",
-  "Show layouts": "Afficher les mises en page",
-  "Hide layouts": "Masquer les mises en page",
-  "layout has been changed": "la mise en page a été modifiée",
-  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Vous avez modifié le style de cette mise en page. Transférer les modifications vers « {layoutName} » ?",
-  "Transfer": "Transférer",
-  "Do not transfer": "Ne pas transférer",
-  "Cancel": "Annuler",
-  "Color": "Couleur",
-  "Close": "Fermer",
-  "More actions": "Plus d'actions",
-  "Manage Options": "Gérer les options",
-  "Styles": "Styles",
-  "Data Storage": "Stockage des données",
-  "Storage is not chosen": "Aucun stockage choisi",
-  "Let me show or hide the content elements of this widget.": "Permets-moi d'afficher ou de masquer les éléments de contenu de ce widget.",
-  "Let me change the styles of this widget.": "Permets-moi de modifier les styles de ce widget."
-};
-const it = {
-  "Widgets": "Widget",
-  "AI Assistant": "Assistente IA",
-  "Describe what you want to modify...": "Descrivi cosa vuoi modificare...",
-  "Attach Image": "Allega immagine",
-  "widget has been updated": "il widget è stato aggiornato",
-  "Search by name": "Cerca per nome",
-  "No widgets found": "Nessun widget trovato",
-  "Utility / Content": "Utilità / Contenuto",
-  "Forms": "Moduli",
-  "Gamification": "Gamification",
-  "eCommerce": "E-commerce",
-  "Personalized Images": "Immagini personalizzate",
-  "Layouts": "Layout",
-  "Show layouts": "Mostra layout",
-  "Hide layouts": "Nascondi layout",
-  "layout has been changed": "il layout è stato modificato",
-  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Hai modificato lo stile di questo layout. Trasferire le modifiche a «{layoutName}»?",
-  "Transfer": "Trasferisci",
-  "Do not transfer": "Non trasferire",
-  "Cancel": "Annulla",
-  "Color": "Colore",
-  "Close": "Chiudi",
-  "More actions": "Altre azioni",
-  "Manage Options": "Gestisci opzioni",
-  "Styles": "Stili",
-  "Data Storage": "Archiviazione dati",
-  "Storage is not chosen": "Nessuna archiviazione scelta",
-  "Let me show or hide the content elements of this widget.": "Permettimi di mostrare o nascondere gli elementi di contenuto di questo widget.",
-  "Let me change the styles of this widget.": "Permettimi di modificare gli stili di questo widget."
-};
-const ptBr = {
-  "Widgets": "Widgets",
-  "AI Assistant": "Assistente de IA",
-  "Describe what you want to modify...": "Descreva o que você deseja modificar...",
-  "Attach Image": "Anexar imagem",
-  "widget has been updated": "o widget foi atualizado",
-  "Search by name": "Pesquisar por nome",
-  "No widgets found": "Nenhum widget encontrado",
-  "Utility / Content": "Utilitários / Conteúdo",
-  "Forms": "Formulários",
-  "Gamification": "Gamificação",
-  "eCommerce": "E-commerce",
-  "Personalized Images": "Imagens personalizadas",
-  "Layouts": "Layouts",
-  "Show layouts": "Mostrar layouts",
-  "Hide layouts": "Ocultar layouts",
-  "layout has been changed": "o layout foi alterado",
-  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': 'Você alterou o estilo deste layout. Transferir as alterações para "{layoutName}"?',
-  "Transfer": "Transferir",
-  "Do not transfer": "Não transferir",
-  "Cancel": "Cancelar",
-  "Color": "Cor",
-  "Close": "Fechar",
-  "More actions": "Mais ações",
-  "Manage Options": "Gerenciar opções",
-  "Styles": "Estilos",
-  "Data Storage": "Armazenamento de dados",
-  "Storage is not chosen": "Nenhum armazenamento escolhido",
-  "Let me show or hide the content elements of this widget.": "Deixe-me mostrar ou ocultar os elementos de conteúdo deste widget.",
-  "Let me change the styles of this widget.": "Deixe-me alterar os estilos deste widget."
-};
-const ru = {
-  "Widgets": "Виджеты",
-  "AI Assistant": "ИИ-помощник",
-  "Describe what you want to modify...": "Опишите, что вы хотите изменить...",
-  "Attach Image": "Прикрепить изображение",
-  "widget has been updated": "виджет был обновлен",
-  "Search by name": "Поиск по имени",
-  "No widgets found": "Виджеты не найдены",
-  "Utility / Content": "Утилиты / Контент",
-  "Forms": "Формы",
-  "Gamification": "Геймификация",
-  "eCommerce": "Электронная коммерция",
-  "Personalized Images": "Персонализированные изображения",
-  "Layouts": "Макеты",
-  "Show layouts": "Показать макеты",
-  "Hide layouts": "Скрыть макеты",
-  "layout has been changed": "макет был изменён",
-  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Вы меняли оформление этого макета. Перенести изменения на «{layoutName}»?",
-  "Transfer": "Перенести",
-  "Do not transfer": "Не переносить",
-  "Cancel": "Отмена",
-  "Color": "Цвет",
-  "Close": "Закрыть",
-  "More actions": "Больше действий",
-  "Manage Options": "Управлять опциями",
-  "Styles": "Стили",
-  "Data Storage": "Хранилище данных",
-  "Storage is not chosen": "Хранилище не выбрано",
-  "Let me show or hide the content elements of this widget.": "Дай мне возможность показать или скрыть элементы контента этого виджета.",
-  "Let me change the styles of this widget.": "Дай мне возможность изменить стили этого виджета."
-};
-const tr = {
-  "Widgets": "Widget'lar",
-  "AI Assistant": "Yapay Zekâ Asistanı",
-  "Describe what you want to modify...": "Neyi değiştirmek istediğinizi açıklayın...",
-  "Attach Image": "Görsel ekle",
-  "widget has been updated": "widget güncellendi",
-  "Search by name": "Ada göre ara",
-  "No widgets found": "Widget bulunamadı",
-  "Utility / Content": "Yardımcı / İçerik",
-  "Forms": "Formlar",
-  "Gamification": "Oyunlaştırma",
-  "eCommerce": "E-ticaret",
-  "Personalized Images": "Kişiselleştirilmiş görseller",
-  "Layouts": "Düzenler",
-  "Show layouts": "Düzenleri göster",
-  "Hide layouts": "Düzenleri gizle",
-  "layout has been changed": "düzen değiştirildi",
-  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': 'Bu düzenin tasarımını değiştirdiniz. Değişiklikler "{layoutName}" düzenine aktarılsın mı?',
-  "Transfer": "Aktar",
-  "Do not transfer": "Aktarma",
-  "Cancel": "İptal",
-  "Color": "Renk",
-  "Close": "Kapat",
-  "More actions": "Diğer işlemler",
-  "Manage Options": "Seçenekleri yönet",
-  "Styles": "Stiller",
-  "Data Storage": "Veri depolama",
-  "Storage is not chosen": "Depolama seçilmedi",
-  "Let me show or hide the content elements of this widget.": "Bu widget'ın içerik öğelerini göstermeme veya gizlememe izin ver.",
-  "Let me change the styles of this widget.": "Bu widget'ın stillerini değiştirmeme izin ver."
-};
-const uk = {
-  "Widgets": "Віджети",
-  "AI Assistant": "ШІ асистент",
-  "Describe what you want to modify...": "Опишіть, що ви хочете змінити...",
-  "Attach Image": "Прикріпити зображення",
-  "widget has been updated": "віджет було оновлено",
-  "Search by name": "Пошук за назвою",
-  "No widgets found": "Віджетів не знайдено",
-  "Utility / Content": "Утиліти / Контент",
-  "Forms": "Форми",
-  "Gamification": "Гейміфікація",
-  "eCommerce": "Електронна комерція",
-  "Personalized Images": "Персоналізовані зображення",
-  "Layouts": "Макети",
-  "Show layouts": "Показати макети",
-  "Hide layouts": "Сховати макети",
-  "layout has been changed": "макет було змінено",
-  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Ви змінювали оформлення цього макета. Перенести зміни на «{layoutName}»?",
-  "Transfer": "Перенести",
-  "Do not transfer": "Не переносити",
-  "Cancel": "Скасувати",
-  "Color": "Колір",
-  "Close": "Закрити",
-  "More actions": "Більше дій",
-  "Manage Options": "Керувати опціями",
-  "Styles": "Стилі",
-  "Data Storage": "Сховище даних",
-  "Storage is not chosen": "Сховище не обрано",
-  "Let me show or hide the content elements of this widget.": "Дай мені змогу показати чи сховати елементи вмісту цього віджета.",
-  "Let me change the styles of this widget.": "Дай мені змогу змінити стилі цього віджета."
-};
-class LocalizationBuilder {
-  static buildLocalization(widgetsConfig2) {
-    const localizations = {
-      "cs": cs,
-      "de": de,
-      "en": en,
-      "es": es,
-      "fr": fr,
-      "it": it,
-      "pt-br": ptBr,
-      "ru": ru,
-      "tr": tr,
-      "uk": uk
-    };
-    widgetsConfig2.forEach((widgetConfig2) => {
-      if (widgetConfig2.translations) {
-        for (const key in widgetConfig2.translations) {
-          const langTranslations = widgetConfig2.translations[key];
-          if (langTranslations && typeof langTranslations === "object") {
-            localizations[key] = {
-              ...localizations[key] || {},
-              ...langTranslations
-            };
-          }
-        }
-      }
-    });
-    return localizations;
-  }
-}
-const ICON_DATA_URI$2 = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"%3E%3C/svg%3E';
-let widgetIndex = 0;
-const buildWidgetConfig$1 = (name, category, translations2) => {
-  const id = `00000000-0000-0000-0000-${String(++widgetIndex).padStart(12, "0")}`;
-  return {
-    widgetId: id,
-    type: "BLOCK",
-    name,
-    category,
-    translations: translations2,
-    iconUrl: ICON_DATA_URI$2,
-    hoverIconUrl: ICON_DATA_URI$2,
-    allowInnerBlocksSelection: false,
-    showAmpOnlyForBothMimeTypeView: false,
-    hasDataService: false,
-    initialJsonConfig: {},
-    initialTemplate: `<td align="left" data-widget="${id}"><p>${name}</p></td>`
-  };
-};
-const widgetsConfig$1 = [
-  ...["List", "Flip card", "Fortune cookie", "Countdown"].map((name) => buildWidgetConfig$1(name, "UTILITY_CONTENT")),
-  buildWidgetConfig$1("Poll", "FORMS", { uk: { Poll: "Опитування" } }),
-  ...["NPS survey", "Questionnaire"].map((name) => buildWidgetConfig$1(name, "FORMS")),
-  ...["Scratcher", "Find differences", "Magic ball"].map((name) => buildWidgetConfig$1(name, "GAMIFICATION")),
-  ...["Product carousel", "Cart reminder", "Price drop"].map((name) => buildWidgetConfig$1(name, "ECOMMERCE")),
-  ...["Name banner", "Birthday card", "Weather banner", "Map pin", "Avatar badge", "Location card"].map((name) => buildWidgetConfig$1(name, "PERSONALIZED_IMAGES")),
-  buildWidgetConfig$1("Personalized banner", "PERSONALIZED_IMAGES", { uk: { "Personalized banner": "Персоналізований банер" } })
-];
-const extensionBuilder$1 = new ExtensionBuilder$1().addStyles(panelStyles).withLocalization(LocalizationBuilder.buildLocalization(widgetsConfig$1)).addModulesPanelTab(WidgetsPanelBuilder.buildWidgetsPanel(widgetsConfig$1)).addUiElement(HoveredIconUiElement).addUiElement(NavHeaderUiElement);
-widgetsConfig$1.forEach((widgetConfig2) => extensionBuilder$1.addBlock(WidgetsBlockBuilder.buildBlock(widgetConfig2)));
-const extension$1 = extensionBuilder$1.build();
-Object.defineProperty(extension$1, "getId", { value: () => "widgets-panel" });
+const extensionBuilder$3 = new ExtensionBuilder$1().addStyles(panelStyles).addModulesPanelTab(WidgetsPanelBuilder.buildWidgetsPanel(widgetsConfig$3)).addUiElement(HoveredIconUiElement).addUiElement(NavHeaderUiElement);
+widgetsConfig$3.forEach((widgetConfig2) => extensionBuilder$3.addBlock(WidgetsBlockBuilder.buildBlock(widgetConfig2)));
+const widgetsCategoriesPanel = extensionBuilder$3.build();
 class ChatKitAttachmentsManager {
   composerAttachments = [];
   /**
@@ -19058,120 +19124,6 @@ const WidgetMenuState = {
     promptSendersByBlock.get(blockUUID)?.(text);
   }
 };
-const MIN_LAYOUTS_FOR_STRIP = 2;
-function getWidgetLayouts(widgetConfig2) {
-  return Array.isArray(widgetConfig2?.layouts) ? widgetConfig2.layouts.filter((layout) => layout?.id) : [];
-}
-function hasLayoutsStrip(layouts) {
-  return layouts.length >= MIN_LAYOUTS_FOR_STRIP;
-}
-function resolveSelectedLayoutId(layouts, jsonConfig) {
-  const currentLayout = jsonConfig?.layout;
-  const selected = layouts.find((layout) => layout.id === currentLayout) || layouts.find((layout) => Array.isArray(layout.aliases) && layout.aliases.includes(currentLayout)) || layouts[0];
-  return selected?.id;
-}
-function planLayoutSwitch({ layouts, jsonConfig, targetLayoutId, memory = {} }) {
-  const currentLayoutId = resolveSelectedLayoutId(layouts, jsonConfig);
-  const currentFields = getPresetFields(layouts, currentLayoutId);
-  const targetFields = getPresetFields(layouts, targetLayoutId);
-  const transferJsonConfig = { ...structuredClone(jsonConfig || {}), layout: targetLayoutId };
-  const resetJsonConfig = structuredClone(transferJsonConfig);
-  if (!currentFields || !targetFields || currentLayoutId === targetLayoutId) {
-    return { hasUserChanges: false, transferJsonConfig, resetJsonConfig, memory };
-  }
-  const targetMemory = new Map((memory[targetLayoutId] || []).map((field) => [getFieldKey(field.path), field.value]));
-  let hasUserChanges = false;
-  (/* @__PURE__ */ new Set([...currentFields.keys(), ...targetFields.keys()])).forEach((key) => {
-    const currentPreset = currentFields.get(key);
-    const targetPreset = targetFields.get(key);
-    if (!targetPreset) {
-      return;
-    }
-    const path = targetPreset.path;
-    const value = getValueAt(jsonConfig, path);
-    const targetValue = targetMemory.has(key) ? targetMemory.get(key) : targetPreset.value;
-    if (!currentPreset) {
-      value === void 0 && setValueAt(transferJsonConfig, resetJsonConfig, path, targetValue);
-      return;
-    }
-    if (isSameValue(currentPreset.value, targetPreset.value)) {
-      return;
-    }
-    const userChanged = value !== void 0 && !isSameValue(value, currentPreset.value) && !isSameValue(value, targetPreset.value);
-    if (userChanged) {
-      hasUserChanges = true;
-      setValueAt(resetJsonConfig, void 0, path, targetValue);
-    } else {
-      setValueAt(transferJsonConfig, resetJsonConfig, path, targetValue);
-    }
-  });
-  const updatedMemory = rememberLayoutValues(memory, currentLayoutId, currentFields, jsonConfig);
-  delete updatedMemory[targetLayoutId];
-  return { hasUserChanges, transferJsonConfig, resetJsonConfig, memory: updatedMemory };
-}
-function rememberLayoutSettings({ layouts, previousJsonConfig, jsonConfig, memory = {} }) {
-  const previousLayoutId = resolveSelectedLayoutId(layouts, previousJsonConfig);
-  const previousFields = getPresetFields(layouts, previousLayoutId);
-  if (!previousFields || previousLayoutId === resolveSelectedLayoutId(layouts, jsonConfig)) {
-    return memory;
-  }
-  return rememberLayoutValues(memory, previousLayoutId, previousFields, previousJsonConfig);
-}
-function rememberLayoutValues(memory, layoutId, presetFields, jsonConfig) {
-  const changedFields = [...presetFields.values()].map(({ path, value }) => ({ path, value: getValueAt(jsonConfig, path), presetValue: value })).filter(({ value, presetValue }) => value !== void 0 && !isSameValue(value, presetValue)).map(({ path, value }) => ({ path, value: structuredClone(value) }));
-  const updatedMemory = { ...memory };
-  if (changedFields.length) {
-    updatedMemory[layoutId] = changedFields;
-  } else {
-    delete updatedMemory[layoutId];
-  }
-  return updatedMemory;
-}
-function getPresetFields(layouts, layoutId) {
-  const preset = layouts.find((layout) => layout.id === layoutId)?.preset;
-  if (!isPlainObject$1(preset)) {
-    return void 0;
-  }
-  const fields = /* @__PURE__ */ new Map();
-  const collect = (value, path) => {
-    if (isPlainObject$1(value)) {
-      Object.keys(value).forEach((key) => collect(value[key], [...path, key]));
-    } else {
-      fields.set(getFieldKey(path), { path, value });
-    }
-  };
-  collect(preset, []);
-  return fields;
-}
-function getFieldKey(path) {
-  return JSON.stringify(path);
-}
-function getValueAt(jsonConfig, path) {
-  return path.reduce((value, key) => isPlainObject$1(value) ? value[key] : void 0, jsonConfig);
-}
-function setValueAt(jsonConfig, otherJsonConfig, path, value) {
-  [jsonConfig, otherJsonConfig].filter(Boolean).forEach((config) => {
-    const parent = path.slice(0, -1).reduce((object, key) => {
-      if (!isPlainObject$1(object[key])) {
-        object[key] = {};
-      }
-      return object[key];
-    }, config);
-    parent[path[path.length - 1]] = structuredClone(value);
-  });
-}
-function isSameValue(value, otherValue) {
-  return JSON.stringify(normalizeValue(value)) === JSON.stringify(normalizeValue(otherValue));
-}
-function normalizeValue(value) {
-  if (typeof value === "string" && /^#[0-9a-f]{3,8}$/i.test(value)) {
-    return value.toLowerCase();
-  }
-  return Array.isArray(value) ? value.map(normalizeValue) : value;
-}
-function isPlainObject$1(value) {
-  return !!value && typeof value === "object" && !Array.isArray(value);
-}
 const requestsByBlock = /* @__PURE__ */ new Map();
 const listenersByBlock = /* @__PURE__ */ new Map();
 function notify(blockUUID) {
@@ -19224,16 +19176,19 @@ const SETTINGS_VALUE_TYPE = Object.freeze({
   NUMBER: "number",
   LENGTH: "length",
   STRING: "string",
-  COLOR: "color"
+  COLOR: "color",
+  // A four-side px shorthand, a string such as `20px 20px 10px 0` or an array such as `['12px', '24px']`:
+  // four number controls, one per side
+  SIDES: "sides"
 });
 const SETTINGS_CHANGES_DEBOUNCE_MS = 500;
 const PATH_SEPARATOR = ".";
 const STEP_PRECISION = 10;
-const FORBIDDEN_SEGMENTS = /* @__PURE__ */ new Set(["__proto__", "prototype", "constructor"]);
-const LIST_INDEX_RE = /^(?:0|[1-9][0-9]*)$/;
 const CSS_LENGTH_RE = /^-?[0-9]+(?:\.[0-9]+)?(px|%|em|rem)?$/;
 const CSS_LENGTH_UNITS = /* @__PURE__ */ new Set(["", "px", "%", "em", "rem"]);
 const HEX_COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+const SIDE_RE = /^(-?[0-9]+(?:\.[0-9]+)?)(px)?$/;
+const SIDES_COUNT = 4;
 function handleSettingsControlAction(action, itemId, { onChange, onStep, onColorPick }) {
   const handler = {
     [SETTINGS_CONTROL_CHANGE_ACTION]: onChange,
@@ -19253,7 +19208,8 @@ function fitsAction(actionType, change) {
   }
   if (actionType === SETTINGS_CONTROL_STEP_ACTION) {
     const isNumber = change.valueType === SETTINGS_VALUE_TYPE.NUMBER || change.valueType === SETTINGS_VALUE_TYPE.LENGTH;
-    return isNumber && isFiniteNumber(change.delta) && change.delta !== 0;
+    const isSide = change.valueType === SETTINGS_VALUE_TYPE.SIDES && change.side !== void 0;
+    return (isNumber || isSide) && isFiniteNumber(change.delta) && change.delta !== 0;
   }
   return true;
 }
@@ -19272,6 +19228,7 @@ function parseSettingsChange(payload, itemId) {
     ...payload.delta !== void 0 ? { delta: payload.delta } : {},
     ...isFiniteNumber(payload.min) ? { min: payload.min } : {},
     ...isFiniteNumber(payload.max) ? { max: payload.max } : {},
+    ...isSideIndex(payload.side) ? { side: payload.side } : {},
     ...itemId ? { itemId } : {}
   };
 }
@@ -19288,7 +19245,7 @@ function applySettingsChanges(jsonConfig, changes) {
       return;
     }
     applied.push({ ...change, value });
-    if (value === target.value) {
+    if (isSameFieldValue(value, target.value)) {
       return;
     }
     if (updatedJsonConfig === jsonConfig) {
@@ -19299,27 +19256,14 @@ function applySettingsChanges(jsonConfig, changes) {
   });
   return { jsonConfig: updatedJsonConfig, applied };
 }
-function resolveField(jsonConfig, path) {
-  const segments = path.split(PATH_SEPARATOR);
-  let parent = void 0;
-  let key = void 0;
-  let value = jsonConfig;
-  for (const segment of segments) {
-    if (FORBIDDEN_SEGMENTS.has(segment)) {
-      return void 0;
-    }
-    if (Array.isArray(value)) {
-      if (!LIST_INDEX_RE.test(segment) || Number(segment) >= value.length) {
-        return void 0;
-      }
-    } else if (!isPlainObject(value) || !Object.hasOwn(value, segment)) {
-      return void 0;
-    }
-    parent = value;
-    key = Array.isArray(value) ? Number(segment) : segment;
-    value = value[key];
+function isSameFieldValue(value, currentValue) {
+  if (Array.isArray(value) && Array.isArray(currentValue)) {
+    return value.length === currentValue.length && value.every((item, index) => item === currentValue[index]);
   }
-  return parent ? { parent, key, value } : void 0;
+  return value === currentValue;
+}
+function resolveField(jsonConfig, path) {
+  return resolveJsonConfigField(jsonConfig, path.split(PATH_SEPARATOR));
 }
 function getCardValueUpdates(applied) {
   return applied.filter((change) => change.itemId).map(({ path, value, itemId }) => ({ action: { type: SETTINGS_VALUE_UPDATED_ACTION, payload: { path, value } }, itemId }));
@@ -19334,6 +19278,51 @@ function stepSettingsValue(value, delta, { min = 0, max = Infinity } = {}) {
   }
   const stepped = Number((number + delta).toFixed(STEP_PRECISION));
   return Math.min(max, Math.max(min, stepped));
+}
+function stepSettingsControlValue(value, { valueType, delta, side, min, max }) {
+  if (valueType !== SETTINGS_VALUE_TYPE.SIDES) {
+    return stepSettingsValue(value, delta, { min, max });
+  }
+  const sides = parseFieldSides(value);
+  if (!sides || !isSideIndex(side)) {
+    return void 0;
+  }
+  sides[side] = stepSettingsValue(sides[side], delta, { min, max });
+  return formatSettingsSides(sides, value);
+}
+function parseFieldSides(value) {
+  const isOneSize = typeof value === "string" && toShorthandTokens(value).length < 2;
+  return isOneSize ? void 0 : parseSettingsSides(value);
+}
+function parseSettingsSides(value) {
+  const tokens = toShorthandTokens(value);
+  if (!tokens?.length || tokens.length > SIDES_COUNT) {
+    return void 0;
+  }
+  const numbers = tokens.map(toSideNumber);
+  if (numbers.some((number) => number === void 0)) {
+    return void 0;
+  }
+  const [top, right = top, bottom = top, left = right] = numbers;
+  return [top, right, bottom, left];
+}
+function formatSettingsSides(sides, fieldValue) {
+  const sizes = sides.map((number) => number === 0 ? "0" : `${number}px`);
+  return Array.isArray(fieldValue) ? sizes : sizes.join(" ");
+}
+function toShorthandTokens(value) {
+  if (typeof value === "string") {
+    return value.trim().split(/\s+/);
+  }
+  return Array.isArray(value) && value.every((item) => typeof item === "string") ? value.map((item) => item.trim()) : void 0;
+}
+function toSideNumber(token) {
+  const match = SIDE_RE.exec(token);
+  const number = match ? Number(match[1]) : void 0;
+  return number !== void 0 && (match[2] || number === 0) ? number : void 0;
+}
+function isSideIndex(value) {
+  return Number.isInteger(value) && value >= 0 && value < SIDES_COUNT;
 }
 function toFieldValue({ valueType, value, unit }, currentValue) {
   switch (valueType) {
@@ -19351,6 +19340,10 @@ function toFieldValue({ valueType, value, unit }, currentValue) {
       return typeof currentValue === "string" && typeof value === "string" && value ? value : void 0;
     case SETTINGS_VALUE_TYPE.COLOR:
       return isHexColor(currentValue) && isHexColor(value) ? value : void 0;
+    case SETTINGS_VALUE_TYPE.SIDES: {
+      const sides = parseFieldSides(currentValue) && parseSettingsSides(value);
+      return sides ? formatSettingsSides(sides, currentValue) : void 0;
+    }
     default:
       return void 0;
   }
@@ -19790,12 +19783,13 @@ class AiPanelUiElementBuilder {
         });
       }
       /**
-       * A −/+ click counts from the value the previous clicks have left, even if it is not applied yet.
+       * A −/+ click counts from the value the previous clicks have left, even if it is not applied yet;
+       * the clicks on different sides of a four-side control add up in its one shorthand.
        */
-      stepSettingsControl({ delta, min, max, ...change }) {
+      stepSettingsControl({ delta, min, max, side, ...change }) {
         const pendingChange = this.settingsChanges.get(change.path);
         const value = pendingChange ? pendingChange.value : getSettingsFieldValue(WidgetsBlockConfigUtils.getJsonConfig(this.getValue()), change.path);
-        const steppedValue = stepSettingsValue(value, delta, { min, max });
+        const steppedValue = stepSettingsControlValue(value, { valueType: change.valueType, delta, side, min, max });
         steppedValue !== void 0 && this.settingsChanges.push({ ...change, value: steppedValue });
       }
       openSettingsColorPicker(change) {
@@ -19981,80 +19975,6 @@ class AiPanelControlBuilder {
     };
   }
 }
-const LAYOUTS_TOGGLE_UI_ELEMENT_ID = "widgets-layouts-toggle-ui-element";
-class LayoutsToggleUiElement extends UIElement {
-  getId() {
-    return LAYOUTS_TOGGLE_UI_ELEMENT_ID;
-  }
-  getTemplate() {
-    return `<div class="widgets-layouts-toggle-wrapper">
-            <button type="button" class="widgets-layouts-toggle">
-                <ue-icon src="stripe" class="icon-button"></ue-icon>
-            </button>
-            <ue-icon src="popup-pointer-light-bottom" class="widgets-header-ear"></ue-icon>
-        </div>`;
-  }
-  onRender(container) {
-    this.button = container.querySelector(".widgets-layouts-toggle");
-    this.button.addEventListener("click", () => this.onClick());
-    this.renderState();
-  }
-  onDestroy() {
-    super.onDestroy();
-    this.unsubscribe?.();
-  }
-  getValue() {
-    return this.blockUUID;
-  }
-  setValue(blockUUID) {
-    if (blockUUID === this.blockUUID) {
-      return;
-    }
-    this.unsubscribe?.();
-    this.blockUUID = blockUUID;
-    const unsubscribers = blockUUID ? [LayoutsStripState, WidgetMenuState].map((state) => state.subscribe(blockUUID, () => this.renderState())) : [];
-    this.unsubscribe = unsubscribers.length ? () => unsubscribers.forEach((unsubscribe) => unsubscribe()) : void 0;
-    this.renderState();
-  }
-  onClick() {
-    if (!this.blockUUID) {
-      return;
-    }
-    if (!WidgetMenuState.isStorageBlockOpen(this.blockUUID)) {
-      LayoutsStripState.toggleCollapsed(this.blockUUID);
-      return;
-    }
-    WidgetMenuState.setStorageBlockOpen(this.blockUUID, false);
-    LayoutsStripState.isCollapsed(this.blockUUID) && LayoutsStripState.toggleCollapsed(this.blockUUID);
-  }
-  renderState() {
-    if (!this.button) {
-      return;
-    }
-    const expanded = !LayoutsStripState.isCollapsed(this.blockUUID) && !WidgetMenuState.isStorageBlockOpen(this.blockUUID);
-    this.button.setAttribute("aria-pressed", `${expanded}`);
-    this.button.setAttribute("aria-label", this.api.translate("Layouts"));
-    this.button.title = this.api.translate(expanded ? "Hide layouts" : "Show layouts");
-  }
-}
-const LAYOUTS_TOGGLE_CONTROL_ID = "widgets-layouts-toggle";
-class LayoutsToggleControlBuilder {
-  static buildControl(widgetConfig2) {
-    return class extends Control {
-      getId() {
-        return `${LAYOUTS_TOGGLE_CONTROL_ID}_${widgetConfig2.widgetId}`;
-      }
-      getTemplate() {
-        return `<${LAYOUTS_TOGGLE_UI_ELEMENT_ID} name="layoutsToggle"></${LAYOUTS_TOGGLE_UI_ELEMENT_ID}>`;
-      }
-      onTemplateNodeUpdated(node) {
-        this.api.updateValues({
-          "layoutsToggle": WidgetsBlockConfigUtils.getBlockUUID(node.getNodeConfig())
-        });
-      }
-    };
-  }
-}
 const WIDGET_MENU_UI_ELEMENT_ID = "widgets-panel-menu-ui-element";
 const MANAGE_OPTIONS_PROMPT = "Let me show or hide the content elements of this widget.";
 const STYLES_PROMPT = "Let me change the styles of this widget.";
@@ -20230,6 +20150,420 @@ class WidgetMenuControlBuilder {
     };
   }
 }
+const cs = {
+  "Widgets": "Widgety",
+  "AI Assistant": "AI asistent",
+  "Describe what you want to modify...": "Popište, co chcete upravit...",
+  "Attach Image": "Připojit obrázek",
+  "widget has been updated": "widget byl aktualizován",
+  "Search by name": "Hledat podle názvu",
+  "No widgets found": "Nebyly nalezeny žádné widgety",
+  "Utility / Content": "Nástroje / Obsah",
+  "Forms": "Formuláře",
+  "Gamification": "Gamifikace",
+  "eCommerce": "E-commerce",
+  "Personalized Images": "Personalizované obrázky",
+  "Layouts": "Rozvržení",
+  "Show layouts": "Zobrazit rozvržení",
+  "Hide layouts": "Skrýt rozvržení",
+  "layout has been changed": "rozvržení bylo změněno",
+  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Změnili jste vzhled tohoto rozvržení. Přenést změny do „{layoutName}“?",
+  "Transfer": "Přenést",
+  "Do not transfer": "Nepřenášet",
+  "Cancel": "Zrušit",
+  "Color": "Barva",
+  "Close": "Zavřít",
+  "More actions": "Další akce",
+  "Manage Options": "Spravovat možnosti",
+  "Styles": "Styly",
+  "Data Storage": "Úložiště dat",
+  "Storage is not chosen": "Úložiště není vybráno",
+  "Let me show or hide the content elements of this widget.": "Umožni mi zobrazit nebo skrýt obsahové prvky tohoto widgetu.",
+  "Let me change the styles of this widget.": "Umožni mi změnit styly tohoto widgetu."
+};
+const de = {
+  "Widgets": "Widgets",
+  "AI Assistant": "KI-Assistent",
+  "Describe what you want to modify...": "Beschreiben Sie, was Sie ändern möchten...",
+  "Attach Image": "Bild anhängen",
+  "widget has been updated": "widget wurde aktualisiert",
+  "Search by name": "Nach Namen suchen",
+  "No widgets found": "Keine Widgets gefunden",
+  "Utility / Content": "Utility / Inhalt",
+  "Forms": "Formulare",
+  "Gamification": "Gamification",
+  "eCommerce": "E-Commerce",
+  "Personalized Images": "Personalisierte Bilder",
+  "Layouts": "Layouts",
+  "Show layouts": "Layouts anzeigen",
+  "Hide layouts": "Layouts ausblenden",
+  "layout has been changed": "Layout wurde geändert",
+  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Sie haben das Design dieses Layouts geändert. Änderungen auf „{layoutName}“ übertragen?",
+  "Transfer": "Übertragen",
+  "Do not transfer": "Nicht übertragen",
+  "Cancel": "Abbrechen",
+  "Color": "Farbe",
+  "Close": "Schließen",
+  "More actions": "Weitere Aktionen",
+  "Manage Options": "Optionen verwalten",
+  "Styles": "Stile",
+  "Data Storage": "Datenspeicher",
+  "Storage is not chosen": "Kein Speicher ausgewählt",
+  "Let me show or hide the content elements of this widget.": "Lass mich die Inhaltselemente dieses Widgets ein- oder ausblenden.",
+  "Let me change the styles of this widget.": "Lass mich die Stile dieses Widgets ändern."
+};
+const en = {
+  "Widgets": "Widgets",
+  "AI Assistant": "AI Assistant",
+  "Describe what you want to modify...": "Describe what you want to modify...",
+  "Attach Image": "Attach Image",
+  "widget has been updated": "widget has been updated",
+  "Search by name": "Search by name",
+  "No widgets found": "No widgets found",
+  "Utility / Content": "Utility / Content",
+  "Forms": "Forms",
+  "Gamification": "Gamification",
+  "eCommerce": "eCommerce",
+  "Personalized Images": "Personalized Images",
+  "Layouts": "Layouts",
+  "Show layouts": "Show layouts",
+  "Hide layouts": "Hide layouts",
+  "layout has been changed": "layout has been changed",
+  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': 'You changed the design of this layout. Transfer the changes to "{layoutName}"?',
+  "Transfer": "Transfer",
+  "Do not transfer": "Do not transfer",
+  "Cancel": "Cancel",
+  "Color": "Color",
+  "Close": "Close",
+  "More actions": "More actions",
+  "Manage Options": "Manage Options",
+  "Styles": "Styles",
+  "Data Storage": "Data Storage",
+  "Storage is not chosen": "Storage is not chosen",
+  "Let me show or hide the content elements of this widget.": "Let me show or hide the content elements of this widget.",
+  "Let me change the styles of this widget.": "Let me change the styles of this widget."
+};
+const es = {
+  "Widgets": "Widgets",
+  "AI Assistant": "Asistente de IA",
+  "Describe what you want to modify...": "Describe lo que quieres modificar...",
+  "Attach Image": "Adjuntar imagen",
+  "widget has been updated": "el widget ha sido actualizado",
+  "Search by name": "Buscar por nombre",
+  "No widgets found": "No se encontraron widgets",
+  "Utility / Content": "Utilidad / Contenido",
+  "Forms": "Formularios",
+  "Gamification": "Gamificación",
+  "eCommerce": "Comercio electrónico",
+  "Personalized Images": "Imágenes personalizadas",
+  "Layouts": "Diseños",
+  "Show layouts": "Mostrar diseños",
+  "Hide layouts": "Ocultar diseños",
+  "layout has been changed": "se ha cambiado el diseño",
+  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Has cambiado el estilo de este diseño. ¿Transferir los cambios a «{layoutName}»?",
+  "Transfer": "Transferir",
+  "Do not transfer": "No transferir",
+  "Cancel": "Cancelar",
+  "Color": "Color",
+  "Close": "Cerrar",
+  "More actions": "Más acciones",
+  "Manage Options": "Gestionar opciones",
+  "Styles": "Estilos",
+  "Data Storage": "Almacenamiento de datos",
+  "Storage is not chosen": "No se ha elegido ningún almacenamiento",
+  "Let me show or hide the content elements of this widget.": "Permíteme mostrar u ocultar los elementos de contenido de este widget.",
+  "Let me change the styles of this widget.": "Permíteme cambiar los estilos de este widget."
+};
+const fr = {
+  "Widgets": "Widgets",
+  "AI Assistant": "Assistant IA",
+  "Describe what you want to modify...": "Décrivez ce que vous souhaitez modifier...",
+  "Attach Image": "Joindre une image",
+  "widget has been updated": "le widget a été mis à jour",
+  "Search by name": "Rechercher par nom",
+  "No widgets found": "Aucun widget trouvé",
+  "Utility / Content": "Utilitaires / Contenu",
+  "Forms": "Formulaires",
+  "Gamification": "Gamification",
+  "eCommerce": "E-commerce",
+  "Personalized Images": "Images personnalisées",
+  "Layouts": "Mises en page",
+  "Show layouts": "Afficher les mises en page",
+  "Hide layouts": "Masquer les mises en page",
+  "layout has been changed": "la mise en page a été modifiée",
+  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Vous avez modifié le style de cette mise en page. Transférer les modifications vers « {layoutName} » ?",
+  "Transfer": "Transférer",
+  "Do not transfer": "Ne pas transférer",
+  "Cancel": "Annuler",
+  "Color": "Couleur",
+  "Close": "Fermer",
+  "More actions": "Plus d'actions",
+  "Manage Options": "Gérer les options",
+  "Styles": "Styles",
+  "Data Storage": "Stockage des données",
+  "Storage is not chosen": "Aucun stockage choisi",
+  "Let me show or hide the content elements of this widget.": "Permets-moi d'afficher ou de masquer les éléments de contenu de ce widget.",
+  "Let me change the styles of this widget.": "Permets-moi de modifier les styles de ce widget."
+};
+const it = {
+  "Widgets": "Widget",
+  "AI Assistant": "Assistente IA",
+  "Describe what you want to modify...": "Descrivi cosa vuoi modificare...",
+  "Attach Image": "Allega immagine",
+  "widget has been updated": "il widget è stato aggiornato",
+  "Search by name": "Cerca per nome",
+  "No widgets found": "Nessun widget trovato",
+  "Utility / Content": "Utilità / Contenuto",
+  "Forms": "Moduli",
+  "Gamification": "Gamification",
+  "eCommerce": "E-commerce",
+  "Personalized Images": "Immagini personalizzate",
+  "Layouts": "Layout",
+  "Show layouts": "Mostra layout",
+  "Hide layouts": "Nascondi layout",
+  "layout has been changed": "il layout è stato modificato",
+  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Hai modificato lo stile di questo layout. Trasferire le modifiche a «{layoutName}»?",
+  "Transfer": "Trasferisci",
+  "Do not transfer": "Non trasferire",
+  "Cancel": "Annulla",
+  "Color": "Colore",
+  "Close": "Chiudi",
+  "More actions": "Altre azioni",
+  "Manage Options": "Gestisci opzioni",
+  "Styles": "Stili",
+  "Data Storage": "Archiviazione dati",
+  "Storage is not chosen": "Nessuna archiviazione scelta",
+  "Let me show or hide the content elements of this widget.": "Permettimi di mostrare o nascondere gli elementi di contenuto di questo widget.",
+  "Let me change the styles of this widget.": "Permettimi di modificare gli stili di questo widget."
+};
+const ptBr = {
+  "Widgets": "Widgets",
+  "AI Assistant": "Assistente de IA",
+  "Describe what you want to modify...": "Descreva o que você deseja modificar...",
+  "Attach Image": "Anexar imagem",
+  "widget has been updated": "o widget foi atualizado",
+  "Search by name": "Pesquisar por nome",
+  "No widgets found": "Nenhum widget encontrado",
+  "Utility / Content": "Utilitários / Conteúdo",
+  "Forms": "Formulários",
+  "Gamification": "Gamificação",
+  "eCommerce": "E-commerce",
+  "Personalized Images": "Imagens personalizadas",
+  "Layouts": "Layouts",
+  "Show layouts": "Mostrar layouts",
+  "Hide layouts": "Ocultar layouts",
+  "layout has been changed": "o layout foi alterado",
+  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': 'Você alterou o estilo deste layout. Transferir as alterações para "{layoutName}"?',
+  "Transfer": "Transferir",
+  "Do not transfer": "Não transferir",
+  "Cancel": "Cancelar",
+  "Color": "Cor",
+  "Close": "Fechar",
+  "More actions": "Mais ações",
+  "Manage Options": "Gerenciar opções",
+  "Styles": "Estilos",
+  "Data Storage": "Armazenamento de dados",
+  "Storage is not chosen": "Nenhum armazenamento escolhido",
+  "Let me show or hide the content elements of this widget.": "Deixe-me mostrar ou ocultar os elementos de conteúdo deste widget.",
+  "Let me change the styles of this widget.": "Deixe-me alterar os estilos deste widget."
+};
+const ru = {
+  "Widgets": "Виджеты",
+  "AI Assistant": "ИИ-помощник",
+  "Describe what you want to modify...": "Опишите, что вы хотите изменить...",
+  "Attach Image": "Прикрепить изображение",
+  "widget has been updated": "виджет был обновлен",
+  "Search by name": "Поиск по имени",
+  "No widgets found": "Виджеты не найдены",
+  "Utility / Content": "Утилиты / Контент",
+  "Forms": "Формы",
+  "Gamification": "Геймификация",
+  "eCommerce": "Электронная коммерция",
+  "Personalized Images": "Персонализированные изображения",
+  "Layouts": "Макеты",
+  "Show layouts": "Показать макеты",
+  "Hide layouts": "Скрыть макеты",
+  "layout has been changed": "макет был изменён",
+  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Вы меняли оформление этого макета. Перенести изменения на «{layoutName}»?",
+  "Transfer": "Перенести",
+  "Do not transfer": "Не переносить",
+  "Cancel": "Отмена",
+  "Color": "Цвет",
+  "Close": "Закрыть",
+  "More actions": "Больше действий",
+  "Manage Options": "Управлять опциями",
+  "Styles": "Стили",
+  "Data Storage": "Хранилище данных",
+  "Storage is not chosen": "Хранилище не выбрано",
+  "Let me show or hide the content elements of this widget.": "Дай мне возможность показать или скрыть элементы контента этого виджета.",
+  "Let me change the styles of this widget.": "Дай мне возможность изменить стили этого виджета."
+};
+const tr = {
+  "Widgets": "Widget'lar",
+  "AI Assistant": "Yapay Zekâ Asistanı",
+  "Describe what you want to modify...": "Neyi değiştirmek istediğinizi açıklayın...",
+  "Attach Image": "Görsel ekle",
+  "widget has been updated": "widget güncellendi",
+  "Search by name": "Ada göre ara",
+  "No widgets found": "Widget bulunamadı",
+  "Utility / Content": "Yardımcı / İçerik",
+  "Forms": "Formlar",
+  "Gamification": "Oyunlaştırma",
+  "eCommerce": "E-ticaret",
+  "Personalized Images": "Kişiselleştirilmiş görseller",
+  "Layouts": "Düzenler",
+  "Show layouts": "Düzenleri göster",
+  "Hide layouts": "Düzenleri gizle",
+  "layout has been changed": "düzen değiştirildi",
+  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': 'Bu düzenin tasarımını değiştirdiniz. Değişiklikler "{layoutName}" düzenine aktarılsın mı?',
+  "Transfer": "Aktar",
+  "Do not transfer": "Aktarma",
+  "Cancel": "İptal",
+  "Color": "Renk",
+  "Close": "Kapat",
+  "More actions": "Diğer işlemler",
+  "Manage Options": "Seçenekleri yönet",
+  "Styles": "Stiller",
+  "Data Storage": "Veri depolama",
+  "Storage is not chosen": "Depolama seçilmedi",
+  "Let me show or hide the content elements of this widget.": "Bu widget'ın içerik öğelerini göstermeme veya gizlememe izin ver.",
+  "Let me change the styles of this widget.": "Bu widget'ın stillerini değiştirmeme izin ver."
+};
+const uk = {
+  "Widgets": "Віджети",
+  "AI Assistant": "ШІ асистент",
+  "Describe what you want to modify...": "Опишіть, що ви хочете змінити...",
+  "Attach Image": "Прикріпити зображення",
+  "widget has been updated": "віджет було оновлено",
+  "Search by name": "Пошук за назвою",
+  "No widgets found": "Віджетів не знайдено",
+  "Utility / Content": "Утиліти / Контент",
+  "Forms": "Форми",
+  "Gamification": "Гейміфікація",
+  "eCommerce": "Електронна комерція",
+  "Personalized Images": "Персоналізовані зображення",
+  "Layouts": "Макети",
+  "Show layouts": "Показати макети",
+  "Hide layouts": "Сховати макети",
+  "layout has been changed": "макет було змінено",
+  'You changed the design of this layout. Transfer the changes to "{layoutName}"?': "Ви змінювали оформлення цього макета. Перенести зміни на «{layoutName}»?",
+  "Transfer": "Перенести",
+  "Do not transfer": "Не переносити",
+  "Cancel": "Скасувати",
+  "Color": "Колір",
+  "Close": "Закрити",
+  "More actions": "Більше дій",
+  "Manage Options": "Керувати опціями",
+  "Styles": "Стилі",
+  "Data Storage": "Сховище даних",
+  "Storage is not chosen": "Сховище не обрано",
+  "Let me show or hide the content elements of this widget.": "Дай мені змогу показати чи сховати елементи вмісту цього віджета.",
+  "Let me change the styles of this widget.": "Дай мені змогу змінити стилі цього віджета."
+};
+class LocalizationBuilder {
+  static buildLocalization(widgetsConfig2) {
+    const localizations = {
+      "cs": cs,
+      "de": de,
+      "en": en,
+      "es": es,
+      "fr": fr,
+      "it": it,
+      "pt-br": ptBr,
+      "ru": ru,
+      "tr": tr,
+      "uk": uk
+    };
+    widgetsConfig2.forEach((widgetConfig2) => {
+      if (widgetConfig2.translations) {
+        for (const key in widgetConfig2.translations) {
+          const langTranslations = widgetConfig2.translations[key];
+          if (langTranslations && typeof langTranslations === "object") {
+            localizations[key] = {
+              ...localizations[key] || {},
+              ...langTranslations
+            };
+          }
+        }
+      }
+    });
+    return localizations;
+  }
+}
+const LAYOUTS_TOGGLE_UI_ELEMENT_ID = "widgets-layouts-toggle-ui-element";
+class LayoutsToggleUiElement extends UIElement {
+  getId() {
+    return LAYOUTS_TOGGLE_UI_ELEMENT_ID;
+  }
+  getTemplate() {
+    return `<div class="widgets-layouts-toggle-wrapper">
+            <button type="button" class="widgets-layouts-toggle">
+                <ue-icon src="stripe" class="icon-button"></ue-icon>
+            </button>
+            <ue-icon src="popup-pointer-light-bottom" class="widgets-header-ear"></ue-icon>
+        </div>`;
+  }
+  onRender(container) {
+    this.button = container.querySelector(".widgets-layouts-toggle");
+    this.button.addEventListener("click", () => this.onClick());
+    this.renderState();
+  }
+  onDestroy() {
+    super.onDestroy();
+    this.unsubscribe?.();
+  }
+  getValue() {
+    return this.blockUUID;
+  }
+  setValue(blockUUID) {
+    if (blockUUID === this.blockUUID) {
+      return;
+    }
+    this.unsubscribe?.();
+    this.blockUUID = blockUUID;
+    const unsubscribers = blockUUID ? [LayoutsStripState, WidgetMenuState].map((state) => state.subscribe(blockUUID, () => this.renderState())) : [];
+    this.unsubscribe = unsubscribers.length ? () => unsubscribers.forEach((unsubscribe) => unsubscribe()) : void 0;
+    this.renderState();
+  }
+  onClick() {
+    if (!this.blockUUID) {
+      return;
+    }
+    if (!WidgetMenuState.isStorageBlockOpen(this.blockUUID)) {
+      LayoutsStripState.toggleCollapsed(this.blockUUID);
+      return;
+    }
+    WidgetMenuState.setStorageBlockOpen(this.blockUUID, false);
+    LayoutsStripState.isCollapsed(this.blockUUID) && LayoutsStripState.toggleCollapsed(this.blockUUID);
+  }
+  renderState() {
+    if (!this.button) {
+      return;
+    }
+    const expanded = !LayoutsStripState.isCollapsed(this.blockUUID) && !WidgetMenuState.isStorageBlockOpen(this.blockUUID);
+    this.button.setAttribute("aria-pressed", `${expanded}`);
+    this.button.setAttribute("aria-label", this.api.translate("Layouts"));
+    this.button.title = this.api.translate(expanded ? "Hide layouts" : "Show layouts");
+  }
+}
+const LAYOUTS_TOGGLE_CONTROL_ID = "widgets-layouts-toggle";
+class LayoutsToggleControlBuilder {
+  static buildControl(widgetConfig2) {
+    return class extends Control {
+      getId() {
+        return `${LAYOUTS_TOGGLE_CONTROL_ID}_${widgetConfig2.widgetId}`;
+      }
+      getTemplate() {
+        return `<${LAYOUTS_TOGGLE_UI_ELEMENT_ID} name="layoutsToggle"></${LAYOUTS_TOGGLE_UI_ELEMENT_ID}>`;
+      }
+      onTemplateNodeUpdated(node) {
+        this.api.updateValues({
+          "layoutsToggle": WidgetsBlockConfigUtils.getBlockUUID(node.getNodeConfig())
+        });
+      }
+    };
+  }
+}
 class WidgetsPanelRegistryBuilder {
   static buildWidgetsSettingsPanel(widgetsConfig2) {
     return class extends SettingsPanelRegistry {
@@ -20255,6 +20589,71 @@ class WidgetsPanelRegistryBuilder {
     };
   }
 }
+const ICON_DATA_URI$3 = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"%3E%3C/svg%3E';
+const WIDGET_ID = "00000000-0000-0000-0000-00000000d001";
+const widgetsConfig$2 = [{
+  widgetId: WIDGET_ID,
+  type: "BLOCK",
+  name: "Rating",
+  category: "UTILITY_CONTENT",
+  iconUrl: ICON_DATA_URI$3,
+  hoverIconUrl: ICON_DATA_URI$3,
+  allowInnerBlocksSelection: false,
+  showAmpOnlyForBothMimeTypeView: false,
+  hasDataService: false,
+  dataFields: [
+    { key: "rating", path: "options.rating", label: "Rating value", type: "number" },
+    { key: "caption", path: "options.caption", label: "Rating caption", type: "text" },
+    { key: "colors", path: "options.colors", label: "Colors", type: "list", max: 2, itemFields: [
+      { key: "name", path: "name", label: "Name", type: "text" }
+    ] }
+  ],
+  initialJsonConfig: { options: { rating: 4.2, caption: "121 Ratings", colors: [{ name: "Template", hex: "#000000" }] } },
+  initialTemplate: `<td align="left" data-widget="${WIDGET_ID}"><p class="e2e-widget-rating">4.2</p><p class="e2e-widget-caption">121 Ratings</p><p class="e2e-widget-colors">Template</p></td>`,
+  translations: { uk: { Rating: "Рейтинг" } }
+}];
+const extensionBuilder$2 = new ExtensionBuilder$1().addStyles(panelStyles).withLocalization(LocalizationBuilder.buildLocalization(widgetsConfig$2)).withSettingsPanelRegistry(WidgetsPanelRegistryBuilder.buildWidgetsSettingsPanel(widgetsConfig$2)).addModulesPanelTab(WidgetsPanelBuilder.buildWidgetsPanel(widgetsConfig$2)).addUiElement(HoveredIconUiElement).addUiElement(NavHeaderUiElement).addUiElement(WidgetMenuUiElement);
+widgetsConfig$2.forEach((widgetConfig2) => {
+  extensionBuilder$2.addBlock(WidgetsBlockBuilder.buildBlock(widgetConfig2));
+  extensionBuilder$2.addUiElement(AiPanelUiElementBuilder.buildUiElement(widgetConfig2));
+  extensionBuilder$2.addControl(AiPanelControlBuilder.buildControl(widgetConfig2));
+  extensionBuilder$2.addControl(WidgetMenuControlBuilder.buildControl(widgetConfig2));
+});
+const extension$2 = extensionBuilder$2.build();
+Object.defineProperty(extension$2, "getId", { value: () => "widgets-panel" });
+const ICON_DATA_URI$2 = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"%3E%3C/svg%3E';
+let widgetIndex = 0;
+const buildWidgetConfig$1 = (name, category, translations2) => {
+  const id = `00000000-0000-0000-0000-${String(++widgetIndex).padStart(12, "0")}`;
+  return {
+    widgetId: id,
+    type: "BLOCK",
+    name,
+    category,
+    translations: translations2,
+    iconUrl: ICON_DATA_URI$2,
+    hoverIconUrl: ICON_DATA_URI$2,
+    allowInnerBlocksSelection: false,
+    showAmpOnlyForBothMimeTypeView: false,
+    hasDataService: false,
+    initialJsonConfig: {},
+    initialTemplate: `<td align="left" data-widget="${id}"><p>${name}</p></td>`
+  };
+};
+const widgetsConfig$1 = [
+  ...["List", "Flip card", "Fortune cookie", "Countdown"].map((name) => buildWidgetConfig$1(name, "UTILITY_CONTENT")),
+  buildWidgetConfig$1("Poll", "FORMS", { uk: { Poll: "Опитування" } }),
+  ...["NPS survey", "Questionnaire"].map((name) => buildWidgetConfig$1(name, "FORMS")),
+  ...["Scratcher", "Find differences", "Magic ball"].map((name) => buildWidgetConfig$1(name, "GAMIFICATION")),
+  ...["Product carousel", "Cart reminder", "Price drop"].map((name) => buildWidgetConfig$1(name, "ECOMMERCE")),
+  ...["Name banner", "Birthday card", "Weather banner", "Map pin", "Avatar badge", "Location card"].map((name) => buildWidgetConfig$1(name, "PERSONALIZED_IMAGES")),
+  buildWidgetConfig$1("Personalized banner", "PERSONALIZED_IMAGES", { uk: { "Personalized banner": "Персоналізований банер" } })
+];
+const analyticsContext = { getFromDeeplink: () => false };
+const extensionBuilder$1 = new ExtensionBuilder$1().addStyles(panelStyles).withLocalization(LocalizationBuilder.buildLocalization(widgetsConfig$1)).addModulesPanelTab(WidgetsPanelBuilder.buildWidgetsPanel(widgetsConfig$1, analyticsContext)).addUiElement(HoveredIconUiElement).addUiElement(NavHeaderUiElement);
+widgetsConfig$1.forEach((widgetConfig2) => extensionBuilder$1.addBlock(WidgetsBlockBuilder.buildBlock(widgetConfig2, analyticsContext)));
+const extension$1 = extensionBuilder$1.build();
+Object.defineProperty(extension$1, "getId", { value: () => "widgets-panel" });
 const ICON_DATA_URI$1 = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"%3E%3C/svg%3E';
 const buildWidgetConfig = (widgetId, name, layouts, hasDataService, jsonConfig = {}) => ({
   widgetId,
@@ -20286,7 +20685,7 @@ const widgetsConfig = [
   ], true),
   buildWidgetConfig("00000000-0000-0000-0000-00000000a002", "Scratcher", [
     { id: "scratcher", name: "Scratcher", thumbnailUrl: ICON_DATA_URI$1 }
-  ], false, { show_title: true, styles: { title_color: "#333333", title_size: "20px" } })
+  ], false, { show_title: true, styles: { title_color: "#333333", title_size: "20px", title_padding: "20px 20px 10px 0" } })
 ];
 const extensionBuilder = new ExtensionBuilder$1().addStyles(panelStyles).withLocalization(LocalizationBuilder.buildLocalization(widgetsConfig)).withSettingsPanelRegistry(WidgetsPanelRegistryBuilder.buildWidgetsSettingsPanel(widgetsConfig)).addModulesPanelTab(WidgetsPanelBuilder.buildWidgetsPanel(widgetsConfig)).addUiElement(HoveredIconUiElement).addUiElement(NavHeaderUiElement).addUiElement(LayoutsToggleUiElement).addUiElement(WidgetMenuUiElement);
 widgetsConfig.forEach((widgetConfig2) => {
@@ -20320,6 +20719,7 @@ const extensionsMap = {
   textBlockWithRemovedControl,
   baseImageBlockExtension,
   callbackLifecycleBlock,
+  displayConditionsRegression,
   containerExtension,
   productBlockFromContainerExtension,
   recommendationContainerExtension,
@@ -20347,7 +20747,7 @@ const extensionsMap = {
   unresolvedLinkRepro,
   textUiElementOverridden,
   demoUiElement,
-  dropdownProblem: extension$2,
+  dropdownProblem: extension$3,
   orderable,
   accountWidePanel,
   repeatable,
@@ -20453,6 +20853,7 @@ const extensionsMap = {
   extensionUIMessageElement,
   extensionUIPopupWithCustomControl,
   widgetsCategoriesPanel,
+  widgetsDataFieldsPanel: extension$2,
   widgetsHintsPanel: extension$1,
   widgetsLayoutsPanel: extension,
   widgetsPermissionsPanel,
@@ -20475,7 +20876,7 @@ const extensionsMap = {
   gitSample_10_built_in_controls,
   customProductButtons,
   esColumnsBlock,
-  getSample_externalImageGalleryTab: extension$3
+  getSample_externalImageGalleryTab: extension$4
 };
 export {
   extensionsMap as default

@@ -1,0 +1,1 @@
+var e={mode:"line",width:{desktop:{value:100,unit:"percent"},mobile:{value:100,unit:"percent"}},height:{desktop:40,mobile:40},border:{size:1,style:"solid",color:"#cccccc"},alignment:{desktop:"center",mobile:"center"},backgroundColor:"transparent"};export{e as a};

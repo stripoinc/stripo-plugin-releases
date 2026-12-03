@@ -18,6 +18,12 @@ The readable changes beside `Cp.addToWindow`, `GD.initPixie` and
 - Dispose the canvas through the vendor canvas tool's `fabric().dispose()`.
   Fabric otherwise keeps its bound resize listener on `window`, retaining the
   canvas and the entire detached editor shadow tree.
+- Mark Fabric canvases as disposed and cancel their queued render before removing
+  canvas contexts. Disposed canvases ignore `requestRenderAll` and `renderAll`,
+  including calls from a late image-load callback (ED-9974).
+- Capture the editor shadow root when the CDK AriaDescriber service is created.
+  Its destroy hook cleans the captured tree and releases the reference instead
+  of looking up a disconnected or replacement editor in `document` (ED-9974).
 - Retain and destroy the zoom tool's Hammer pinch manager, unsubscribe the
   canvas resize subscription, and remove the keybinding service's exact document
   handlers. Disposing Fabric alone leaves these independent global listeners.
@@ -45,7 +51,9 @@ Keep these changes when replacing the vendor bundle. The regression scenario in
 three init/open/remove cycles in one page. It forces Chromium GC and checks that
 WeakRefs to every closed editor/global-container/Pixie root are cleared, while
 host Testability hooks survive. The final cycle closes Pixie before removing the
-editor. Mocked vendor unit tests cannot prove this.
+editor. The middle cycle detaches the host with Pixie open before cleanup and
+checks that no uncaught browser errors occur. Mocked vendor unit tests cannot
+prove this.
 
 Host cleanup also matters: static subscriber destroy subscriptions must complete
 after their first notification, and a destroyed shared subscription must release
