@@ -1,4 +1,6 @@
 {
+	"Increase {fieldLabel} by {step}": "Povečaj {fieldLabel} v korakih po {step}",
+	"Decrease {fieldLabel} by {step}": "Zmanjšaj {fieldLabel} v korakih po {step}",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "Lokalna shramba za obnovitev ni na voljo. Nekaterih sprememb v tej napravi ni bilo mogoče prebrati. Preden zaprete ta urejevalnik, izvozite vse razpoložljive spremembe.",
 	"Discard exported changes": "Zavrzi izvožene spremembe",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "Izvožene spremembe niso bile shranjene v strežnik. Zavrzite jih v tej napravi, če želite nadaljevati brez teh sprememb.",

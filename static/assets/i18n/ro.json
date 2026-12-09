@@ -1,4 +1,6 @@
 {
+	"Increase {fieldLabel} by {step}": "Creștere {fieldLabel} cu {step}",
+	"Decrease {fieldLabel} by {step}": "Reducere {fieldLabel} cu {step}",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "Stocarea locală pentru recuperare nu este disponibilă. Unele modificări de pe acest dispozitiv nu au putut fi citite. Exportați toate modificările disponibile înainte de a închide acest editor.",
 	"Discard exported changes": "Renunță la modificările exportate",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "Modificările exportate nu au fost salvate pe server. Eliminați-le de pe acest dispozitiv pentru a continua fără aceste modificări.",

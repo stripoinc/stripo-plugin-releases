@@ -1,4 +1,6 @@
 {
+	"Increase {fieldLabel} by {step}": "{fieldLabel} um {step} vergrößern",
+	"Decrease {fieldLabel} by {step}": "{fieldLabel} um {step} verkleinern",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "Der lokale Wiederherstellungsspeicher ist nicht verfügbar. Einige Änderungen auf diesem Gerät konnten nicht gelesen werden. Exportieren Sie alle verfügbaren Änderungen, bevor Sie diesen Editor schließen.",
 	"Discard exported changes": "Exportierte Änderungen verwerfen",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "Die exportierten Änderungen wurden nicht auf dem Server gespeichert. Verwerfen Sie sie auf diesem Gerät, um ohne diese Änderungen fortzufahren.",

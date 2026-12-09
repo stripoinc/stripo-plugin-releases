@@ -1,4 +1,6 @@
 {
+	"Increase {fieldLabel} by {step}": "{fieldLabel} verhogen met {step}",
+	"Decrease {fieldLabel} by {step}": "{fieldLabel} verlagen met {step}",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "De lokale herstelopslag is niet beschikbaar. Sommige wijzigingen op dit apparaat konden niet worden gelezen. Exporteer alle beschikbare wijzigingen voordat u deze editor sluit.",
 	"Discard exported changes": "Geëxporteerde wijzigingen verwerpen",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "De geëxporteerde wijzigingen zijn niet op de server opgeslagen. Verwijder ze van dit apparaat om zonder deze wijzigingen door te gaan.",

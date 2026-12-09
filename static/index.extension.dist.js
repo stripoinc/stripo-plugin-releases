@@ -6806,6 +6806,32 @@ class RuntimePermissionsRuntimeVisibleBlock extends Block$1 {
   }
 }
 const runtimePermissionsBlocks = new ExtensionBuilder$1().addBlock(RuntimePermissionsVisibleBlock).addBlock(RuntimePermissionsRuntimeVisibleBlock).build();
+const [DemoButtonBlock] = buttonExtensionBlock.getBlocks();
+function createSelfRemovingButtonExtension({ delay = 0, replace = false } = {}) {
+  class SelfRemovingButton extends DemoButtonBlock {
+    getName() {
+      return this.api.translate("BUY NOW (self-removing)");
+    }
+    onCreated(node) {
+      if (delay > 0) {
+        globalThis.setTimeout(() => {
+          if (node.asElement().getOuterHTML()) {
+            this.removeBlock(node);
+          }
+        }, delay);
+        return;
+      }
+      this.removeBlock(node);
+    }
+    removeBlock(node) {
+      const modifier = this.api.getDocumentModifier().modifyHtml(node);
+      const removal = replace ? modifier.replaceWith(`<${BlockType.EMPTY_CONTAINER}/>`) : modifier.delete();
+      removal.apply(new ModificationDescription$1("Remove the inserted demo button"));
+    }
+  }
+  return new ExtensionBuilder$1().addBlock(SelfRemovingButton).build();
+}
+const selfRemovingButton = createSelfRemovingButtonExtension({ delay: 1e3 });
 const STRIPE_ID = "stripe-extension";
 class StripeExtension extends Block$1 {
   getId() {
@@ -14702,16 +14728,27 @@ class ExternalMergeTagsPopupUiElement extends UIElement$1 {
     });
   }
 }
-const extensionBuilder$4 = new ExtensionBuilder$1().addUiElement(ExternalMergeTagsPopupUiElement).withExternalMergeTagsLibrary(DemoExternalMergeTagsLibrary).withLocalization({
-  en: {
-    "Open external merge tags": "Open external merge tags"
-  },
-  uk: {
-    "Open external merge tags": "Відкрити зовнішні мержтеги"
+function createExternalMergeTagsPopupExtension(externalMergeTagsLibrary = DemoExternalMergeTagsLibrary) {
+  const extensionBuilder2 = new ExtensionBuilder$1().addUiElement(ExternalMergeTagsPopupUiElement).withExternalMergeTagsLibrary(externalMergeTagsLibrary).withLocalization({
+    en: {
+      "Open external merge tags": "Open external merge tags"
+    },
+    uk: {
+      "Open external merge tags": "Відкрити зовнішні мержтеги"
+    }
+  }).withUiElementTagRegistry(ExternalMergeTagsPopupRegistry);
+  extensionBuilder2.withIconsRegistry(CustomMergeTagIconsRegistry);
+  return extensionBuilder2.build();
+}
+const externalMergeTagsPopup = createExternalMergeTagsPopupExtension();
+class InsertAtCursorExternalMergeTagsLibrary extends DemoExternalMergeTagsLibrary {
+  openMergeTagsLibrary(currentValue, onSelectCallback, onCancelCallback, context) {
+    super.openMergeTagsLibrary(currentValue, (value) => {
+      onSelectCallback(value, true);
+    }, onCancelCallback, context);
   }
-}).withUiElementTagRegistry(ExternalMergeTagsPopupRegistry);
-extensionBuilder$4.withIconsRegistry(CustomMergeTagIconsRegistry);
-const externalMergeTagsPopup = extensionBuilder$4.build();
+}
+const externalMergeTagsPopupInsertAtCursor = createExternalMergeTagsPopupExtension(InsertAtCursorExternalMergeTagsLibrary);
 class ExternalSmartElementsLibrary {
   externalLibrary;
   dataSelectCallback = () => {
@@ -16417,7 +16454,8 @@ class WidgetsBlockConfigUtils {
 }
 class WidgetsMarkupUtils {
   static prepareExternalWidgetMarkup({ widgetMarkupString, showAmpOnlyForBothMimeTypeView, innerHtml = false, updateUniqueSeed = false }) {
-    const decodedHtmlStr = updateUniqueSeed ? WidgetsMarkupUtils.#replaceUniqueSeed(widgetMarkupString) : widgetMarkupString;
+    const replaceSeed = updateUniqueSeed ? WidgetsMarkupUtils.#createSeedReplacer(widgetMarkupString) : void 0;
+    const decodedHtmlStr = replaceSeed ? replaceSeed(widgetMarkupString) : widgetMarkupString;
     const wrapper = document.createElement("tr");
     wrapper.innerHTML = decodedHtmlStr;
     if (showAmpOnlyForBothMimeTypeView) {
@@ -16429,18 +16467,78 @@ class WidgetsMarkupUtils {
     }
     return innerHtml ? wrapper.querySelector("td").innerHTML : wrapper.innerHTML;
   }
-  static #replaceUniqueSeed(template) {
+  static updateCopiedWidgetSeed(node, documentModifier) {
+    const markup = node.getOuterHTML();
+    const replaceSeed = WidgetsMarkupUtils.#createSeedReplacer(markup);
+    if (!replaceSeed) {
+      return;
+    }
+    const wrapper = document.createElement("tr");
+    wrapper.innerHTML = markup;
+    const attributeNames = /* @__PURE__ */ new Set();
+    const collectAttributes = (root) => {
+      root.querySelectorAll("*").forEach((element) => {
+        Array.from(element.attributes).forEach((attribute) => attributeNames.add(attribute.name));
+        if (element.tagName === "TEMPLATE") {
+          collectAttributes(element.content);
+        }
+      });
+    };
+    collectAttributes(wrapper);
+    const updateNode = (current) => {
+      if (current.getType() === "element") {
+        for (const name of attributeNames) {
+          const value = current.getAttribute(name);
+          if (value !== null) {
+            const updated = replaceSeed(value);
+            if (updated !== value) {
+              if (name === "class") {
+                for (const className of current.getClassList()) {
+                  const updatedClass = replaceSeed(className);
+                  if (updatedClass !== className) {
+                    documentModifier.modifyHtml(current).removeClass(className).setClass(updatedClass);
+                  }
+                }
+              } else if (name === "style") {
+                const element = document.createElement("div");
+                element.setAttribute("style", updated);
+                for (const property of element.style) {
+                  const priority = element.style.getPropertyPriority(property);
+                  documentModifier.modifyHtml(current).setStyle(
+                    property,
+                    element.style.getPropertyValue(property) + (priority ? " !important" : "")
+                  );
+                }
+              } else {
+                documentModifier.modifyHtml(current).setAttribute(name, updated);
+              }
+            }
+          }
+        }
+      } else if (current.getType() === "text") {
+        const value = current.getTextContent();
+        if (typeof value === "string") {
+          const updated = replaceSeed(value);
+          if (updated !== value) {
+            documentModifier.modifyHtml(current).setText(updated);
+          }
+        }
+      }
+      current.childNodes().forEach(updateNode);
+    };
+    updateNode(node);
+  }
+  static #createSeedReplacer(template) {
     try {
-      const uniqueClassPrefix = "w-pref-";
-      const currentSeed = WidgetsMarkupUtils.#findUniqueSeed(template, uniqueClassPrefix);
+      const currentSeed = WidgetsMarkupUtils.#findUniqueSeed(template, "w-pref-");
       if (currentSeed) {
-        const newSeed = `${crypto.randomUUID().replace(/-/g, "")}`;
-        return template.replaceAll(currentSeed, newSeed);
+        const newSeed = crypto.randomUUID().replace(/-/g, "");
+        return (value) => value.replaceAll(currentSeed, newSeed);
       }
     } catch (e) {
       console.error("Error replacing unique widget seed:", e);
     }
-    return template;
+    return void 0;
   }
   static #findUniqueSeed(htmlString, uniqueClassPrefix) {
     const uniqueClass = htmlString.match(
@@ -17171,7 +17269,11 @@ class WidgetsBlockBuilder {
           currentConfig
         });
         LayoutsStripState.copyLayoutSettings(WidgetsBlockConfigUtils.getBlockUUID(currentConfig), config.blockUUID);
-        this.api.getDocumentModifier().modifyHtml(node).setNodeConfig(config);
+        const documentModifier = this.api.getDocumentModifier();
+        documentModifier.modifyHtml(node).setNodeConfig(config);
+        if (currentConfig?.blockUUID) {
+          WidgetsMarkupUtils.updateCopiedWidgetSeed(node, documentModifier);
+        }
         if (editorLocationUrl && !currentConfig?.jsonConfig && !config.jsonConfig.options?.center && !config.jsonConfig.options?.locations?.length) {
           void WidgetService.initializeWidgetLocation({ editorLocationUrl, config, widgetConfig: widgetConfig2, api: this.api });
         }
@@ -17864,11 +17966,26 @@ const panelStyles = `/*Widgets Panel*/
     height: 100%;
 }
 
-/*The chat fills the space under the layouts strip, so the 9px gap under it is padding, the same as at its sides*/
-.widgets-ai-panel-layout #ui-editor-widgets-ai-panel-container {
-    flex: 1 1 auto;
-    min-height: 0;
+.widgets-ai-panel-layout .widgets-ai-disclaimer {
+    flex: 0 0 auto;
+}
+
+.widgets-ai-panel-layout .widgets-ai-disclaimer .ai-disclaimer-message {
+    padding: 10px 20px;
+}
+
+.widgets-ai-panel-layout .ai-disclaimer-short .ai-disclaimer-message {
+    /* Compact ChatKit already leaves 9px below its composer. */
+    padding-top: 0;
     padding-bottom: 9px;
+}
+
+/*ChatKit supplies the space below the composer; the disclaimer supplies the panel's bottom inset.*/
+.widgets-ai-panel-layout #ui-editor-widgets-ai-panel-container {
+    flex: 1 0 220px;
+    height: auto;
+    min-height: 220px;
+    padding: 0 12px;
 }
 
 /*Zeplin: layouts strip — 15px 20px padding, 110x75 tiles 15px apart, waves in the background.
@@ -19447,12 +19564,14 @@ class AiPanelUiElementBuilder {
                             <div class="widgets-layouts-strip" role="radiogroup" hidden></div>
                         </div>
                         <div id="ui-editor-widgets-ai-panel-container"></div>
+                        <ue-ai-disclaimer short="true" class="widgets-ai-disclaimer"></ue-ai-disclaimer>
                     </div>
                 `;
       }
       onRender(_container) {
         this.layouts = getWidgetLayouts(widgetConfig2);
         this.layoutsStrip = _container.querySelector(".widgets-layouts-strip");
+        this.aiDisclaimer = _container.querySelector("ue-ai-disclaimer");
         this.renderLayoutsStrip();
         this.renderLayoutQuestion();
         this.settingsChanges = new SettingsChangesQueue({ onFlush: (changes) => this.applySettingsChanges(changes) });
@@ -19739,12 +19858,20 @@ class AiPanelUiElementBuilder {
       getChatKitEventHandlers() {
         return {
           "chatkit.response.start": () => {
+            this.aiResponseInProgress = true;
             LayoutsStripState.setAiResponding(WidgetsBlockConfigUtils.getBlockUUID(this.getValue()), true);
             this.settingsChanges.hold();
           },
           "chatkit.response.end": () => {
             LayoutsStripState.setAiResponding(WidgetsBlockConfigUtils.getBlockUUID(this.getValue()), false);
             this.settingsChanges.release();
+            if (this.aiResponseInProgress) {
+              this.aiDisclaimer?.dispatchEvent(new CustomEvent("aiGenerationCompleted"));
+            }
+            this.aiResponseInProgress = false;
+          },
+          "chatkit.error": () => {
+            this.aiResponseInProgress = false;
           },
           "chatkit.effect": (event) => {
             const { name, data } = event.detail;
@@ -20687,6 +20814,30 @@ const widgetsConfig = [
     { id: "scratcher", name: "Scratcher", thumbnailUrl: ICON_DATA_URI$1 }
   ], false, { show_title: true, styles: { title_color: "#333333", title_size: "20px", title_padding: "20px 20px 10px 0" } })
 ];
+const swatchesId = "00000000-0000-0000-0000-00000000a003";
+const seed = "8fed4a7ad4284dd0b5be77a3c16f2c70";
+widgetsConfig.push({
+  ...buildWidgetConfig(swatchesId, "Color Swatches", [{ id: "availability-list", name: "Availability list" }], false),
+  showAmpOnlyForBothMimeTypeView: true,
+  initialTemplate: `<td data-widget="${swatchesId}"><table class="w-pref-${seed}"><tbody>
+    <tr class="es-visible-amp-html-only"><td class="esd-block-html">
+      <amp-state id="palette_${seed}"><script type="application/json">{"selected":0}<\/script></amp-state>
+      <p [text]="palette_${seed}.selected">AMP palette</p>
+    </td></tr>
+    <tr class="es-visible-simple-html-only"><td class="esd-block-html"><div>
+    <style>
+      .w-pref-${seed} input {position:absolute;opacity:0;width:1px;height:1px}
+      .w-pref-${seed} label {display:inline-block;padding:8px}
+      .w-pref-${seed} .status {display:none}
+      .w-pref-${seed} #blue_${seed}:checked ~ .status-blue {display:block}
+      .w-pref-${seed} #red_${seed}:checked ~ .status-red {display:block}
+    </style>
+    <input type="radio" name="color_${seed}" id="blue_${seed}" checked>
+    <input type="radio" name="color_${seed}" id="red_${seed}">
+    <label for="blue_${seed}">Blue</label><label for="red_${seed}">Red</label>
+    <p class="status status-blue">Blue available</p><p class="status status-red">Red sold out</p>
+  </div></td></tr></tbody></table></td>`
+});
 const extensionBuilder = new ExtensionBuilder$1().addStyles(panelStyles).withLocalization(LocalizationBuilder.buildLocalization(widgetsConfig)).withSettingsPanelRegistry(WidgetsPanelRegistryBuilder.buildWidgetsSettingsPanel(widgetsConfig)).addModulesPanelTab(WidgetsPanelBuilder.buildWidgetsPanel(widgetsConfig)).addUiElement(HoveredIconUiElement).addUiElement(NavHeaderUiElement).addUiElement(LayoutsToggleUiElement).addUiElement(WidgetMenuUiElement);
 widgetsConfig.forEach((widgetConfig2) => {
   extensionBuilder.addBlock(WidgetsBlockBuilder.buildBlock(widgetConfig2));
@@ -20774,6 +20925,7 @@ const extensionsMap = {
   reinitializedExtension,
   externalAiAssistant,
   externalMergeTagsPopup,
+  externalMergeTagsPopupInsertAtCursor,
   externalDisplayConditions,
   externalDisplayConditionsContextMenu,
   externalDisplayConditionsExtraData,
@@ -20824,6 +20976,9 @@ const extensionsMap = {
   extensionContainerBorderControl,
   expandableControlExtension: expandableControlExtension$1,
   buttonExtensionBlock,
+  selfRemovingButton,
+  buttonDeletedOnCreation: createSelfRemovingButtonExtension(),
+  buttonReplacedWithEmptyContainer: createSelfRemovingButtonExtension({ replace: true }),
   extensionVisibleBuiltControl,
   extensionCustomTitle,
   elementLockCategoryControl,

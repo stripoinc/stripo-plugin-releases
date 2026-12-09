@@ -1,4 +1,6 @@
 {
+	"Increase {fieldLabel} by {step}": "{fieldLabel} değerini {step} artır",
+	"Decrease {fieldLabel} by {step}": "{fieldLabel} değerini {step} azalt",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "Yerel kurtarma depolaması kullanılamıyor. Bu cihazdaki bazı değişiklikler okunamadı. Bu düzenleyiciyi kapatmadan önce kullanılabilir tüm değişiklikleri dışa aktarın.",
 	"Discard exported changes": "Dışa aktarılan değişiklikleri at",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "Dışa aktarılan değişiklikler sunucuya kaydedilmedi. Bu değişiklikler olmadan devam etmek için bunları bu cihazdan kaldırın.",

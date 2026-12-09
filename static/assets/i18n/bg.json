@@ -1,4 +1,6 @@
 {
+	"Increase {fieldLabel} by {step}": "Увеличаване на {fieldLabel} с {step}",
+	"Decrease {fieldLabel} by {step}": "Намаляване на {fieldLabel} с {step}",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "Локалното хранилище за възстановяване не е достъпно. Някои промени на това устройство не можаха да бъдат прочетени. Експортирайте всички налични промени, преди да затворите този редактор.",
 	"Discard exported changes": "Отхвърляне на експортираните промени",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "Експортираните промени не са запазени на сървъра. Отхвърлете ги на това устройство, за да продължите без тези промени.",

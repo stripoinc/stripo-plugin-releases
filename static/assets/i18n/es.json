@@ -1,4 +1,6 @@
 {
+	"Increase {fieldLabel} by {step}": "Aumentar {fieldLabel} en {step}",
+	"Decrease {fieldLabel} by {step}": "Reducir {fieldLabel} en {step}",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "El almacenamiento local de recuperación no está disponible. No se pudieron leer algunos cambios de este dispositivo. Exporte todos los cambios disponibles antes de cerrar este editor.",
 	"Discard exported changes": "Descartar cambios exportados",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "Los cambios exportados no se han guardado en el servidor. Descártelos de este dispositivo para continuar sin ellos.",

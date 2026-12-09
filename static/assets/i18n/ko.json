@@ -1,4 +1,6 @@
 {
+	"Increase {fieldLabel} by {step}": "{fieldLabel} {step} 늘리기",
+	"Decrease {fieldLabel} by {step}": "{fieldLabel} {step} 줄이기",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "로컬 복구 저장소를 사용할 수 없습니다. 이 기기의 일부 변경 사항을 읽을 수 없습니다. 이 편집기를 닫기 전에 사용 가능한 모든 변경 사항을 내보내세요.",
 	"Discard exported changes": "내보낸 변경 사항 삭제",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "내보낸 변경 사항은 서버에 저장되지 않았습니다. 이 변경 사항 없이 계속하려면 이 기기에서 삭제하세요.",

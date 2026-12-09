@@ -1,4 +1,6 @@
 {
+	"Increase {fieldLabel} by {step}": "Zvětšit {fieldLabel} o {step}",
+	"Decrease {fieldLabel} by {step}": "Zmenšit {fieldLabel} o {step}",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "Místní úložiště pro obnovení není dostupné. Některé změny v tomto zařízení se nepodařilo přečíst. Před zavřením tohoto editoru exportujte všechny dostupné změny.",
 	"Discard exported changes": "Zahodit exportované změny",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "Exportované změny nebyly uloženy na server. Zahoďte je v tomto zařízení, abyste mohli pokračovat bez těchto změn.",

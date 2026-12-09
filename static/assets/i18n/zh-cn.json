@@ -1,4 +1,6 @@
 {
+	"Increase {fieldLabel} by {step}": "{fieldLabel}增加 {step}",
+	"Decrease {fieldLabel} by {step}": "{fieldLabel}减少 {step}",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "本地恢复存储不可用。无法读取此设备上的部分更改。请在关闭此编辑器之前导出所有可用的更改。",
 	"Discard exported changes": "放弃已导出的更改",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "已导出的更改尚未保存到服务器。请从此设备中放弃这些更改，以便在不保留这些更改的情况下继续。",

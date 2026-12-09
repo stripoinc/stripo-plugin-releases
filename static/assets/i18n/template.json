@@ -1,4 +1,9 @@
 {
+	"This feature uses artificial intelligence. AI-generated content may be inaccurate, incomplete or inappropriate. You are responsible for reviewing and verifying the output before using or publishing it.": "This feature uses artificial intelligence. AI-generated content may be inaccurate, incomplete or inappropriate. You are responsible for reviewing and verifying the output before using or publishing it.",
+	"AI may be inaccurate. Review before use.": "AI may be inaccurate. Review before use.",
+	"AI Policy": "AI Policy",
+	"This feature uses artificial intelligence.": "This feature uses artificial intelligence.",
+	"AI-generated content may be inaccurate, incomplete or inappropriate. You are responsible for reviewing and verifying the output before using or publishing it.": "AI-generated content may be inaccurate, incomplete or inappropriate. You are responsible for reviewing and verifying the output before using or publishing it.",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.",
 	"Discard exported changes": "Discard exported changes",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "The exported changes have not been saved to the server. Discard them from this device to continue without these changes.",
@@ -2049,6 +2054,8 @@
 	"Search for common images": "Search for common images",
 	"Search for emoji": "Search for emoji",
 	"No projects available": "No projects available",
+	"Projects you can’t access": "Projects you can’t access",
+	"No permission to manage modules": "No permission to manage modules",
 	"Disconnect": "Disconnect",
 	"Confirm": "Confirm",
 	"Confirm deletion": "Confirm deletion",

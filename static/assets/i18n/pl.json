@@ -1,4 +1,6 @@
 {
+	"Increase {fieldLabel} by {step}": "Zwiększ {fieldLabel} o {step}",
+	"Decrease {fieldLabel} by {step}": "Zmniejsz {fieldLabel} o {step}",
 	"Local recovery storage is unavailable. Some changes on this device could not be read. Export any available changes before closing this editor.": "Lokalny magazyn odzyskiwania jest niedostępny. Nie udało się odczytać niektórych zmian na tym urządzeniu. Wyeksportuj wszystkie dostępne zmiany przed zamknięciem edytora.",
 	"Discard exported changes": "Odrzuć wyeksportowane zmiany",
 	"The exported changes have not been saved to the server. Discard them from this device to continue without these changes.": "Wyeksportowane zmiany nie zostały zapisane na serwerze. Odrzuć je na tym urządzeniu, aby kontynuować bez tych zmian.",
