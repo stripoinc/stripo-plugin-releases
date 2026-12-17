@@ -13,15 +13,15 @@
    "stripo/stripo-security-service": "20261129-1820_adf436a",
    "stripo/stripo-timer-api": "20261204-1203_6e9b07c",
    "stripo/countdowntimer": "20261028-r0713_220d12d_develop",
-   "stripo/merge-service": "20261208-1931_42ff6d6",
-   "stripo/env-adapter-service": "20261206-1323_b08f419",
+   "stripo/merge-service": "20261215-1414_193f1dc",
+   "stripo/env-adapter-service": "20261215-1412_193f1dc",
    "stripo/ai-service": "20261204-1203_6e9b07c",
-   "stripo/coediting-core-service": "20261206-1323_b08f419",
+   "stripo/coediting-core-service": "20261215-1412_193f1dc",
    "stripo/stripo-calendar-link-service": "20261204-1152_6e9b07c",
-   "stripo/ui-editor-widgets-registry-service": "20261203-1349_b1fb750",
+   "stripo/ui-editor-widgets-registry-service": "20261209-2342_c8fc55c",
    "stripo/convo-core-chat-server": "20261104-1634_dc4c8bc",
    "stripo/stripo-video-processing-service": "20261129-1826_adf436a",
    "stripo/stripo-url-validator-service": "20261129-1826_adf436a",
    "stripo/stripo-video-metadata-service": "20261129-1825_adf436a",
-   "stripo/browser-pool-service": "20261206-1324_b08f419"
+   "stripo/browser-pool-service": "20261215-1414_193f1dc"
 }
