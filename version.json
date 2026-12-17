@@ -12,7 +12,7 @@
    "stripo/stripo-plugin-statistics-service": "20261204-1251_523f578",
    "stripo/stripo-security-service": "20261129-1820_adf436a",
    "stripo/stripo-timer-api": "20261204-1203_6e9b07c",
-   "stripo/countdowntimer": "20261028-r0713_220d12d_develop",
+   "stripo/countdowntimer": "20261209-r1330_8b797f6_develop",
    "stripo/merge-service": "20261215-1414_193f1dc",
    "stripo/env-adapter-service": "20261215-1412_193f1dc",
    "stripo/ai-service": "20261204-1203_6e9b07c",
