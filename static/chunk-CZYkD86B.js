@@ -1,1 +1,0 @@
-import{Is as s}from"./main-NXOV6VC6.js";function t(){return new(s())(new URL(`worker-L7ULUQVL.js`,import.meta.url),{type:`module`})}export{t as createConfiguredGuestWorker};

@@ -1,4 +1,4 @@
-import{$d as gQ,Qi as $B,Qn as pO,Yl as S,xf as xn,yf as vQ}from"./main-NXOV6VC6.js";function E(e){let I=e;for(;I;){let r=getComputedStyle(I).backgroundColor;if(r&&!xn(r))return I;I=I.parentElement}return e}var u=/\sue-id="([^"]+)"/g;function p(e){return e.replace(u,``)}function N(e){return pO(e.hasClass(`esd-hidden-preheader`),e.getAttribute(`itemtype`)?.toString())}var g=`
+import{$i as $B,$n as pO,Sf as xn,Xl as S,bf as vQ,ef as gQ}from"./main-Z5VBBMSA.js";function E(e){let I=e;for(;I;){let r=getComputedStyle(I).backgroundColor;if(r&&!xn(r))return I;I=I.parentElement}return e}var u=/\sue-id="([^"]+)"/g;function p(e){return e.replace(u,``)}function N(e){return pO(e.hasClass(`esd-hidden-preheader`),e.getAttribute(`itemtype`)?.toString())}var g=`
 Your role is accessibility compliance checker for html email templates.
 
 I'm implementing accessibility testing for my product \u2013 web HTML editor for Email templates.
