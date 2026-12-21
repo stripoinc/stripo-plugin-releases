@@ -31404,6 +31404,19 @@ var CssModelModificationPanel = class extends SettingsPanelRegistry {
 	}
 };
 var settings_panel_extension_css_model_modification_default = new ExtensionBuilder().withSettingsPanelRegistry(CssModelModificationPanel).build();
+// e2e/tests/extensions/data/settings-panel/removed-display-conditions/settings-panel.extension.removed-display-conditions.js
+var RemovedDisplayConditions = class extends SettingsPanelRegistry {
+	registerBlockControls(blockControlsMap) {
+		[
+			BlockType.STRIPE,
+			BlockType.STRUCTURE,
+			BlockType.CONTAINER
+		].forEach((type) => {
+			blockControlsMap[type].find((tab) => tab.getTabId() === SettingsTab.SETTINGS).deleteControl("displayConditionsV2");
+		});
+	}
+};
+var settings_panel_extension_removed_display_conditions_default = new ExtensionBuilder().withSettingsPanelRegistry(RemovedDisplayConditions).build();
 // e2e/tests/extensions/data/settings-panel/text-block-with-custom-controls/settings-panel.extension.text-block-with-custom-controls.js
 var TextCustomControls = class extends SettingsPanelRegistry {
 	registerBlockControls(blockControlsMap) {
@@ -33710,10 +33723,10 @@ var WidgetsBlockConfigUtils = class WidgetsBlockConfigUtils {
 };
 // first-party-extensions/widgets-panel/src/services/widgetsMarkupUtils.js
 var WidgetsMarkupUtils = class WidgetsMarkupUtils {
-	static prepareExternalWidgetMarkup({ widgetMarkupString, showAmpOnlyForBothMimeTypeView, innerHtml = false, updateUniqueSeed = false }) {
+	static prepareExternalWidgetMarkup({ widgetMarkupString, showAmpOnlyForBothMimeTypeView, innerHtml = false, updateUniqueSeed = false, parseInertly = false }) {
 		const replaceSeed = updateUniqueSeed ? WidgetsMarkupUtils.#createSeedReplacer(widgetMarkupString) : void 0;
 		const decodedHtmlStr = replaceSeed ? replaceSeed(widgetMarkupString) : widgetMarkupString;
-		const wrapper = document.createElement("tr");
+		const wrapper = (parseInertly ? document.createElement("template").content.ownerDocument : document).createElement("tr");
 		wrapper.innerHTML = decodedHtmlStr;
 		if (showAmpOnlyForBothMimeTypeView) {
 			const ampVersionNode = wrapper.querySelector(".es-visible-amp-html-only");
@@ -34612,6 +34625,7 @@ var WidgetsBlockBuilder = class {
 				return WidgetsMarkupUtils.prepareExternalWidgetMarkup({
 					widgetMarkupString: widgetConfig.initialTemplate,
 					showAmpOnlyForBothMimeTypeView: widgetConfig.showAmpOnlyForBothMimeTypeView,
+					parseInertly: true,
 					updateUniqueSeed: true
 				});
 			}
@@ -37480,6 +37494,7 @@ var extensionsMap = {
 	textBlockWithCustomControls: settings_panel_extension_text_block_with_custom_controls_default,
 	textBlockWithExtendedControls: settings_panel_extension_text_block_with_extended_controls_default,
 	textBlockWithRemovedControl: settings_panel_extension_text_block_with_removed_control_default,
+	removedDisplayConditions: settings_panel_extension_removed_display_conditions_default,
 	baseImageBlockExtension: block_extension_image_default,
 	callbackLifecycleBlock: block_extension_callbackLifecycle_default,
 	displayConditionsRegression: control_extension_displayConditions_default,

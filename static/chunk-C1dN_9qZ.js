@@ -1,4 +1,4 @@
-import{Df as D,Ki as Kt,Of as E,Zi as wt}from"./main-Z5VBBMSA.js";var S=`ed9976-qa-stand`;var T=`ed9976QaHostMode`;function L(c){let m=document.createElement(S),b=m.attachShadow({mode:`open`});b.innerHTML=`
+import{Ki as Kt,Of as D,Zi as wt,kf as E}from"./main-ALNPVE3I.js";var S=`ed9976-qa-stand`;var T=`ed9976QaHostMode`;function L(c){let m=document.createElement(S),b=m.attachShadow({mode:`open`});b.innerHTML=`
     <style>
       :host{position:fixed;right:12px;bottom:12px;z-index:2147483647;font:12px/1.4 system-ui;color:#172033}
       details{width:360px;max-height:70vh;overflow:auto;background:#fff;border:2px solid #9355dd;border-radius:8px;box-shadow:0 3px 20px #0004}
