@@ -13,15 +13,15 @@
    "stripo/stripo-security-service": "20261211-0056_f0679de",
    "stripo/stripo-timer-api": "20261221-1031_9710011",
    "stripo/countdowntimer": "20261220-r0927_f3b5c1d_feature",
-   "stripo/merge-service": "20261221-1108_b093bcc",
-   "stripo/env-adapter-service": "20261218-1241_1b37808",
+   "stripo/merge-service": "20261222-0912_5254290",
+   "stripo/env-adapter-service": "20261221-1510_6c97a44",
    "stripo/ai-service": "20261221-1031_9710011",
-   "stripo/coediting-core-service": "20261218-1241_1b37808",
+   "stripo/coediting-core-service": "20261221-1509_6c97a44",
    "stripo/stripo-calendar-link-service": "20261221-1021_9710011",
    "stripo/ui-editor-widgets-registry-service": "20261221-1356_16ebea7",
    "stripo/convo-core-chat-server": "20261104-1634_dc4c8bc",
    "stripo/stripo-video-processing-service": "20261221-1021_9710011",
    "stripo/stripo-url-validator-service": "20261221-1014_9710011",
    "stripo/stripo-video-metadata-service": "20261221-1011_9710011",
-   "stripo/browser-pool-service": "20261218-1243_1b37808"
+   "stripo/browser-pool-service": "20261221-1512_6c97a44"
 }

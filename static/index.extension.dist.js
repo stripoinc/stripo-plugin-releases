@@ -27292,6 +27292,11 @@ var PanelRegistry$33 = class extends SettingsPanelRegistry {
 		controls[ROOT_A] = [new SettingsPanelTab(SettingsTab.STYLES, [TRANSITION_CONTROL])];
 		controls[ROOT_B] = [new SettingsPanelTab(SettingsTab.DATA, [TRANSITION_CONTROL])];
 		controls[BlockType.BLOCK_BUTTON] = [new SettingsPanelTab(SettingsTab.STYLES, [BuiltInControlTypes.BLOCK_BUTTON.BORDER]), new SettingsPanelTab(SettingsTab.DATA, [BuiltInControlTypes.BLOCK_BUTTON.BORDER])];
+		controls[BlockType.BLOCK_IMAGE] = [
+			new SettingsPanelTab(SettingsTab.STYLES, [BuiltInControlTypes.BLOCK_IMAGE.BORDER_RADIUS]),
+			new SettingsPanelTab(SettingsTab.DATA, [BuiltInControlTypes.BLOCK_IMAGE.BORDER_RADIUS]),
+			new SettingsPanelTab(SettingsTab.SETTINGS, [BuiltInControlTypes.BLOCK_IMAGE.IMAGE, BuiltInControlTypes.BLOCK_IMAGE.LINK])
+		];
 		controls[BlockType.BLOCK_TEXT] = [new SettingsPanelTab(SettingsTab.SETTINGS, [BuiltInControlTypes.BLOCK_TEXT.PARAGRAPH_STYLE]), new SettingsPanelTab(SettingsTab.STYLES, ["displayConditionsV2"])];
 	}
 };

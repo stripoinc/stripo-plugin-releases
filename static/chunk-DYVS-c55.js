@@ -1,1 +1,0 @@
-import{Ls as s}from"./main-ALNPVE3I.js";function t(){return new(s())(new URL(`worker-L7ULUQVL.js`,import.meta.url),{type:`module`})}export{t as createConfiguredGuestWorker};
