@@ -5620,7 +5620,7 @@ var NativeUIContracts$1 = {
 			147,
 			148
 		]),
-		callbacks: {}
+		callbacks: { "onConfirmSuggestion": { "type": "native callback" } }
 	},
 	"UE-RADIO-BUTTONS": {
 		value: "json",
@@ -11104,7 +11104,7 @@ var NativeUIContracts = {
 			147,
 			148
 		]),
-		callbacks: {}
+		callbacks: { "onConfirmSuggestion": { "type": "native callback" } }
 	},
 	"UE-RADIO-BUTTONS": {
 		value: "json",
@@ -21824,7 +21824,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				147,
 				148
 			]),
-			callbacks: {}
+			callbacks: { "onConfirmSuggestion": { "type": "native callback" } }
 		},
 		"UE-RADIO-BUTTONS": {
 			value: "json",
