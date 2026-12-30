@@ -1,0 +1,1 @@
+import{Zu as s}from"./main-RHXJWJLK.js";function t(){return new(s())(new URL(`worker-QXWJJNQP.js`,import.meta.url),{type:`module`})}export{t as createConfiguredGuestWorker};

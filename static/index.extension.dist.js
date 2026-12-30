@@ -2234,26 +2234,6 @@ var nativeSchemaFactories$1 = [
 	() => ({
 		"type": "array",
 		"items": {
-			"type": "string",
-			"enum": [
-				"IMAGE",
-				"ICON",
-				"GIF"
-			]
-		}
-	}),
-	() => ({
-		"type": "string",
-		"enum": [
-			"all",
-			"portrait",
-			"landscape",
-			"square"
-		]
-	}),
-	() => ({
-		"type": "array",
-		"items": {
 			"type": "array",
 			"items": {}
 		}
@@ -2283,6 +2263,7 @@ var nativeSchemaFactories$1 = [
 			"MOUSE_OVER_NODE",
 			"CLICK_NODE",
 			"MOUSE_OUT_NODE",
+			"PREVIEW_POINTER_LEFT",
 			"CHANGE_CONTROL_PANEL_TAB",
 			"CONTROL_PANEL_TAB_CHANGED",
 			"SET_CONTROL_PANEL_TAB_HTML",
@@ -2341,7 +2322,6 @@ var nativeSchemaFactories$1 = [
 			"CLOSE_URL_LINK_VALIDATION_MODE",
 			"SET_COLOR_VISION_DEFICIENCY",
 			"UPDATE_CONTROL_PANEL",
-			"SET_ROLLOVER_IMAGE_URL",
 			"BUTTON_HOVER_ICON_PREVIEW_LOADED",
 			"IMAGE_CHANGED",
 			"SIZE_MAXED_OUT",
@@ -2425,6 +2405,7 @@ var nativeSchemaFactories$1 = [
 			"CLOSE_IMAGE_GALLERY",
 			"GALLERY_IMAGE_DROP_STARTING",
 			"GALLERY_IMAGE_DROP_APPLIED",
+			"IMAGE_GALLERY_PREVIEW_RESTORING",
 			"DISCARD_IMAGE_GALLERY_DRAFT",
 			"OPEN_AMP_FORM_SUBMIT_CONTROLLERS",
 			"OPEN_AMP_FORM_START_AGAIN_CONTROLLERS",
@@ -2471,6 +2452,7 @@ var nativeSchemaFactories$1 = [
 			"SAVE_STARTED",
 			"SAVE_FINISHED",
 			"EXTENSIONS_CONFIGURED",
+			"WASM_CATALOG_CHANGED",
 			"ON_DATA_CHANGED",
 			"REINIT_MODULE_TABS_FOR_TEST",
 			"COMMENTS_UPDATE",
@@ -2498,6 +2480,7 @@ var nativeSchemaFactories$1 = [
 			"SET_VIEW_OPTIONS",
 			"RESET_VIEW_OPTIONS",
 			"UPDATE_THEME_CONFIG_VARIABLES",
+			"EDITOR_THEME_UPDATED",
 			"SET_TEMPLATE_THEME_MODE",
 			"DARKREADER_LOADED",
 			"TOGGLE_IMG_VISIBILITY",
@@ -2590,6 +2573,26 @@ var nativeSchemaFactories$1 = [
 				"status-ignored"
 			]
 		}
+	}),
+	() => ({
+		"type": "array",
+		"items": {
+			"type": "string",
+			"enum": [
+				"IMAGE",
+				"ICON",
+				"GIF"
+			]
+		}
+	}),
+	() => ({
+		"type": "string",
+		"enum": [
+			"all",
+			"portrait",
+			"landscape",
+			"square"
+		]
 	})
 ];
 var nativeInputEntries$1 = [
@@ -3668,6 +3671,12 @@ var nativeInputEntries$1 = [
 		2
 	],
 	[
+		"upload-scope",
+		"uploadScope",
+		0,
+		1
+	],
+	[
 		"translate-config-key1",
 		"translateConfigKey1",
 		0,
@@ -3766,6 +3775,12 @@ var nativeInputEntries$1 = [
 	[
 		"external-url-only",
 		"externalUrlOnly",
+		1,
+		2
+	],
+	[
+		"in-image-gallery",
+		"inImageGallery",
 		1,
 		2
 	],
@@ -4154,6 +4169,24 @@ var nativeInputEntries$1 = [
 		6
 	],
 	[
+		"root-id",
+		"rootId",
+		2,
+		0
+	],
+	[
+		"link-visibility-control",
+		"linkVisibilityControl",
+		0,
+		1
+	],
+	[
+		"show-visibility-hint",
+		"showVisibilityHint",
+		1,
+		2
+	],
+	[
 		"rules-hidden",
 		"rulesHidden",
 		1,
@@ -4176,6 +4209,24 @@ var nativeInputEntries$1 = [
 		"variables",
 		0,
 		6
+	],
+	[
+		"smart-block-root-id",
+		"smartBlockRootId",
+		0,
+		0
+	],
+	[
+		"visibility-enabled",
+		"visibilityEnabled",
+		1,
+		2
+	],
+	[
+		"can-configure-visibility",
+		"canConfigureVisibility",
+		1,
+		2
 	],
 	[
 		"reserved-variables",
@@ -4212,6 +4263,12 @@ var nativeInputEntries$1 = [
 		"fields",
 		0,
 		6
+	],
+	[
+		"visibility-by-item",
+		"visibilityByItem",
+		0,
+		1
 	],
 	[
 		"initial-index",
@@ -4262,66 +4319,6 @@ var nativeInputEntries$1 = [
 		2
 	],
 	[
-		"apply-stock-image-immediately",
-		"applyStockImageImmediately",
-		1,
-		2
-	],
-	[
-		"close-ai-image-after-select",
-		"closeAiImageAfterSelect",
-		1,
-		2
-	],
-	[
-		"delegate-draft-image-finalization",
-		"delegateDraftImageFinalization",
-		1,
-		2
-	],
-	[
-		"gallery-id",
-		"galleryId",
-		0,
-		1
-	],
-	[
-		"disable-empty-animation",
-		"disableEmptyAnimation",
-		1,
-		2
-	],
-	[
-		"active-external-url",
-		"activeExternalUrl",
-		0,
-		0
-	],
-	[
-		"hide-stock-tabs",
-		"hideStockTabs",
-		0,
-		12
-	],
-	[
-		"entry-point",
-		"entryPoint",
-		0,
-		1
-	],
-	[
-		"initial-orientation",
-		"initialOrientation",
-		0,
-		13
-	],
-	[
-		"drag-to-document",
-		"dragToDocument",
-		1,
-		2
-	],
-	[
 		"left",
 		"left",
 		3,
@@ -4343,7 +4340,7 @@ var nativeInputEntries$1 = [
 		"items",
 		"items",
 		0,
-		14
+		12
 	],
 	[
 		"selected-tab",
@@ -4409,7 +4406,7 @@ var nativeInputEntries$1 = [
 		"close-event-type",
 		"closeEventType",
 		0,
-		15
+		13
 	],
 	[
 		"image-class",
@@ -4433,7 +4430,7 @@ var nativeInputEntries$1 = [
 		"visibility",
 		"visibility",
 		2,
-		16
+		14
 	],
 	[
 		"transform",
@@ -4652,6 +4649,12 @@ var nativeInputEntries$1 = [
 		2
 	],
 	[
+		"module-form-panel",
+		"moduleFormPanel",
+		1,
+		2
+	],
+	[
 		"show-close-icon",
 		"showCloseIcon",
 		1,
@@ -4721,7 +4724,7 @@ var nativeInputEntries$1 = [
 		"selected-filter",
 		"selectedFilter",
 		0,
-		17
+		15
 	],
 	[
 		"is-pulse",
@@ -4769,7 +4772,7 @@ var nativeInputEntries$1 = [
 		"structure-type",
 		"structureType",
 		0,
-		18
+		16
 	],
 	[
 		"draggable",
@@ -4913,7 +4916,7 @@ var nativeInputEntries$1 = [
 		"request-origin",
 		"requestOrigin",
 		0,
-		19
+		17
 	],
 	[
 		"settings",
@@ -5051,7 +5054,7 @@ var nativeInputEntries$1 = [
 		"type",
 		"type",
 		2,
-		20
+		18
 	],
 	[
 		"single-promo",
@@ -5117,7 +5120,7 @@ var nativeInputEntries$1 = [
 		"steps",
 		"steps",
 		0,
-		21
+		19
 	],
 	[
 		"steps-limit",
@@ -5196,6 +5199,66 @@ var nativeInputEntries$1 = [
 		"commentIndex",
 		0,
 		3
+	],
+	[
+		"apply-stock-image-immediately",
+		"applyStockImageImmediately",
+		1,
+		2
+	],
+	[
+		"close-ai-image-after-select",
+		"closeAiImageAfterSelect",
+		1,
+		2
+	],
+	[
+		"delegate-draft-image-finalization",
+		"delegateDraftImageFinalization",
+		1,
+		2
+	],
+	[
+		"gallery-id",
+		"galleryId",
+		0,
+		1
+	],
+	[
+		"disable-empty-animation",
+		"disableEmptyAnimation",
+		1,
+		2
+	],
+	[
+		"active-external-url",
+		"activeExternalUrl",
+		0,
+		0
+	],
+	[
+		"hide-stock-tabs",
+		"hideStockTabs",
+		0,
+		20
+	],
+	[
+		"entry-point",
+		"entryPoint",
+		0,
+		1
+	],
+	[
+		"initial-orientation",
+		"initialOrientation",
+		0,
+		21
+	],
+	[
+		"drag-to-document",
+		"dragToDocument",
+		1,
+		2
 	]
 ];
 function nativeInputs$1(indices) {
@@ -5347,6 +5410,26 @@ var NativeUIContracts$1 = {
 			51,
 			29,
 			33
+		]),
+		callbacks: {}
+	},
+	"UE-IMAGE-FIELD": {
+		value: "json",
+		attributes: /* @__PURE__ */ nativeInputs$1([
+			0,
+			1,
+			2,
+			3,
+			4,
+			5,
+			6,
+			7,
+			8,
+			9,
+			10,
+			11,
+			12,
+			13
 		]),
 		callbacks: {}
 	},
@@ -5798,8 +5881,10 @@ var NativeUIContracts$1 = {
 			193,
 			194,
 			195,
+			196,
 			61,
-			62
+			62,
+			197
 		]),
 		callbacks: {}
 	},
@@ -5820,15 +5905,15 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			196,
-			197,
 			198,
 			199,
 			200,
 			201,
-			179,
+			202,
+			203,
 			180,
-			181
+			181,
+			182
 		]),
 		callbacks: {}
 	},
@@ -5849,9 +5934,9 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			202,
-			203,
-			204
+			204,
+			205,
+			206
 		]),
 		callbacks: {}
 	},
@@ -5896,8 +5981,6 @@ var NativeUIContracts$1 = {
 			40,
 			41,
 			42,
-			205,
-			206,
 			207,
 			208,
 			209,
@@ -5909,7 +5992,9 @@ var NativeUIContracts$1 = {
 			215,
 			216,
 			217,
-			218
+			218,
+			219,
+			220
 		]),
 		callbacks: {}
 	},
@@ -5941,8 +6026,8 @@ var NativeUIContracts$1 = {
 			47,
 			82,
 			127,
-			219,
-			220
+			221,
+			222
 		]),
 		callbacks: {}
 	},
@@ -5963,11 +6048,11 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			221,
-			222,
 			223,
 			224,
 			225,
+			226,
+			227,
 			104
 		]),
 		callbacks: {}
@@ -6013,11 +6098,11 @@ var NativeUIContracts$1 = {
 			40,
 			41,
 			42,
-			226,
-			209,
-			227,
-			210,
-			208
+			228,
+			211,
+			229,
+			212,
+			210
 		]),
 		callbacks: {}
 	},
@@ -6032,7 +6117,7 @@ var NativeUIContracts$1 = {
 			5,
 			6,
 			7,
-			228,
+			230,
 			9,
 			10,
 			11,
@@ -6049,15 +6134,15 @@ var NativeUIContracts$1 = {
 			47,
 			82,
 			127,
-			229,
-			230,
-			219,
 			231,
 			232,
+			221,
 			233,
 			234,
 			235,
-			236
+			236,
+			237,
+			238
 		]),
 		callbacks: {}
 	},
@@ -6080,20 +6165,20 @@ var NativeUIContracts$1 = {
 			13,
 			24,
 			26,
-			216,
-			215,
-			211,
-			207,
 			218,
-			205,
-			210,
+			217,
+			213,
 			209,
+			220,
+			207,
+			212,
+			211,
 			19,
 			27,
 			21,
-			217,
-			208,
-			226
+			219,
+			210,
+			228
 		]),
 		callbacks: {}
 	},
@@ -6114,23 +6199,23 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			226,
+			228,
 			24,
 			26,
-			237,
+			239,
 			21,
-			210,
-			209,
+			212,
+			211,
 			19,
 			27,
-			238,
-			239,
 			240,
 			241,
+			242,
+			243,
 			41,
 			40,
 			39,
-			242
+			244
 		]),
 		callbacks: {}
 	},
@@ -6156,12 +6241,12 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			243,
-			244,
-			24,
 			245,
 			246,
-			247
+			24,
+			247,
+			248,
+			249
 		]),
 		callbacks: {}
 	},
@@ -6193,14 +6278,14 @@ var NativeUIContracts$1 = {
 			47,
 			82,
 			127,
-			219,
-			220,
-			248,
-			249,
+			221,
+			222,
 			250,
-			230,
 			251,
-			252
+			252,
+			232,
+			253,
+			254
 		]),
 		callbacks: {}
 	},
@@ -6215,7 +6300,7 @@ var NativeUIContracts$1 = {
 			5,
 			6,
 			7,
-			253,
+			255,
 			9,
 			10,
 			11,
@@ -6232,20 +6317,20 @@ var NativeUIContracts$1 = {
 			47,
 			82,
 			127,
-			254,
-			255,
-			218,
-			229,
 			256,
 			257,
-			248,
-			249,
-			250,
-			230,
-			251,
+			220,
+			231,
 			258,
-			219,
-			233
+			259,
+			250,
+			251,
+			252,
+			232,
+			253,
+			260,
+			221,
+			235
 		]),
 		callbacks: {}
 	},
@@ -6277,8 +6362,8 @@ var NativeUIContracts$1 = {
 			47,
 			82,
 			127,
-			219,
-			220
+			221,
+			222
 		]),
 		callbacks: {}
 	},
@@ -6299,8 +6384,11 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			259,
-			260
+			261,
+			262,
+			263,
+			264,
+			265
 		]),
 		callbacks: {}
 	},
@@ -6321,10 +6409,13 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			261,
-			262,
-			263,
-			264
+			266,
+			267,
+			268,
+			269,
+			270,
+			271,
+			272
 		]),
 		callbacks: {}
 	},
@@ -6345,11 +6436,11 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			263,
-			265,
-			266,
-			267,
-			268
+			268,
+			273,
+			274,
+			275,
+			276
 		]),
 		callbacks: {}
 	},
@@ -6370,9 +6461,10 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			269,
+			277,
 			103,
-			270
+			278,
+			279
 		]),
 		callbacks: {}
 	},
@@ -6393,8 +6485,8 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			271,
-			272
+			280,
+			281
 		]),
 		callbacks: {}
 	},
@@ -6439,10 +6531,10 @@ var NativeUIContracts$1 = {
 			73,
 			74,
 			75,
-			273,
-			274,
-			275,
-			276
+			282,
+			283,
+			284,
+			285
 		]),
 		callbacks: {}
 	},
@@ -6463,77 +6555,19 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			274,
-			275,
-			277,
-			276
-		]),
-		callbacks: {}
-	},
-	"UE-IMAGE-GALLERY": {
-		value: "json",
-		attributes: /* @__PURE__ */ nativeInputs$1([
-			0,
-			1,
-			2,
-			3,
-			4,
-			5,
-			6,
-			7,
-			8,
-			9,
-			10,
-			11,
-			12,
-			13,
-			188,
-			189,
-			190,
-			191,
-			176,
-			278,
-			279,
-			280,
-			281,
-			282,
 			283,
 			284,
-			285,
 			286,
-			287
+			285
 		]),
-		callbacks: {
-			"successCallback": { "type": "native callback" },
-			"cancelCallback": { "type": "native callback" }
-		}
+		callbacks: {}
 	},
 	"UE-QUOTAS-BADGE": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			287,
 			288,
-			289,
-			290
-		]),
-		callbacks: {}
-	},
-	"UE-IMAGE-GALLERY-AI": {
-		value: "json",
-		attributes: /* @__PURE__ */ nativeInputs$1([
-			0,
-			1,
-			2,
-			3,
-			4,
-			5,
-			6,
-			7,
-			8,
-			9,
-			10,
-			11,
-			12,
-			13
+			289
 		]),
 		callbacks: {}
 	},
@@ -6554,8 +6588,8 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
+			290,
 			291,
-			292,
 			77
 		]),
 		callbacks: {}
@@ -6631,7 +6665,7 @@ var NativeUIContracts$1 = {
 			5,
 			6,
 			7,
-			253,
+			255,
 			9,
 			10,
 			11,
@@ -6643,7 +6677,7 @@ var NativeUIContracts$1 = {
 			86,
 			87,
 			88,
-			293,
+			292,
 			90,
 			91,
 			92,
@@ -6676,7 +6710,7 @@ var NativeUIContracts$1 = {
 			119,
 			120,
 			121,
-			294,
+			293,
 			123,
 			124,
 			125
@@ -6702,9 +6736,9 @@ var NativeUIContracts$1 = {
 			13,
 			24,
 			33,
-			295,
+			294,
 			26,
-			296
+			295
 		]),
 		callbacks: {}
 	},
@@ -6719,7 +6753,7 @@ var NativeUIContracts$1 = {
 			5,
 			6,
 			7,
-			253,
+			255,
 			9,
 			10,
 			11,
@@ -6768,7 +6802,7 @@ var NativeUIContracts$1 = {
 			123,
 			124,
 			125,
-			297
+			296
 		]),
 		callbacks: {}
 	},
@@ -6783,7 +6817,7 @@ var NativeUIContracts$1 = {
 			5,
 			6,
 			7,
-			228,
+			230,
 			9,
 			10,
 			11,
@@ -6792,9 +6826,9 @@ var NativeUIContracts$1 = {
 			133,
 			134,
 			132,
+			297,
 			298,
-			299,
-			300
+			299
 		]),
 		callbacks: {}
 	},
@@ -6815,8 +6849,8 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			301,
-			302
+			300,
+			301
 		]),
 		callbacks: {}
 	},
@@ -6825,12 +6859,12 @@ var NativeUIContracts$1 = {
 		attributes: /* @__PURE__ */ nativeInputs$1([
 			46,
 			128,
+			302,
 			303,
-			304,
 			3,
+			304,
 			305,
-			306,
-			307
+			306
 		]),
 		callbacks: {}
 	},
@@ -6851,7 +6885,7 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
-			308
+			307
 		]),
 		callbacks: {}
 	},
@@ -6872,9 +6906,9 @@ var NativeUIContracts$1 = {
 			11,
 			12,
 			13,
+			308,
 			309,
-			310,
-			311
+			310
 		]),
 		callbacks: {}
 	},
@@ -6901,12 +6935,13 @@ var NativeUIContracts$1 = {
 	"UE-POPUP-PANEL": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
+			314,
 			0,
+			315,
 			316,
 			317,
 			318,
@@ -6916,8 +6951,7 @@ var NativeUIContracts$1 = {
 			322,
 			323,
 			324,
-			325,
-			326
+			325
 		]),
 		callbacks: {
 			"onSaveClick": { "type": "native callback" },
@@ -6942,10 +6976,10 @@ var NativeUIContracts$1 = {
 			12,
 			13,
 			103,
+			326,
 			327,
 			328,
-			329,
-			330
+			329
 		]),
 		callbacks: {
 			"onApplyClick": { "type": "native callback" },
@@ -6956,56 +6990,56 @@ var NativeUIContracts$1 = {
 	"UE-DISPLAY-CONDITION-FORM": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
-			331
+			314,
+			330
 		]),
 		callbacks: {}
 	},
 	"UE-CONTAINER": {
 		value: "none",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
 	"UE-FORM": {
 		value: "none",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
 	"UE-RESPONSIVE-CONTAINER": {
 		value: "none",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
 	"GENERIC": {
 		value: "none",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
@@ -7028,20 +7062,20 @@ var NativeUIContracts$1 = {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
 			3,
+			331,
 			332,
 			333,
 			334,
 			335,
 			336,
 			337,
-			338,
-			339
+			338
 		]),
 		callbacks: {}
 	},
 	"UE-MAIN-TABS-PANEL": {
 		value: "json",
-		attributes: /* @__PURE__ */ nativeInputs$1([340]),
+		attributes: /* @__PURE__ */ nativeInputs$1([339]),
 		callbacks: {}
 	},
 	"UE-HEADER": {
@@ -7052,15 +7086,16 @@ var NativeUIContracts$1 = {
 	"UE-SIMPLE-PANEL": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
+			314,
 			0,
+			340,
 			341,
-			342,
-			318
+			317,
+			342
 		]),
 		callbacks: {}
 	},
@@ -7125,7 +7160,7 @@ var NativeUIContracts$1 = {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
 			360,
-			197,
+			199,
 			361
 		]),
 		callbacks: {}
@@ -7153,11 +7188,11 @@ var NativeUIContracts$1 = {
 	"UE-MAIN-EDITOR-CONTAINER": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
@@ -7189,7 +7224,7 @@ var NativeUIContracts$1 = {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
 			89,
-			253,
+			255,
 			374,
 			375,
 			376,
@@ -7206,7 +7241,7 @@ var NativeUIContracts$1 = {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
 			360,
-			304,
+			303,
 			378,
 			379
 		]),
@@ -7215,13 +7250,13 @@ var NativeUIContracts$1 = {
 	"UE-LOCK-CONTAINER": {
 		value: "none",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
+			314,
 			360,
-			304,
+			303,
 			378,
 			379
 		]),
@@ -7273,7 +7308,7 @@ var NativeUIContracts$1 = {
 			384,
 			385,
 			386,
-			217,
+			219,
 			387,
 			3
 		]),
@@ -7350,7 +7385,7 @@ var NativeUIContracts$1 = {
 			5,
 			6,
 			7,
-			253,
+			255,
 			9,
 			10,
 			11,
@@ -7364,25 +7399,25 @@ var NativeUIContracts$1 = {
 	"UE-ORDERABLE-ITEM": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
+			314,
 			403,
 			404,
-			310
+			309
 		]),
 		callbacks: {}
 	},
 	"UE-CLICKABLE-ITEM": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
+			314,
 			405
 		]),
 		callbacks: { "clickedCallback": { "type": "native callback" } }
@@ -7390,33 +7425,33 @@ var NativeUIContracts$1 = {
 	"UE-WIDE-PANEL-AREA": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
 	"UE-FIXED-PANEL-AREA": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
 	"UE-NARROW-PANEL-AREA": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
@@ -7492,9 +7527,9 @@ var NativeUIContracts$1 = {
 	"UE-EMOJI-COMPONENT": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
-			248,
-			249,
 			250,
+			251,
+			252,
 			428,
 			429,
 			430
@@ -7506,7 +7541,7 @@ var NativeUIContracts$1 = {
 		attributes: /* @__PURE__ */ nativeInputs$1([
 			103,
 			85,
-			293,
+			292,
 			428
 		]),
 		callbacks: {}
@@ -7514,9 +7549,9 @@ var NativeUIContracts$1 = {
 	"UE_LINK_MERGE_TAG_PICKER": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs$1([
-			235,
-			229,
-			293,
+			237,
+			231,
+			292,
 			428
 		]),
 		callbacks: {}
@@ -7527,6 +7562,65 @@ var NativeUIContracts$1 = {
 			431,
 			432,
 			433
+		]),
+		callbacks: {}
+	},
+	"UE-IMAGE-GALLERY": {
+		value: "json",
+		attributes: /* @__PURE__ */ nativeInputs$1([
+			0,
+			1,
+			2,
+			3,
+			4,
+			5,
+			6,
+			7,
+			8,
+			9,
+			10,
+			11,
+			12,
+			13,
+			189,
+			190,
+			191,
+			192,
+			176,
+			434,
+			435,
+			436,
+			437,
+			438,
+			439,
+			440,
+			441,
+			442,
+			443
+		]),
+		callbacks: {
+			"onGalleryReady": { "type": "native callback" },
+			"successCallback": { "type": "native callback" },
+			"cancelCallback": { "type": "native callback" }
+		}
+	},
+	"UE-IMAGE-GALLERY-AI": {
+		value: "json",
+		attributes: /* @__PURE__ */ nativeInputs$1([
+			0,
+			1,
+			2,
+			3,
+			4,
+			5,
+			6,
+			7,
+			8,
+			9,
+			10,
+			11,
+			12,
+			13
 		]),
 		callbacks: {}
 	}
@@ -7718,26 +7812,6 @@ var nativeSchemaFactories = [
 	() => ({
 		"type": "array",
 		"items": {
-			"type": "string",
-			"enum": [
-				"IMAGE",
-				"ICON",
-				"GIF"
-			]
-		}
-	}),
-	() => ({
-		"type": "string",
-		"enum": [
-			"all",
-			"portrait",
-			"landscape",
-			"square"
-		]
-	}),
-	() => ({
-		"type": "array",
-		"items": {
 			"type": "array",
 			"items": {}
 		}
@@ -7767,6 +7841,7 @@ var nativeSchemaFactories = [
 			"MOUSE_OVER_NODE",
 			"CLICK_NODE",
 			"MOUSE_OUT_NODE",
+			"PREVIEW_POINTER_LEFT",
 			"CHANGE_CONTROL_PANEL_TAB",
 			"CONTROL_PANEL_TAB_CHANGED",
 			"SET_CONTROL_PANEL_TAB_HTML",
@@ -7825,7 +7900,6 @@ var nativeSchemaFactories = [
 			"CLOSE_URL_LINK_VALIDATION_MODE",
 			"SET_COLOR_VISION_DEFICIENCY",
 			"UPDATE_CONTROL_PANEL",
-			"SET_ROLLOVER_IMAGE_URL",
 			"BUTTON_HOVER_ICON_PREVIEW_LOADED",
 			"IMAGE_CHANGED",
 			"SIZE_MAXED_OUT",
@@ -7909,6 +7983,7 @@ var nativeSchemaFactories = [
 			"CLOSE_IMAGE_GALLERY",
 			"GALLERY_IMAGE_DROP_STARTING",
 			"GALLERY_IMAGE_DROP_APPLIED",
+			"IMAGE_GALLERY_PREVIEW_RESTORING",
 			"DISCARD_IMAGE_GALLERY_DRAFT",
 			"OPEN_AMP_FORM_SUBMIT_CONTROLLERS",
 			"OPEN_AMP_FORM_START_AGAIN_CONTROLLERS",
@@ -7955,6 +8030,7 @@ var nativeSchemaFactories = [
 			"SAVE_STARTED",
 			"SAVE_FINISHED",
 			"EXTENSIONS_CONFIGURED",
+			"WASM_CATALOG_CHANGED",
 			"ON_DATA_CHANGED",
 			"REINIT_MODULE_TABS_FOR_TEST",
 			"COMMENTS_UPDATE",
@@ -7982,6 +8058,7 @@ var nativeSchemaFactories = [
 			"SET_VIEW_OPTIONS",
 			"RESET_VIEW_OPTIONS",
 			"UPDATE_THEME_CONFIG_VARIABLES",
+			"EDITOR_THEME_UPDATED",
 			"SET_TEMPLATE_THEME_MODE",
 			"DARKREADER_LOADED",
 			"TOGGLE_IMG_VISIBILITY",
@@ -8074,6 +8151,26 @@ var nativeSchemaFactories = [
 				"status-ignored"
 			]
 		}
+	}),
+	() => ({
+		"type": "array",
+		"items": {
+			"type": "string",
+			"enum": [
+				"IMAGE",
+				"ICON",
+				"GIF"
+			]
+		}
+	}),
+	() => ({
+		"type": "string",
+		"enum": [
+			"all",
+			"portrait",
+			"landscape",
+			"square"
+		]
 	})
 ];
 var nativeInputEntries = [
@@ -9152,6 +9249,12 @@ var nativeInputEntries = [
 		2
 	],
 	[
+		"upload-scope",
+		"uploadScope",
+		0,
+		1
+	],
+	[
 		"translate-config-key1",
 		"translateConfigKey1",
 		0,
@@ -9250,6 +9353,12 @@ var nativeInputEntries = [
 	[
 		"external-url-only",
 		"externalUrlOnly",
+		1,
+		2
+	],
+	[
+		"in-image-gallery",
+		"inImageGallery",
 		1,
 		2
 	],
@@ -9638,6 +9747,24 @@ var nativeInputEntries = [
 		6
 	],
 	[
+		"root-id",
+		"rootId",
+		2,
+		0
+	],
+	[
+		"link-visibility-control",
+		"linkVisibilityControl",
+		0,
+		1
+	],
+	[
+		"show-visibility-hint",
+		"showVisibilityHint",
+		1,
+		2
+	],
+	[
 		"rules-hidden",
 		"rulesHidden",
 		1,
@@ -9660,6 +9787,24 @@ var nativeInputEntries = [
 		"variables",
 		0,
 		6
+	],
+	[
+		"smart-block-root-id",
+		"smartBlockRootId",
+		0,
+		0
+	],
+	[
+		"visibility-enabled",
+		"visibilityEnabled",
+		1,
+		2
+	],
+	[
+		"can-configure-visibility",
+		"canConfigureVisibility",
+		1,
+		2
 	],
 	[
 		"reserved-variables",
@@ -9696,6 +9841,12 @@ var nativeInputEntries = [
 		"fields",
 		0,
 		6
+	],
+	[
+		"visibility-by-item",
+		"visibilityByItem",
+		0,
+		1
 	],
 	[
 		"initial-index",
@@ -9746,66 +9897,6 @@ var nativeInputEntries = [
 		2
 	],
 	[
-		"apply-stock-image-immediately",
-		"applyStockImageImmediately",
-		1,
-		2
-	],
-	[
-		"close-ai-image-after-select",
-		"closeAiImageAfterSelect",
-		1,
-		2
-	],
-	[
-		"delegate-draft-image-finalization",
-		"delegateDraftImageFinalization",
-		1,
-		2
-	],
-	[
-		"gallery-id",
-		"galleryId",
-		0,
-		1
-	],
-	[
-		"disable-empty-animation",
-		"disableEmptyAnimation",
-		1,
-		2
-	],
-	[
-		"active-external-url",
-		"activeExternalUrl",
-		0,
-		0
-	],
-	[
-		"hide-stock-tabs",
-		"hideStockTabs",
-		0,
-		12
-	],
-	[
-		"entry-point",
-		"entryPoint",
-		0,
-		1
-	],
-	[
-		"initial-orientation",
-		"initialOrientation",
-		0,
-		13
-	],
-	[
-		"drag-to-document",
-		"dragToDocument",
-		1,
-		2
-	],
-	[
 		"left",
 		"left",
 		3,
@@ -9827,7 +9918,7 @@ var nativeInputEntries = [
 		"items",
 		"items",
 		0,
-		14
+		12
 	],
 	[
 		"selected-tab",
@@ -9893,7 +9984,7 @@ var nativeInputEntries = [
 		"close-event-type",
 		"closeEventType",
 		0,
-		15
+		13
 	],
 	[
 		"image-class",
@@ -9917,7 +10008,7 @@ var nativeInputEntries = [
 		"visibility",
 		"visibility",
 		2,
-		16
+		14
 	],
 	[
 		"transform",
@@ -10136,6 +10227,12 @@ var nativeInputEntries = [
 		2
 	],
 	[
+		"module-form-panel",
+		"moduleFormPanel",
+		1,
+		2
+	],
+	[
 		"show-close-icon",
 		"showCloseIcon",
 		1,
@@ -10205,7 +10302,7 @@ var nativeInputEntries = [
 		"selected-filter",
 		"selectedFilter",
 		0,
-		17
+		15
 	],
 	[
 		"is-pulse",
@@ -10253,7 +10350,7 @@ var nativeInputEntries = [
 		"structure-type",
 		"structureType",
 		0,
-		18
+		16
 	],
 	[
 		"draggable",
@@ -10397,7 +10494,7 @@ var nativeInputEntries = [
 		"request-origin",
 		"requestOrigin",
 		0,
-		19
+		17
 	],
 	[
 		"settings",
@@ -10535,7 +10632,7 @@ var nativeInputEntries = [
 		"type",
 		"type",
 		2,
-		20
+		18
 	],
 	[
 		"single-promo",
@@ -10601,7 +10698,7 @@ var nativeInputEntries = [
 		"steps",
 		"steps",
 		0,
-		21
+		19
 	],
 	[
 		"steps-limit",
@@ -10680,6 +10777,66 @@ var nativeInputEntries = [
 		"commentIndex",
 		0,
 		3
+	],
+	[
+		"apply-stock-image-immediately",
+		"applyStockImageImmediately",
+		1,
+		2
+	],
+	[
+		"close-ai-image-after-select",
+		"closeAiImageAfterSelect",
+		1,
+		2
+	],
+	[
+		"delegate-draft-image-finalization",
+		"delegateDraftImageFinalization",
+		1,
+		2
+	],
+	[
+		"gallery-id",
+		"galleryId",
+		0,
+		1
+	],
+	[
+		"disable-empty-animation",
+		"disableEmptyAnimation",
+		1,
+		2
+	],
+	[
+		"active-external-url",
+		"activeExternalUrl",
+		0,
+		0
+	],
+	[
+		"hide-stock-tabs",
+		"hideStockTabs",
+		0,
+		20
+	],
+	[
+		"entry-point",
+		"entryPoint",
+		0,
+		1
+	],
+	[
+		"initial-orientation",
+		"initialOrientation",
+		0,
+		21
+	],
+	[
+		"drag-to-document",
+		"dragToDocument",
+		1,
+		2
 	]
 ];
 function nativeInputs(indices) {
@@ -10831,6 +10988,26 @@ var NativeUIContracts = {
 			51,
 			29,
 			33
+		]),
+		callbacks: {}
+	},
+	"UE-IMAGE-FIELD": {
+		value: "json",
+		attributes: /* @__PURE__ */ nativeInputs([
+			0,
+			1,
+			2,
+			3,
+			4,
+			5,
+			6,
+			7,
+			8,
+			9,
+			10,
+			11,
+			12,
+			13
 		]),
 		callbacks: {}
 	},
@@ -11282,8 +11459,10 @@ var NativeUIContracts = {
 			193,
 			194,
 			195,
+			196,
 			61,
-			62
+			62,
+			197
 		]),
 		callbacks: {}
 	},
@@ -11304,15 +11483,15 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			196,
-			197,
 			198,
 			199,
 			200,
 			201,
-			179,
+			202,
+			203,
 			180,
-			181
+			181,
+			182
 		]),
 		callbacks: {}
 	},
@@ -11333,9 +11512,9 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			202,
-			203,
-			204
+			204,
+			205,
+			206
 		]),
 		callbacks: {}
 	},
@@ -11380,8 +11559,6 @@ var NativeUIContracts = {
 			40,
 			41,
 			42,
-			205,
-			206,
 			207,
 			208,
 			209,
@@ -11393,7 +11570,9 @@ var NativeUIContracts = {
 			215,
 			216,
 			217,
-			218
+			218,
+			219,
+			220
 		]),
 		callbacks: {}
 	},
@@ -11425,8 +11604,8 @@ var NativeUIContracts = {
 			47,
 			82,
 			127,
-			219,
-			220
+			221,
+			222
 		]),
 		callbacks: {}
 	},
@@ -11447,11 +11626,11 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			221,
-			222,
 			223,
 			224,
 			225,
+			226,
+			227,
 			104
 		]),
 		callbacks: {}
@@ -11497,11 +11676,11 @@ var NativeUIContracts = {
 			40,
 			41,
 			42,
-			226,
-			209,
-			227,
-			210,
-			208
+			228,
+			211,
+			229,
+			212,
+			210
 		]),
 		callbacks: {}
 	},
@@ -11516,7 +11695,7 @@ var NativeUIContracts = {
 			5,
 			6,
 			7,
-			228,
+			230,
 			9,
 			10,
 			11,
@@ -11533,15 +11712,15 @@ var NativeUIContracts = {
 			47,
 			82,
 			127,
-			229,
-			230,
-			219,
 			231,
 			232,
+			221,
 			233,
 			234,
 			235,
-			236
+			236,
+			237,
+			238
 		]),
 		callbacks: {}
 	},
@@ -11564,20 +11743,20 @@ var NativeUIContracts = {
 			13,
 			24,
 			26,
-			216,
-			215,
-			211,
-			207,
 			218,
-			205,
-			210,
+			217,
+			213,
 			209,
+			220,
+			207,
+			212,
+			211,
 			19,
 			27,
 			21,
-			217,
-			208,
-			226
+			219,
+			210,
+			228
 		]),
 		callbacks: {}
 	},
@@ -11598,23 +11777,23 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			226,
+			228,
 			24,
 			26,
-			237,
+			239,
 			21,
-			210,
-			209,
+			212,
+			211,
 			19,
 			27,
-			238,
-			239,
 			240,
 			241,
+			242,
+			243,
 			41,
 			40,
 			39,
-			242
+			244
 		]),
 		callbacks: {}
 	},
@@ -11640,12 +11819,12 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			243,
-			244,
-			24,
 			245,
 			246,
-			247
+			24,
+			247,
+			248,
+			249
 		]),
 		callbacks: {}
 	},
@@ -11677,14 +11856,14 @@ var NativeUIContracts = {
 			47,
 			82,
 			127,
-			219,
-			220,
-			248,
-			249,
+			221,
+			222,
 			250,
-			230,
 			251,
-			252
+			252,
+			232,
+			253,
+			254
 		]),
 		callbacks: {}
 	},
@@ -11699,7 +11878,7 @@ var NativeUIContracts = {
 			5,
 			6,
 			7,
-			253,
+			255,
 			9,
 			10,
 			11,
@@ -11716,20 +11895,20 @@ var NativeUIContracts = {
 			47,
 			82,
 			127,
-			254,
-			255,
-			218,
-			229,
 			256,
 			257,
-			248,
-			249,
-			250,
-			230,
-			251,
+			220,
+			231,
 			258,
-			219,
-			233
+			259,
+			250,
+			251,
+			252,
+			232,
+			253,
+			260,
+			221,
+			235
 		]),
 		callbacks: {}
 	},
@@ -11761,8 +11940,8 @@ var NativeUIContracts = {
 			47,
 			82,
 			127,
-			219,
-			220
+			221,
+			222
 		]),
 		callbacks: {}
 	},
@@ -11783,8 +11962,11 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			259,
-			260
+			261,
+			262,
+			263,
+			264,
+			265
 		]),
 		callbacks: {}
 	},
@@ -11805,10 +11987,13 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			261,
-			262,
-			263,
-			264
+			266,
+			267,
+			268,
+			269,
+			270,
+			271,
+			272
 		]),
 		callbacks: {}
 	},
@@ -11829,11 +12014,11 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			263,
-			265,
-			266,
-			267,
-			268
+			268,
+			273,
+			274,
+			275,
+			276
 		]),
 		callbacks: {}
 	},
@@ -11854,9 +12039,10 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			269,
+			277,
 			103,
-			270
+			278,
+			279
 		]),
 		callbacks: {}
 	},
@@ -11877,8 +12063,8 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			271,
-			272
+			280,
+			281
 		]),
 		callbacks: {}
 	},
@@ -11923,10 +12109,10 @@ var NativeUIContracts = {
 			73,
 			74,
 			75,
-			273,
-			274,
-			275,
-			276
+			282,
+			283,
+			284,
+			285
 		]),
 		callbacks: {}
 	},
@@ -11947,77 +12133,19 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			274,
-			275,
-			277,
-			276
-		]),
-		callbacks: {}
-	},
-	"UE-IMAGE-GALLERY": {
-		value: "json",
-		attributes: /* @__PURE__ */ nativeInputs([
-			0,
-			1,
-			2,
-			3,
-			4,
-			5,
-			6,
-			7,
-			8,
-			9,
-			10,
-			11,
-			12,
-			13,
-			188,
-			189,
-			190,
-			191,
-			176,
-			278,
-			279,
-			280,
-			281,
-			282,
 			283,
 			284,
-			285,
 			286,
-			287
+			285
 		]),
-		callbacks: {
-			"successCallback": { "type": "native callback" },
-			"cancelCallback": { "type": "native callback" }
-		}
+		callbacks: {}
 	},
 	"UE-QUOTAS-BADGE": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
+			287,
 			288,
-			289,
-			290
-		]),
-		callbacks: {}
-	},
-	"UE-IMAGE-GALLERY-AI": {
-		value: "json",
-		attributes: /* @__PURE__ */ nativeInputs([
-			0,
-			1,
-			2,
-			3,
-			4,
-			5,
-			6,
-			7,
-			8,
-			9,
-			10,
-			11,
-			12,
-			13
+			289
 		]),
 		callbacks: {}
 	},
@@ -12038,8 +12166,8 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
+			290,
 			291,
-			292,
 			77
 		]),
 		callbacks: {}
@@ -12115,7 +12243,7 @@ var NativeUIContracts = {
 			5,
 			6,
 			7,
-			253,
+			255,
 			9,
 			10,
 			11,
@@ -12127,7 +12255,7 @@ var NativeUIContracts = {
 			86,
 			87,
 			88,
-			293,
+			292,
 			90,
 			91,
 			92,
@@ -12160,7 +12288,7 @@ var NativeUIContracts = {
 			119,
 			120,
 			121,
-			294,
+			293,
 			123,
 			124,
 			125
@@ -12186,9 +12314,9 @@ var NativeUIContracts = {
 			13,
 			24,
 			33,
-			295,
+			294,
 			26,
-			296
+			295
 		]),
 		callbacks: {}
 	},
@@ -12203,7 +12331,7 @@ var NativeUIContracts = {
 			5,
 			6,
 			7,
-			253,
+			255,
 			9,
 			10,
 			11,
@@ -12252,7 +12380,7 @@ var NativeUIContracts = {
 			123,
 			124,
 			125,
-			297
+			296
 		]),
 		callbacks: {}
 	},
@@ -12267,7 +12395,7 @@ var NativeUIContracts = {
 			5,
 			6,
 			7,
-			228,
+			230,
 			9,
 			10,
 			11,
@@ -12276,9 +12404,9 @@ var NativeUIContracts = {
 			133,
 			134,
 			132,
+			297,
 			298,
-			299,
-			300
+			299
 		]),
 		callbacks: {}
 	},
@@ -12299,8 +12427,8 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			301,
-			302
+			300,
+			301
 		]),
 		callbacks: {}
 	},
@@ -12309,12 +12437,12 @@ var NativeUIContracts = {
 		attributes: /* @__PURE__ */ nativeInputs([
 			46,
 			128,
+			302,
 			303,
-			304,
 			3,
+			304,
 			305,
-			306,
-			307
+			306
 		]),
 		callbacks: {}
 	},
@@ -12335,7 +12463,7 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
-			308
+			307
 		]),
 		callbacks: {}
 	},
@@ -12356,9 +12484,9 @@ var NativeUIContracts = {
 			11,
 			12,
 			13,
+			308,
 			309,
-			310,
-			311
+			310
 		]),
 		callbacks: {}
 	},
@@ -12385,12 +12513,13 @@ var NativeUIContracts = {
 	"UE-POPUP-PANEL": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
+			314,
 			0,
+			315,
 			316,
 			317,
 			318,
@@ -12400,8 +12529,7 @@ var NativeUIContracts = {
 			322,
 			323,
 			324,
-			325,
-			326
+			325
 		]),
 		callbacks: {
 			"onSaveClick": { "type": "native callback" },
@@ -12426,10 +12554,10 @@ var NativeUIContracts = {
 			12,
 			13,
 			103,
+			326,
 			327,
 			328,
-			329,
-			330
+			329
 		]),
 		callbacks: {
 			"onApplyClick": { "type": "native callback" },
@@ -12440,56 +12568,56 @@ var NativeUIContracts = {
 	"UE-DISPLAY-CONDITION-FORM": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
-			331
+			314,
+			330
 		]),
 		callbacks: {}
 	},
 	"UE-CONTAINER": {
 		value: "none",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
 	"UE-FORM": {
 		value: "none",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
 	"UE-RESPONSIVE-CONTAINER": {
 		value: "none",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
 	"GENERIC": {
 		value: "none",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
@@ -12512,20 +12640,20 @@ var NativeUIContracts = {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
 			3,
+			331,
 			332,
 			333,
 			334,
 			335,
 			336,
 			337,
-			338,
-			339
+			338
 		]),
 		callbacks: {}
 	},
 	"UE-MAIN-TABS-PANEL": {
 		value: "json",
-		attributes: /* @__PURE__ */ nativeInputs([340]),
+		attributes: /* @__PURE__ */ nativeInputs([339]),
 		callbacks: {}
 	},
 	"UE-HEADER": {
@@ -12536,15 +12664,16 @@ var NativeUIContracts = {
 	"UE-SIMPLE-PANEL": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
+			314,
 			0,
+			340,
 			341,
-			342,
-			318
+			317,
+			342
 		]),
 		callbacks: {}
 	},
@@ -12609,7 +12738,7 @@ var NativeUIContracts = {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
 			360,
-			197,
+			199,
 			361
 		]),
 		callbacks: {}
@@ -12637,11 +12766,11 @@ var NativeUIContracts = {
 	"UE-MAIN-EDITOR-CONTAINER": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
@@ -12673,7 +12802,7 @@ var NativeUIContracts = {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
 			89,
-			253,
+			255,
 			374,
 			375,
 			376,
@@ -12690,7 +12819,7 @@ var NativeUIContracts = {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
 			360,
-			304,
+			303,
 			378,
 			379
 		]),
@@ -12699,13 +12828,13 @@ var NativeUIContracts = {
 	"UE-LOCK-CONTAINER": {
 		value: "none",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
+			314,
 			360,
-			304,
+			303,
 			378,
 			379
 		]),
@@ -12757,7 +12886,7 @@ var NativeUIContracts = {
 			384,
 			385,
 			386,
-			217,
+			219,
 			387,
 			3
 		]),
@@ -12834,7 +12963,7 @@ var NativeUIContracts = {
 			5,
 			6,
 			7,
-			253,
+			255,
 			9,
 			10,
 			11,
@@ -12848,25 +12977,25 @@ var NativeUIContracts = {
 	"UE-ORDERABLE-ITEM": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
+			314,
 			403,
 			404,
-			310
+			309
 		]),
 		callbacks: {}
 	},
 	"UE-CLICKABLE-ITEM": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315,
+			314,
 			405
 		]),
 		callbacks: { "clickedCallback": { "type": "native callback" } }
@@ -12874,33 +13003,33 @@ var NativeUIContracts = {
 	"UE-WIDE-PANEL-AREA": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
 	"UE-FIXED-PANEL-AREA": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
 	"UE-NARROW-PANEL-AREA": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
+			311,
 			312,
 			313,
-			314,
 			2,
-			315
+			314
 		]),
 		callbacks: {}
 	},
@@ -12976,9 +13105,9 @@ var NativeUIContracts = {
 	"UE-EMOJI-COMPONENT": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
-			248,
-			249,
 			250,
+			251,
+			252,
 			428,
 			429,
 			430
@@ -12990,7 +13119,7 @@ var NativeUIContracts = {
 		attributes: /* @__PURE__ */ nativeInputs([
 			103,
 			85,
-			293,
+			292,
 			428
 		]),
 		callbacks: {}
@@ -12998,9 +13127,9 @@ var NativeUIContracts = {
 	"UE_LINK_MERGE_TAG_PICKER": {
 		value: "json",
 		attributes: /* @__PURE__ */ nativeInputs([
-			235,
-			229,
-			293,
+			237,
+			231,
+			292,
 			428
 		]),
 		callbacks: {}
@@ -13011,6 +13140,65 @@ var NativeUIContracts = {
 			431,
 			432,
 			433
+		]),
+		callbacks: {}
+	},
+	"UE-IMAGE-GALLERY": {
+		value: "json",
+		attributes: /* @__PURE__ */ nativeInputs([
+			0,
+			1,
+			2,
+			3,
+			4,
+			5,
+			6,
+			7,
+			8,
+			9,
+			10,
+			11,
+			12,
+			13,
+			189,
+			190,
+			191,
+			192,
+			176,
+			434,
+			435,
+			436,
+			437,
+			438,
+			439,
+			440,
+			441,
+			442,
+			443
+		]),
+		callbacks: {
+			"onGalleryReady": { "type": "native callback" },
+			"successCallback": { "type": "native callback" },
+			"cancelCallback": { "type": "native callback" }
+		}
+	},
+	"UE-IMAGE-GALLERY-AI": {
+		value: "json",
+		attributes: /* @__PURE__ */ nativeInputs([
+			0,
+			1,
+			2,
+			3,
+			4,
+			5,
+			6,
+			7,
+			8,
+			9,
+			10,
+			11,
+			12,
+			13
 		]),
 		callbacks: {}
 	}
@@ -13654,6 +13842,54 @@ Object.freeze({
 	columns: make("columns")
 });
 // ../extensions/sdk/ui.js
+var uiItemContracts = {
+	selectItems: {
+		fields: {
+			text: "display",
+			value: "json",
+			disabled: "boolean"
+		},
+		required: ["value", "text"]
+	},
+	buttonItems: {
+		fields: {
+			text: "display",
+			hint: "display",
+			icon: "string",
+			value: "json",
+			disabled: "boolean"
+		},
+		required: ["value"]
+	}
+};
+var uiNodeKeys = Object.freeze([
+	"tag",
+	"name",
+	"class",
+	"style",
+	"testId",
+	"text",
+	"bind",
+	"value",
+	"visible",
+	"onChange",
+	"events",
+	"children",
+	"attrs",
+	"props",
+	"key",
+	"getter"
+]);
+var layoutTags = [
+	"div",
+	"span",
+	"p",
+	"h3",
+	"h4",
+	"hr",
+	"br"
+];
+Object.freeze([...Object.keys(UIElementContracts), ...layoutTags]);
 /** Renderer wire data is produced only by the current declarative compiler. */
 function normalizeBlockUI(ui) {
 	if (!Array.isArray(ui.tabs)) throw Error("UI_TABS_REQUIRED");
@@ -13733,24 +13969,14 @@ function checkKind(value, kind) {
 		JSON.stringify(value);
 		return;
 	}
-	if (kind === "selectItems" || kind === "buttonItems") {
+	if (Object.hasOwn(uiItemContracts, kind)) {
 		if (!Array.isArray(value)) throw Error("INVALID_UI_ITEMS");
+		const { fields, required } = uiItemContracts[kind];
+		const keys = Object.keys(fields);
 		for (const item of value) {
-			assertKeys(item, kind === "selectItems" ? [
-				"text",
-				"value",
-				"disabled"
-			] : [
-				"text",
-				"hint",
-				"icon",
-				"value",
-				"disabled"
-			], "item");
-			if (!Object.hasOwn(item, "value")) throw Error("UI_ITEM_VALUE_REQUIRED");
-			if (kind === "selectItems" || item.text !== void 0) checkDisplay(item.text);
-			if (item.hint !== void 0) checkDisplay(item.hint);
-			if (item.disabled !== void 0 && typeof item.disabled !== "boolean") throw Error("INVALID_UI_ATTRIBUTE_VALUE:boolean");
+			assertKeys(item, keys, "item");
+			for (const key of required) if (!Object.hasOwn(item, key)) throw Error(key === "value" ? "UI_ITEM_VALUE_REQUIRED" : "INVALID_UI_DISPLAY");
+			for (const [key, entry] of Object.entries(item)) checkKind(entry, fields[key]);
 		}
 		return;
 	}
@@ -13877,34 +14103,9 @@ function validateBlockUI(input, definition) {
 			const walk = (children, scope, prefix = "", repeat = 0) => {
 				if (!Array.isArray(children)) throw Error("INVALID_UI_CHILDREN");
 				for (const node of children) {
-					assertKeys(node, [
-						"tag",
-						"name",
-						"class",
-						"style",
-						"testId",
-						"text",
-						"bind",
-						"value",
-						"visible",
-						"onChange",
-						"events",
-						"children",
-						"attrs",
-						"props",
-						"key",
-						"getter"
-					], "node");
+					assertKeys(node, uiNodeKeys, "node");
 					const contract = UIElementContracts[node.tag];
-					if (!contract && ![
-						"div",
-						"span",
-						"p",
-						"h3",
-						"h4",
-						"hr",
-						"br"
-					].includes(node.tag)) throw Error(`UNKNOWN_UI_TAG:${node.tag}`);
+					if (!Object.hasOwn(UIElementContracts, node.tag) && !layoutTags.includes(node.tag)) throw Error(`UNKNOWN_UI_TAG:${node.tag}`);
 					if (node.name !== void 0 && !/^[A-Za-z_$][\w$]*$/.test(node.name)) throw Error("INVALID_UI_NAME");
 					if (node.text !== void 0) checkDisplay(node.text);
 					if (node.style !== void 0 && typeof node.style !== "string") throw Error("INVALID_UI_STYLE");
@@ -14164,14 +14365,25 @@ async function loadSessionUI(config, signal) {
 		artifactUrl(config, session, "ui.js")
 )).default;
 	const descriptor = session.active.manifest.package;
+	const normalized = validateBlockUI(ui, descriptor);
+	const hasBlock = descriptor.block || descriptor.exports?.some((item) => item.name === "getBlockSelector");
 	return {
 		session,
-		ui: validateBlockUI(ui, descriptor),
-		blockSelector: descriptor.block || descriptor.exports?.some((item) => item.name === "getBlockSelector") ? await loadBlockSelector(config, session, signal) : void 0
+		ui: normalized,
+		blockSelector: config.pinned?.blockSelector ?? (hasBlock ? await loadBlockSelector(config, session, signal) : void 0)
 	};
 }
 async function loadGuestBytes(config, session, signal) {
-	if (config.pinned) return config.pinned.bytes;
+	if (config.pinned) {
+		signal.throwIfAborted();
+		if (!config.pinned.loadBytes) return config.pinned.bytes;
+		const bytes = config.pinned.loadBytes();
+		return new Promise((resolve, reject) => {
+			const abort = () => reject(signal.reason);
+			signal.addEventListener("abort", abort, { once: true });
+			bytes.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort));
+		});
+	}
 	const response = await fetch(artifactUrl(config, session, "extension.wasm"), { signal });
 	if (!response.ok) throw new Error("ARTIFACT_UNAVAILABLE");
 	return response.arrayBuffer();
@@ -14181,7 +14393,6 @@ async function loadBlockSelector(config, session, signal) {
 	let selector = blockSelectors.get(session.active.digest);
 	if (!selector) {
 		selector = (async () => {
-			if (!crossOriginIsolated) throw Error("START_EDITOR_WITH_STRIPO_EXTENSIONS_LOCAL=1");
 			const controller = new AbortController();
 			const abort = () => controller.abort(signal.reason);
 			if (signal?.aborted) abort();
@@ -14452,14 +14663,17 @@ var LocalEditorSession = class LocalEditorSession {
 	whenIdle() {
 		return this.idlePromise ?? Promise.resolve();
 	}
+	pendingCommands() {
+		const pending = this.getPendingPanelWrites(this);
+		return this.controller ? [...pending, this.whenIdle()] : pending;
+	}
 	async captureBackendEdit(rootId) {
 		const { session, documentGeneration, cancelGeneration } = this;
 		const isCurrent = () => !this.disposed && !this.reloadRequired && this.session === session && this.documentGeneration === documentGeneration && this.cancelGeneration === cancelGeneration;
 		const afterInvocations = async (action) => {
 			while (isCurrent()) {
-				const pending = this.getPendingPanelWrites(this);
+				const pending = this.pendingCommands();
 				if (pending.length) await Promise.all(pending);
-				else if (this.controller) await this.whenIdle();
 				else return action();
 			}
 			throw Error("STALE_DOCUMENT");
@@ -14554,7 +14768,6 @@ var LocalEditorSession = class LocalEditorSession {
 		if (this.documentGeneration !== queuedGeneration) throw Error("STALE_DOCUMENT");
 		if (this.cancelGeneration !== queuedCancellation) throw Error("REQUEST_CANCELLED");
 		if (this.session !== queuedSession || this.reloadRequired) throw Error("STALE_BUILD");
-		if (!crossOriginIsolated) throw new Error("START_EDITOR_WITH_STRIPO_EXTENSIONS_LOCAL=1");
 		if (!Array.isArray(calls) || calls.length > 64) throw new Error("INVALID_CALLS");
 		for (const call of calls) {
 			const descriptor = this.descriptor.exports.find((item) => item.name === call.name);
@@ -14595,13 +14808,17 @@ var LocalEditorSession = class LocalEditorSession {
 			...providerJournal,
 			offset: 0
 		};
-		const timer = setTimeout(() => controller.abort(/* @__PURE__ */ new Error("GUEST_TIMEOUT")), deadlineMs);
+		let timer;
 		try {
+			const publishedBytes = this.config.pinned?.loadBytes ? await loadGuestBytes(this.config, session, controller.signal) : void 0;
+			controller.signal.throwIfAborted();
+			const draftStarted = performance.now();
+			timer = setTimeout(() => controller.abort(/* @__PURE__ */ new Error("GUEST_TIMEOUT")), deadlineMs);
 			const batch = rootRead?.batch;
 			draft = batch ? batch.begin(this.descriptor, rootId) : await this.bridge.begin(this.descriptor, rootId, placeholderId, insertion, context);
 			draft.context = context;
-			const draftMs = performance.now() - started;
-			const bytes = await loadGuestBytes(this.config, session, controller.signal);
+			const draftMs = performance.now() - draftStarted;
+			const bytes = publishedBytes ?? await loadGuestBytes(this.config, session, controller.signal);
 			if (controller.signal.aborted) throw controller.signal.reason;
 			const runGuest = (call, callMode) => this.runGuest(bytes, draft, call, controller.signal, deadlineMs, trace, session, callMode, providerCache, worker ??= createGuestWorker(this.config));
 			const values = [];
@@ -14724,9 +14941,11 @@ var LocalEditorSession = class LocalEditorSession {
 		return new Promise((resolve, reject) => {
 			const worker = invocationWorker ?? createGuestWorker(this.config);
 			let settled = false;
+			let replyPort;
 			const finish = (error, result) => {
 				if (settled) return;
 				settled = true;
+				replyPort?.close();
 				if (!invocationWorker) worker.terminate();
 				signal.removeEventListener("abort", abort);
 				if (error) reject(error);
@@ -14736,8 +14955,17 @@ var LocalEditorSession = class LocalEditorSession {
 			signal.addEventListener("abort", abort, { once: true });
 			worker.onerror = (event) => finish(new Error(event.message || "GUEST_WORKER_FAILED"));
 			worker.onmessage = async ({ data }) => {
-				if (settled) return;
-				if (data.shared) {
+				if (settled) {
+					data.replyPort?.close();
+					return;
+				}
+				if (replyPort) {
+					data.replyPort?.close();
+					finish(/* @__PURE__ */ new Error("UNEXPECTED_GUEST_MESSAGE"));
+					return;
+				}
+				if (data.replyPort) {
+					replyPort = data.replyPort;
 					let reply;
 					try {
 						const request = data.request;
@@ -14822,16 +15050,14 @@ var LocalEditorSession = class LocalEditorSession {
 						return;
 					}
 					if (settled) return;
-					const encoded = new TextEncoder().encode(JSON.stringify(reply));
-					if (encoded.length > 262144) {
+					const response = JSON.stringify(reply);
+					if (new TextEncoder().encode(response).length > 262144) {
 						finish(/* @__PURE__ */ new Error("HOST_RESPONSE_TOO_LARGE"));
 						return;
 					}
-					const state = new Int32Array(data.shared, 0, 2);
-					new Uint8Array(data.shared, 8, encoded.length).set(encoded);
-					Atomics.store(state, 1, encoded.length);
-					Atomics.store(state, 0, 1);
-					Atomics.notify(state, 0);
+					data.replyPort.postMessage(response);
+					replyPort.close();
+					replyPort = void 0;
 				} else if (data.error) finish(new Error(data.error));
 				else if (data.result?.output?.ok !== true) finish(new Error(data.result?.output?.error ?? "GUEST_FAILED"));
 				else finish(void 0, data.result.output.value);
@@ -15067,6 +15293,9 @@ async function createNamedExtension(config, acquireRuntime, signal) {
 				}, index));
 				return registered;
 			});
+		}
+		registerBlockHeaderControls(headers) {
+			if (hasBlock) delete headers[descriptor.id];
 		}
 		getPanelContributions() {
 			return panels.filter((panel) => panel.kind === "extend").map((panel) => ({
@@ -15522,11 +15751,12 @@ async function createNamedExtension(config, acquireRuntime, signal) {
 					context: this.context
 				});
 				const epoch = this.selectionEpoch;
+				const isCurrentTarget = (mode === "write" ? runtime.bridge.captureBlockSelection?.(rootId) : void 0) ?? (() => this.isCurrent(rootId, epoch));
 				const generation = runtime.documentGeneration;
 				const cancellation = runtime.cancelGeneration;
 				const session = runtime.session;
 				const assertIntent = () => {
-					if (!this.isCurrent(rootId, epoch) || this.runtime !== runtime) throw Error("STALE_TARGET");
+					if (this.runtime !== runtime || !isCurrentTarget()) throw Error("STALE_TARGET");
 					if (generation !== runtime.documentGeneration) throw Error("STALE_DOCUMENT");
 					if (cancellation !== runtime.cancelGeneration) throw Error("REQUEST_CANCELLED");
 					if (session !== runtime.session) throw Error("STALE_BUILD");
@@ -15538,11 +15768,11 @@ async function createNamedExtension(config, acquireRuntime, signal) {
 				});
 				const submit = (witness) => {
 					assertIntent();
-					const settings = this.settings();
+					const settings = runtime.getRootSettings(rootId);
 					if (settings !== void 0) return invoke(witness ?? settings);
 					return runtime.readRoot(rootId).then(() => {
 						assertIntent();
-						return invoke(witness ?? this.settings());
+						return invoke(witness ?? runtime.getRootSettings(rootId));
 					});
 				};
 				if (mode === "read") return submit(this.renderedSettings);
@@ -18438,26 +18668,6 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 		() => ({
 			"type": "array",
 			"items": {
-				"type": "string",
-				"enum": [
-					"IMAGE",
-					"ICON",
-					"GIF"
-				]
-			}
-		}),
-		() => ({
-			"type": "string",
-			"enum": [
-				"all",
-				"portrait",
-				"landscape",
-				"square"
-			]
-		}),
-		() => ({
-			"type": "array",
-			"items": {
 				"type": "array",
 				"items": {}
 			}
@@ -18487,6 +18697,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				"MOUSE_OVER_NODE",
 				"CLICK_NODE",
 				"MOUSE_OUT_NODE",
+				"PREVIEW_POINTER_LEFT",
 				"CHANGE_CONTROL_PANEL_TAB",
 				"CONTROL_PANEL_TAB_CHANGED",
 				"SET_CONTROL_PANEL_TAB_HTML",
@@ -18545,7 +18756,6 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				"CLOSE_URL_LINK_VALIDATION_MODE",
 				"SET_COLOR_VISION_DEFICIENCY",
 				"UPDATE_CONTROL_PANEL",
-				"SET_ROLLOVER_IMAGE_URL",
 				"BUTTON_HOVER_ICON_PREVIEW_LOADED",
 				"IMAGE_CHANGED",
 				"SIZE_MAXED_OUT",
@@ -18629,6 +18839,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				"CLOSE_IMAGE_GALLERY",
 				"GALLERY_IMAGE_DROP_STARTING",
 				"GALLERY_IMAGE_DROP_APPLIED",
+				"IMAGE_GALLERY_PREVIEW_RESTORING",
 				"DISCARD_IMAGE_GALLERY_DRAFT",
 				"OPEN_AMP_FORM_SUBMIT_CONTROLLERS",
 				"OPEN_AMP_FORM_START_AGAIN_CONTROLLERS",
@@ -18675,6 +18886,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				"SAVE_STARTED",
 				"SAVE_FINISHED",
 				"EXTENSIONS_CONFIGURED",
+				"WASM_CATALOG_CHANGED",
 				"ON_DATA_CHANGED",
 				"REINIT_MODULE_TABS_FOR_TEST",
 				"COMMENTS_UPDATE",
@@ -18702,6 +18914,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				"SET_VIEW_OPTIONS",
 				"RESET_VIEW_OPTIONS",
 				"UPDATE_THEME_CONFIG_VARIABLES",
+				"EDITOR_THEME_UPDATED",
 				"SET_TEMPLATE_THEME_MODE",
 				"DARKREADER_LOADED",
 				"TOGGLE_IMG_VISIBILITY",
@@ -18794,6 +19007,26 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 					"status-ignored"
 				]
 			}
+		}),
+		() => ({
+			"type": "array",
+			"items": {
+				"type": "string",
+				"enum": [
+					"IMAGE",
+					"ICON",
+					"GIF"
+				]
+			}
+		}),
+		() => ({
+			"type": "string",
+			"enum": [
+				"all",
+				"portrait",
+				"landscape",
+				"square"
+			]
 		})
 	];
 	var nativeInputEntries = [
@@ -19872,6 +20105,12 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			2
 		],
 		[
+			"upload-scope",
+			"uploadScope",
+			0,
+			1
+		],
+		[
 			"translate-config-key1",
 			"translateConfigKey1",
 			0,
@@ -19970,6 +20209,12 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 		[
 			"external-url-only",
 			"externalUrlOnly",
+			1,
+			2
+		],
+		[
+			"in-image-gallery",
+			"inImageGallery",
 			1,
 			2
 		],
@@ -20358,6 +20603,24 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			6
 		],
 		[
+			"root-id",
+			"rootId",
+			2,
+			0
+		],
+		[
+			"link-visibility-control",
+			"linkVisibilityControl",
+			0,
+			1
+		],
+		[
+			"show-visibility-hint",
+			"showVisibilityHint",
+			1,
+			2
+		],
+		[
 			"rules-hidden",
 			"rulesHidden",
 			1,
@@ -20380,6 +20643,24 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			"variables",
 			0,
 			6
+		],
+		[
+			"smart-block-root-id",
+			"smartBlockRootId",
+			0,
+			0
+		],
+		[
+			"visibility-enabled",
+			"visibilityEnabled",
+			1,
+			2
+		],
+		[
+			"can-configure-visibility",
+			"canConfigureVisibility",
+			1,
+			2
 		],
 		[
 			"reserved-variables",
@@ -20416,6 +20697,12 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			"fields",
 			0,
 			6
+		],
+		[
+			"visibility-by-item",
+			"visibilityByItem",
+			0,
+			1
 		],
 		[
 			"initial-index",
@@ -20466,66 +20753,6 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			2
 		],
 		[
-			"apply-stock-image-immediately",
-			"applyStockImageImmediately",
-			1,
-			2
-		],
-		[
-			"close-ai-image-after-select",
-			"closeAiImageAfterSelect",
-			1,
-			2
-		],
-		[
-			"delegate-draft-image-finalization",
-			"delegateDraftImageFinalization",
-			1,
-			2
-		],
-		[
-			"gallery-id",
-			"galleryId",
-			0,
-			1
-		],
-		[
-			"disable-empty-animation",
-			"disableEmptyAnimation",
-			1,
-			2
-		],
-		[
-			"active-external-url",
-			"activeExternalUrl",
-			0,
-			0
-		],
-		[
-			"hide-stock-tabs",
-			"hideStockTabs",
-			0,
-			12
-		],
-		[
-			"entry-point",
-			"entryPoint",
-			0,
-			1
-		],
-		[
-			"initial-orientation",
-			"initialOrientation",
-			0,
-			13
-		],
-		[
-			"drag-to-document",
-			"dragToDocument",
-			1,
-			2
-		],
-		[
 			"left",
 			"left",
 			3,
@@ -20547,7 +20774,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			"items",
 			"items",
 			0,
-			14
+			12
 		],
 		[
 			"selected-tab",
@@ -20613,7 +20840,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			"close-event-type",
 			"closeEventType",
 			0,
-			15
+			13
 		],
 		[
 			"image-class",
@@ -20637,7 +20864,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			"visibility",
 			"visibility",
 			2,
-			16
+			14
 		],
 		[
 			"transform",
@@ -20856,6 +21083,12 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			2
 		],
 		[
+			"module-form-panel",
+			"moduleFormPanel",
+			1,
+			2
+		],
+		[
 			"show-close-icon",
 			"showCloseIcon",
 			1,
@@ -20925,7 +21158,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			"selected-filter",
 			"selectedFilter",
 			0,
-			17
+			15
 		],
 		[
 			"is-pulse",
@@ -20973,7 +21206,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			"structure-type",
 			"structureType",
 			0,
-			18
+			16
 		],
 		[
 			"draggable",
@@ -21117,7 +21350,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			"request-origin",
 			"requestOrigin",
 			0,
-			19
+			17
 		],
 		[
 			"settings",
@@ -21255,7 +21488,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			"type",
 			"type",
 			2,
-			20
+			18
 		],
 		[
 			"single-promo",
@@ -21321,7 +21554,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			"steps",
 			"steps",
 			0,
-			21
+			19
 		],
 		[
 			"steps-limit",
@@ -21400,6 +21633,66 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			"commentIndex",
 			0,
 			3
+		],
+		[
+			"apply-stock-image-immediately",
+			"applyStockImageImmediately",
+			1,
+			2
+		],
+		[
+			"close-ai-image-after-select",
+			"closeAiImageAfterSelect",
+			1,
+			2
+		],
+		[
+			"delegate-draft-image-finalization",
+			"delegateDraftImageFinalization",
+			1,
+			2
+		],
+		[
+			"gallery-id",
+			"galleryId",
+			0,
+			1
+		],
+		[
+			"disable-empty-animation",
+			"disableEmptyAnimation",
+			1,
+			2
+		],
+		[
+			"active-external-url",
+			"activeExternalUrl",
+			0,
+			0
+		],
+		[
+			"hide-stock-tabs",
+			"hideStockTabs",
+			0,
+			20
+		],
+		[
+			"entry-point",
+			"entryPoint",
+			0,
+			1
+		],
+		[
+			"initial-orientation",
+			"initialOrientation",
+			0,
+			21
+		],
+		[
+			"drag-to-document",
+			"dragToDocument",
+			1,
+			2
 		]
 	];
 	function nativeInputs(indices) {
@@ -21551,6 +21844,26 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				51,
 				29,
 				33
+			]),
+			callbacks: {}
+		},
+		"UE-IMAGE-FIELD": {
+			value: "json",
+			attributes: /* @__PURE__ */ nativeInputs([
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13
 			]),
 			callbacks: {}
 		},
@@ -22002,8 +22315,10 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				193,
 				194,
 				195,
+				196,
 				61,
-				62
+				62,
+				197
 			]),
 			callbacks: {}
 		},
@@ -22024,15 +22339,15 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				196,
-				197,
 				198,
 				199,
 				200,
 				201,
-				179,
+				202,
+				203,
 				180,
-				181
+				181,
+				182
 			]),
 			callbacks: {}
 		},
@@ -22053,9 +22368,9 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				202,
-				203,
-				204
+				204,
+				205,
+				206
 			]),
 			callbacks: {}
 		},
@@ -22100,8 +22415,6 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				40,
 				41,
 				42,
-				205,
-				206,
 				207,
 				208,
 				209,
@@ -22113,7 +22426,9 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				215,
 				216,
 				217,
-				218
+				218,
+				219,
+				220
 			]),
 			callbacks: {}
 		},
@@ -22145,8 +22460,8 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				47,
 				82,
 				127,
-				219,
-				220
+				221,
+				222
 			]),
 			callbacks: {}
 		},
@@ -22167,11 +22482,11 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				221,
-				222,
 				223,
 				224,
 				225,
+				226,
+				227,
 				104
 			]),
 			callbacks: {}
@@ -22217,11 +22532,11 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				40,
 				41,
 				42,
-				226,
-				209,
-				227,
-				210,
-				208
+				228,
+				211,
+				229,
+				212,
+				210
 			]),
 			callbacks: {}
 		},
@@ -22236,7 +22551,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				5,
 				6,
 				7,
-				228,
+				230,
 				9,
 				10,
 				11,
@@ -22253,15 +22568,15 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				47,
 				82,
 				127,
-				229,
-				230,
-				219,
 				231,
 				232,
+				221,
 				233,
 				234,
 				235,
-				236
+				236,
+				237,
+				238
 			]),
 			callbacks: {}
 		},
@@ -22284,20 +22599,20 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				13,
 				24,
 				26,
-				216,
-				215,
-				211,
-				207,
 				218,
-				205,
-				210,
+				217,
+				213,
 				209,
+				220,
+				207,
+				212,
+				211,
 				19,
 				27,
 				21,
-				217,
-				208,
-				226
+				219,
+				210,
+				228
 			]),
 			callbacks: {}
 		},
@@ -22318,23 +22633,23 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				226,
+				228,
 				24,
 				26,
-				237,
+				239,
 				21,
-				210,
-				209,
+				212,
+				211,
 				19,
 				27,
-				238,
-				239,
 				240,
 				241,
+				242,
+				243,
 				41,
 				40,
 				39,
-				242
+				244
 			]),
 			callbacks: {}
 		},
@@ -22360,12 +22675,12 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				243,
-				244,
-				24,
 				245,
 				246,
-				247
+				24,
+				247,
+				248,
+				249
 			]),
 			callbacks: {}
 		},
@@ -22397,14 +22712,14 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				47,
 				82,
 				127,
-				219,
-				220,
-				248,
-				249,
+				221,
+				222,
 				250,
-				230,
 				251,
-				252
+				252,
+				232,
+				253,
+				254
 			]),
 			callbacks: {}
 		},
@@ -22419,7 +22734,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				5,
 				6,
 				7,
-				253,
+				255,
 				9,
 				10,
 				11,
@@ -22436,20 +22751,20 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				47,
 				82,
 				127,
-				254,
-				255,
-				218,
-				229,
 				256,
 				257,
-				248,
-				249,
-				250,
-				230,
-				251,
+				220,
+				231,
 				258,
-				219,
-				233
+				259,
+				250,
+				251,
+				252,
+				232,
+				253,
+				260,
+				221,
+				235
 			]),
 			callbacks: {}
 		},
@@ -22481,8 +22796,8 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				47,
 				82,
 				127,
-				219,
-				220
+				221,
+				222
 			]),
 			callbacks: {}
 		},
@@ -22503,8 +22818,11 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				259,
-				260
+				261,
+				262,
+				263,
+				264,
+				265
 			]),
 			callbacks: {}
 		},
@@ -22525,10 +22843,13 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				261,
-				262,
-				263,
-				264
+				266,
+				267,
+				268,
+				269,
+				270,
+				271,
+				272
 			]),
 			callbacks: {}
 		},
@@ -22549,11 +22870,11 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				263,
-				265,
-				266,
-				267,
-				268
+				268,
+				273,
+				274,
+				275,
+				276
 			]),
 			callbacks: {}
 		},
@@ -22574,9 +22895,10 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				269,
+				277,
 				103,
-				270
+				278,
+				279
 			]),
 			callbacks: {}
 		},
@@ -22597,8 +22919,8 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				271,
-				272
+				280,
+				281
 			]),
 			callbacks: {}
 		},
@@ -22643,10 +22965,10 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				73,
 				74,
 				75,
-				273,
-				274,
-				275,
-				276
+				282,
+				283,
+				284,
+				285
 			]),
 			callbacks: {}
 		},
@@ -22667,77 +22989,19 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				274,
-				275,
-				277,
-				276
-			]),
-			callbacks: {}
-		},
-		"UE-IMAGE-GALLERY": {
-			value: "json",
-			attributes: /* @__PURE__ */ nativeInputs([
-				0,
-				1,
-				2,
-				3,
-				4,
-				5,
-				6,
-				7,
-				8,
-				9,
-				10,
-				11,
-				12,
-				13,
-				188,
-				189,
-				190,
-				191,
-				176,
-				278,
-				279,
-				280,
-				281,
-				282,
 				283,
 				284,
-				285,
 				286,
-				287
+				285
 			]),
-			callbacks: {
-				"successCallback": { "type": "native callback" },
-				"cancelCallback": { "type": "native callback" }
-			}
+			callbacks: {}
 		},
 		"UE-QUOTAS-BADGE": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
+				287,
 				288,
-				289,
-				290
-			]),
-			callbacks: {}
-		},
-		"UE-IMAGE-GALLERY-AI": {
-			value: "json",
-			attributes: /* @__PURE__ */ nativeInputs([
-				0,
-				1,
-				2,
-				3,
-				4,
-				5,
-				6,
-				7,
-				8,
-				9,
-				10,
-				11,
-				12,
-				13
+				289
 			]),
 			callbacks: {}
 		},
@@ -22758,8 +23022,8 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
+				290,
 				291,
-				292,
 				77
 			]),
 			callbacks: {}
@@ -22835,7 +23099,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				5,
 				6,
 				7,
-				253,
+				255,
 				9,
 				10,
 				11,
@@ -22847,7 +23111,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				86,
 				87,
 				88,
-				293,
+				292,
 				90,
 				91,
 				92,
@@ -22880,7 +23144,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				119,
 				120,
 				121,
-				294,
+				293,
 				123,
 				124,
 				125
@@ -22906,9 +23170,9 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				13,
 				24,
 				33,
-				295,
+				294,
 				26,
-				296
+				295
 			]),
 			callbacks: {}
 		},
@@ -22923,7 +23187,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				5,
 				6,
 				7,
-				253,
+				255,
 				9,
 				10,
 				11,
@@ -22972,7 +23236,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				123,
 				124,
 				125,
-				297
+				296
 			]),
 			callbacks: {}
 		},
@@ -22987,7 +23251,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				5,
 				6,
 				7,
-				228,
+				230,
 				9,
 				10,
 				11,
@@ -22996,9 +23260,9 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				133,
 				134,
 				132,
+				297,
 				298,
-				299,
-				300
+				299
 			]),
 			callbacks: {}
 		},
@@ -23019,8 +23283,8 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				301,
-				302
+				300,
+				301
 			]),
 			callbacks: {}
 		},
@@ -23029,12 +23293,12 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			attributes: /* @__PURE__ */ nativeInputs([
 				46,
 				128,
+				302,
 				303,
-				304,
 				3,
+				304,
 				305,
-				306,
-				307
+				306
 			]),
 			callbacks: {}
 		},
@@ -23055,7 +23319,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
-				308
+				307
 			]),
 			callbacks: {}
 		},
@@ -23076,9 +23340,9 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				11,
 				12,
 				13,
+				308,
 				309,
-				310,
-				311
+				310
 			]),
 			callbacks: {}
 		},
@@ -23105,12 +23369,13 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 		"UE-POPUP-PANEL": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315,
+				314,
 				0,
+				315,
 				316,
 				317,
 				318,
@@ -23120,8 +23385,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				322,
 				323,
 				324,
-				325,
-				326
+				325
 			]),
 			callbacks: {
 				"onSaveClick": { "type": "native callback" },
@@ -23146,10 +23410,10 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				12,
 				13,
 				103,
+				326,
 				327,
 				328,
-				329,
-				330
+				329
 			]),
 			callbacks: {
 				"onApplyClick": { "type": "native callback" },
@@ -23160,56 +23424,56 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 		"UE-DISPLAY-CONDITION-FORM": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315,
-				331
+				314,
+				330
 			]),
 			callbacks: {}
 		},
 		"UE-CONTAINER": {
 			value: "none",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315
+				314
 			]),
 			callbacks: {}
 		},
 		"UE-FORM": {
 			value: "none",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315
+				314
 			]),
 			callbacks: {}
 		},
 		"UE-RESPONSIVE-CONTAINER": {
 			value: "none",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315
+				314
 			]),
 			callbacks: {}
 		},
 		"GENERIC": {
 			value: "none",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315
+				314
 			]),
 			callbacks: {}
 		},
@@ -23232,20 +23496,20 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
 				3,
+				331,
 				332,
 				333,
 				334,
 				335,
 				336,
 				337,
-				338,
-				339
+				338
 			]),
 			callbacks: {}
 		},
 		"UE-MAIN-TABS-PANEL": {
 			value: "json",
-			attributes: /* @__PURE__ */ nativeInputs([340]),
+			attributes: /* @__PURE__ */ nativeInputs([339]),
 			callbacks: {}
 		},
 		"UE-HEADER": {
@@ -23256,15 +23520,16 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 		"UE-SIMPLE-PANEL": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315,
+				314,
 				0,
+				340,
 				341,
-				342,
-				318
+				317,
+				342
 			]),
 			callbacks: {}
 		},
@@ -23329,7 +23594,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
 				360,
-				197,
+				199,
 				361
 			]),
 			callbacks: {}
@@ -23357,11 +23622,11 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 		"UE-MAIN-EDITOR-CONTAINER": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315
+				314
 			]),
 			callbacks: {}
 		},
@@ -23393,7 +23658,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
 				89,
-				253,
+				255,
 				374,
 				375,
 				376,
@@ -23410,7 +23675,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
 				360,
-				304,
+				303,
 				378,
 				379
 			]),
@@ -23419,13 +23684,13 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 		"UE-LOCK-CONTAINER": {
 			value: "none",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315,
+				314,
 				360,
-				304,
+				303,
 				378,
 				379
 			]),
@@ -23477,7 +23742,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				384,
 				385,
 				386,
-				217,
+				219,
 				387,
 				3
 			]),
@@ -23554,7 +23819,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				5,
 				6,
 				7,
-				253,
+				255,
 				9,
 				10,
 				11,
@@ -23568,25 +23833,25 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 		"UE-ORDERABLE-ITEM": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315,
+				314,
 				403,
 				404,
-				310
+				309
 			]),
 			callbacks: {}
 		},
 		"UE-CLICKABLE-ITEM": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315,
+				314,
 				405
 			]),
 			callbacks: { "clickedCallback": { "type": "native callback" } }
@@ -23594,33 +23859,33 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 		"UE-WIDE-PANEL-AREA": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315
+				314
 			]),
 			callbacks: {}
 		},
 		"UE-FIXED-PANEL-AREA": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315
+				314
 			]),
 			callbacks: {}
 		},
 		"UE-NARROW-PANEL-AREA": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
+				311,
 				312,
 				313,
-				314,
 				2,
-				315
+				314
 			]),
 			callbacks: {}
 		},
@@ -23696,9 +23961,9 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 		"UE-EMOJI-COMPONENT": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
-				248,
-				249,
 				250,
+				251,
+				252,
 				428,
 				429,
 				430
@@ -23710,7 +23975,7 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 			attributes: /* @__PURE__ */ nativeInputs([
 				103,
 				85,
-				293,
+				292,
 				428
 			]),
 			callbacks: {}
@@ -23718,9 +23983,9 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 		"UE_LINK_MERGE_TAG_PICKER": {
 			value: "json",
 			attributes: /* @__PURE__ */ nativeInputs([
-				235,
-				229,
-				293,
+				237,
+				231,
+				292,
 				428
 			]),
 			callbacks: {}
@@ -23731,6 +23996,65 @@ ${errors.map((e) => `  - ${e}`).join("\n")}`);
 				431,
 				432,
 				433
+			]),
+			callbacks: {}
+		},
+		"UE-IMAGE-GALLERY": {
+			value: "json",
+			attributes: /* @__PURE__ */ nativeInputs([
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				189,
+				190,
+				191,
+				192,
+				176,
+				434,
+				435,
+				436,
+				437,
+				438,
+				439,
+				440,
+				441,
+				442,
+				443
+			]),
+			callbacks: {
+				"onGalleryReady": { "type": "native callback" },
+				"successCallback": { "type": "native callback" },
+				"cancelCallback": { "type": "native callback" }
+			}
+		},
+		"UE-IMAGE-GALLERY-AI": {
+			value: "json",
+			attributes: /* @__PURE__ */ nativeInputs([
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13
 			]),
 			callbacks: {}
 		}
@@ -25178,7 +25502,7 @@ var block_extension_multirowModifier_default = new ExtensionBuilder().addBlock(P
 var BLOCK_ID$15 = "multi-row-root-attributes";
 var CONTROL_ID$13 = "multi-row-root-attributes-layout";
 var ORIENTATION_FIELD = "multiRowRootAttributesOrientation";
-var productCard = (index) => `
+var productCard$1 = (index) => `
   <${BlockType.BLOCK_TEXT}
     class="multi-row-product-card${index === 1 ? " entity-&amp;euro;" : ""}"
     data-product-index="${index}"
@@ -25217,7 +25541,7 @@ var MultiRowRootAttributesBlock = class extends Block {
 			3
 		].map((index) => `
           <${BlockType.CONTAINER} ${BlockAttr.CONTAINER.widthPercent}="33.33">
-            ${productCard(index)}
+            ${productCard$1(index)}
           </${BlockType.CONTAINER}>
         `).join("")}
       </${BlockType.STRUCTURE}>
@@ -26038,6 +26362,15 @@ var SettingsPanel = class extends SettingsPanelRegistry {
 	}
 };
 var block_extension_custom_markup_default = new ExtensionBuilder().addBlock(BlockExtensionCustomMarkup).addControl(ButtonAlignControl$1).withSettingsPanelRegistry(SettingsPanel).build();
+var legacyCompositionExtension = new ExtensionBuilder().addBlock(class extends BlockExtensionCustomMarkup {
+	getId() {
+		return "composition-contract";
+	}
+}).addControl(ButtonAlignControl$1).withSettingsPanelRegistry(class extends SettingsPanelRegistry {
+	registerBlockControls(controls) {
+		controls["composition-contract"] = [new SettingsPanelTab("Settings", [BUTTON_ALIGN_CONTROL_ID$1])];
+	}
+}).build();
 // e2e/tests/extensions/data/blocks/custom-product-buttons/block.extension.custom-product-buttons.js
 var CUSTOM_PRODUCT_BUTTONS_BLOCK_ID = "custom-product-buttons";
 var CustomProductButtonsBlock = class extends Block {
@@ -26131,8 +26464,241 @@ function _v4(options, buf, offset) {
 	}
 	return unsafeStringify(rnds);
 }
+// e2e/tests/extensions/data/blocks/es-shared/softcube-lite.utils.js
+function parseConfigAttribute(raw) {
+	if (!raw) return {};
+	return JSON.parse(String(raw).replaceAll("&quot;", "\"").replaceAll("&#34;", "\"").replaceAll("&amp;", "&"));
+}
+function isMobilePreview(api) {
+	return api.getEditorState()[EditorStatePropertyType.previewDeviceMode] === PreviewDeviceMode.MOBILE;
+}
+function label(text, name = `${Math.random()}`) {
+	return `<${UIElementType$1.LABEL} ${UEAttr$1.LABEL.text}="${text}" ${UEAttr$1.LABEL.name}="${name}"></${UIElementType$1.LABEL}>`;
+}
+function radioItem(text, value, icon = "") {
+	const iconAttr = icon ? ` ${UEAttr$1.RADIO_ITEM.icon}="${icon}"` : "";
+	return `<${UIElementType$1.RADIO_ITEM}
+    ${UEAttr$1.RADIO_ITEM.hint}="${text}"
+    ${UEAttr$1.RADIO_ITEM.text}="${text}"
+    ${UEAttr$1.RADIO_ITEM.value}="${value}"${iconAttr}></${UIElementType$1.RADIO_ITEM}>`;
+}
+function radioButtons(name, items) {
+	return `<${UIElementType$1.RADIO_BUTTONS} ${UEAttr$1.RADIO_BUTTONS.name}="${name}">
+    ${items.map(([text, value, icon]) => radioItem(text, value, icon)).join("")}
+  </${UIElementType$1.RADIO_BUTTONS}>`;
+}
+function selectItem(text, value) {
+	return `<${UIElementType$1.SELECT_ITEM}
+    ${UEAttr$1.SELECT_ITEM.text}="${text}"
+    ${UEAttr$1.SELECT_ITEM.value}="${value}"></${UIElementType$1.SELECT_ITEM}>`;
+}
+function selectPicker(name, items) {
+	return `<${UIElementType$1.SELECTPICKER} ${UEAttr$1.SELECTPICKER.name}="${name}">
+    ${items.map(([text, value]) => selectItem(text, value)).join("")}
+  </${UIElementType$1.SELECTPICKER}>`;
+}
+function checkItem(text, value) {
+	return `<${UIElementType$1.CHECK_ITEM}
+    ${UEAttr$1.CHECK_ITEM.hint}="${text}"
+    ${UEAttr$1.CHECK_ITEM.text}="${text}"
+    ${UEAttr$1.CHECK_ITEM.value}="${value}"></${UIElementType$1.CHECK_ITEM}>`;
+}
+function checkButtons(name, items) {
+	return `<${UIElementType$1.CHECK_BUTTONS} ${UEAttr$1.CHECK_BUTTONS.name}="${name}">
+    ${items.map(([text, value]) => checkItem(text, value)).join("")}
+  </${UIElementType$1.CHECK_BUTTONS}>`;
+}
+function colorInput(name) {
+	return `<${UIElementType$1.COLOR} ${UEAttr$1.COLOR.name}="${name}"></${UIElementType$1.COLOR}>`;
+}
+function counter(name, min = 0, max = 100) {
+	return `<${UIElementType$1.COUNTER}
+    ${UEAttr$1.COUNTER.name}="${name}"
+    ${UEAttr$1.COUNTER.minValue}="${min}"
+    ${UEAttr$1.COUNTER.maxValue}="${max}"></${UIElementType$1.COUNTER}>`;
+}
+function switcher(name) {
+	return `<${UIElementType$1.SWITCHER} ${UEAttr$1.SWITCHER.name}="${name}"></${UIElementType$1.SWITCHER}>`;
+}
+function paddingsBlock(className, prefix) {
+	return `<div class="e2e-structure-paddings-control ${className}">
+    <div class="e2e-counter-top">${counter(`${prefix}Top`)}</div>
+    <div class="e2e-counter-right">${counter(`${prefix}Right`)}</div>
+    <div class="e2e-counter-bottom">${counter(`${prefix}Bottom`)}</div>
+    <div class="e2e-counter-left">${counter(`${prefix}Left`)}</div>
+  </div>`;
+}
+function paddingValuesFromConfig(sideValues) {
+	return {
+		top: Number(sideValues?.top ?? 0),
+		right: Number(sideValues?.right ?? 0),
+		bottom: Number(sideValues?.bottom ?? 0),
+		left: Number(sideValues?.left ?? 0)
+	};
+}
+function paddingCss(sideValues) {
+	const { top, right, bottom, left } = paddingValuesFromConfig(sideValues);
+	return `${top}px ${right}px ${bottom}px ${left}px`;
+}
+var PADDING_SIDES = [
+	"top",
+	"right",
+	"bottom",
+	"left"
+];
+var CORNER_CONTROLS = [
+	["topLeft", "border-top-left-radius"],
+	["topRight", "border-top-right-radius"],
+	["bottomLeft", "border-bottom-left-radius"],
+	["bottomRight", "border-bottom-right-radius"]
+];
+var PADDING_CLASS_SIDE = {
+	top: "t",
+	right: "r",
+	bottom: "b",
+	left: "l"
+};
+var MOBILE_ALIGN_CLASS = {
+	left: "es-m-txt-l",
+	center: "es-m-txt-c",
+	right: "es-m-txt-r"
+};
+function cloneConfig(value) {
+	return JSON.parse(JSON.stringify(value));
+}
+function mobilePaddingClassNames(sideValues) {
+	const values = paddingValuesFromConfig(sideValues);
+	return PADDING_SIDES.map((side) => `es-m-p${values[side]}${PADDING_CLASS_SIDE[side]}`);
+}
+function seedPerCornerRadius(styles) {
+	const source = styles || {};
+	const fallback = source["border-radius"] || "0px";
+	const next = {};
+	for (const [, styleKey] of CORNER_CONTROLS) next[styleKey] = source[styleKey] || fallback;
+	return next;
+}
+function mobileBoxRule(selector, { padding, align } = {}) {
+	const declarations = [];
+	if (padding) declarations.push(`padding:${paddingCss(padding)} !important`);
+	if (align) declarations.push(`text-align:${align} !important`);
+	if (!declarations.length) return "";
+	return `.ue-mobile-mode ${selector}{${declarations.join(";")}}`;
+}
+function syncMobileBoxClasses(modifier, node, padding, align) {
+	const chain = modifier.modifyHtml(node);
+	const current = String(node.getAttribute("class") || "").split(/\s+/).filter(Boolean);
+	for (const name of current) if (/^es-m-p\d+[trbl]$/.test(name) || /^es-m-txt-[lcrj]$/.test(name)) chain.removeClass(name);
+	if (padding) for (const name of mobilePaddingClassNames(padding)) chain.setClass(name);
+	if (align) chain.setClass(MOBILE_ALIGN_CLASS[align] || MOBILE_ALIGN_CLASS.left);
+	return chain;
+}
+function ownAdaptiveStyle(root) {
+	return root.querySelector(":scope > style[data-es-adaptive]");
+}
+function syncAdaptiveStyle(modifier, root, css) {
+	const styleNode = ownAdaptiveStyle(root);
+	if (styleNode) modifier.modifyHtml(styleNode).delete();
+	if (css) modifier.modifyHtml(root).append(`<style data-es-adaptive="1">${css}</style>`);
+}
+function refreshBlockUuid(api, node, nextUuid, styleRoot = node) {
+	if (!node || !nextUuid) return;
+	const previousUuid = node.getAttribute("data-uuid");
+	const modifier = api.getDocumentModifier();
+	modifier.modifyHtml(node).setAttribute("data-uuid", nextUuid);
+	const styleNode = styleRoot ? ownAdaptiveStyle(styleRoot) : void 0;
+	if (styleNode && previousUuid) {
+		const currentCss = typeof styleNode.getInnerText === "function" ? styleNode.getInnerText() : styleNode.getInnerHTML?.() || "";
+		const updatedCss = currentCss.replaceAll(previousUuid, nextUuid);
+		if (updatedCss !== currentCss) {
+			modifier.modifyHtml(styleNode).delete();
+			modifier.modifyHtml(styleRoot).append(`<style data-es-adaptive="1">${updatedCss}</style>`);
+		}
+	}
+	modifier.apply(new ModificationDescription("Refresh block uuid"));
+}
+function controlName(prefix, side) {
+	return `${prefix}${side[0].toUpperCase()}${side.slice(1)}`;
+}
+function readBlockConfig(node, attribute, defaults) {
+	return {
+		...cloneConfig(defaults),
+		...parseConfigAttribute(node.getAttribute(attribute))
+	};
+}
+function deviceBox(box, mobile) {
+	return mobile ? box.mobile : box.desktop;
+}
+function writeDeviceSide(box, mobile, side, value) {
+	deviceBox(box, mobile)[side] = Number(value) || 0;
+}
+function bindPaddingSides(api, prefix, onSide) {
+	for (const side of PADDING_SIDES) api.onValueChanged(controlName(prefix, side), (value) => onSide(side, value));
+}
+function paddingFormValues(prefix, sideValues) {
+	const values = paddingValuesFromConfig(sideValues);
+	return Object.fromEntries(PADDING_SIDES.map((side) => [controlName(prefix, side), values[side]]));
+}
+function bindCornerRadius(api, onCorner) {
+	for (const [name, styleKey] of CORNER_CONTROLS) api.onValueChanged(name, (value) => onCorner(styleKey, value));
+}
+function radiusFormValues(styles) {
+	const source = styles || {};
+	return {
+		allCornersRadius: Number.parseInt(source["border-radius"] || "0", 10) || 0,
+		...Object.fromEntries(CORNER_CONTROLS.map(([name, styleKey]) => [name, radiusPx(source, styleKey)]))
+	};
+}
+function radiusPx(styles, key) {
+	return Number.parseInt(styles?.[key] || styles?.["border-radius"] || "0", 10) || 0;
+}
+function textStyleFlags(styles) {
+	return {
+		bold: styles?.["font-weight"] === "700",
+		italic: styles?.["font-style"] === "italic"
+	};
+}
+function assignTextStyle(styles, value) {
+	styles["font-weight"] = value?.bold ? "700" : "400";
+	styles["font-style"] = value?.italic ? "italic" : "normal";
+}
+function setAlignment(blockAlign, mobile, value) {
+	if (mobile) blockAlign.mobileAlign = value;
+	else blockAlign.align = value;
+}
+var FONT_SIZE_ITEMS = [
+	["14", "14px"],
+	["16", "16px"],
+	["18", "18px"],
+	["20", "20px"],
+	["22", "22px"]
+];
+var FONT_FAMILY_ITEMS = [
+	["Arial", "Arial, sans-serif"],
+	["Georgia", "Georgia, serif"],
+	["Courier New", "Courier New, monospace"],
+	["Times New Roman", "Times New Roman, serif"]
+];
+var ALIGNMENT_ITEMS = [
+	[
+		"Left",
+		"left",
+		"align-left"
+	],
+	[
+		"Center",
+		"center",
+		"align-center"
+	],
+	[
+		"Right",
+		"right",
+		"align-right"
+	]
+];
+var ROUNDING_MODE_ITEMS = [["All corners", "ALL_CORNERS"], ["Per corner", "PER_CORNER"]];
 // e2e/tests/extensions/data/blocks/es-columns/block.extension.es-columns.js
 var COLUMNS_BLOCK_ID = "es-columns-block";
+var COLUMNS_CONTROL_ID = "es-columns-settings";
 var COLUMNS_ICON_NAME = "columns-icon";
 var COLUMNS_BLOCK_CONFIG_ATTRIBUTE = "esd-dev-columns-config";
 var COLUMNS_ICON = `
@@ -26159,7 +26725,8 @@ var DEFAULT_COLUMNS_CONFIG = {
 			right: 0,
 			bottom: 0
 		}
-	}
+	},
+	roundingMode: "ALL_CORNERS"
 };
 var ColumnsBlockIconsRegistry = class extends IconsRegistry {
 	registerIconsSvg(iconsMap) {
@@ -26186,7 +26753,7 @@ var EsColumnsBlock = class extends Block {
 		return "Two-column block";
 	}
 	isEnabled() {
-		return this.api.getEditorConfig().esColumnsBlock?.enabled === true;
+		return this.api.getEditorConfig().esColumnsBlock?.enabled !== false;
 	}
 	canBeSavedAsModule() {
 		return true;
@@ -26209,7 +26776,8 @@ var EsColumnsBlock = class extends Block {
 		const config = JSON.stringify(DEFAULT_COLUMNS_CONFIG).replaceAll("\"", "&quot;");
 		return `
       <td align="left"
-          style="width: 100%; background: transparent; border-radius: 0px;"
+          class="es-columns-block esd-extension-block"
+          style="width: 100%; background: transparent; border-radius: 0px; padding: 0;"
           data-uuid="${v4()}"
           ${COLUMNS_BLOCK_CONFIG_ATTRIBUTE}="${config}">
         <table class="es-columns-content" width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
@@ -26226,8 +26794,1224 @@ var EsColumnsBlock = class extends Block {
         </table>
       </td>`;
 	}
+	onCreated(node) {
+		refreshBlockUuid(this.api, node, v4());
+	}
 };
-var block_extension_es_columns_default = new ExtensionBuilder().addBlock(EsColumnsBlock).withIconsRegistry(ColumnsBlockIconsRegistry).build();
+var EsColumnsControl = class extends Control {
+	#node;
+	#config = cloneConfig(DEFAULT_COLUMNS_CONFIG);
+	getId() {
+		return COLUMNS_CONTROL_ID;
+	}
+	getTemplate() {
+		return `
+      <div class="container e2e-es-columns-settings">
+        ${label("Background")}
+        ${colorInput("columnsBackground")}
+        <hr>
+        ${label("Rounding")}
+        ${radioButtons("rowRoundingMode", ROUNDING_MODE_ITEMS)}
+        ${counter("allCornersRadius")}
+        ${counter("topLeft")}
+        ${counter("topRight")}
+        ${counter("bottomLeft")}
+        ${counter("bottomRight")}
+        <hr>
+        ${label("External paddings")}
+        ${paddingsBlock("e2e-columns-external-paddings", "external")}
+      </div>`;
+	}
+	onRender() {
+		this.api.onValueChanged("columnsBackground", (value) => {
+			this.#config.columnsStyles.background = value;
+			this.#apply("Columns background");
+		});
+		this.api.onValueChanged("rowRoundingMode", (value) => {
+			this.#config.roundingMode = value;
+			if (value === "PER_CORNER") this.#config.columnsBorderRadius = seedPerCornerRadius(this.#config.columnsBorderRadius);
+			this.#apply("Columns rounding mode");
+		});
+		this.api.onValueChanged("allCornersRadius", (value) => {
+			this.#config.columnsBorderRadius = { "border-radius": `${Number(value) || 0}px` };
+			this.#apply("Columns radius");
+		});
+		bindCornerRadius(this.api, (styleKey, value) => this.#setCorner(styleKey, value));
+		bindPaddingSides(this.api, "external", (side, value) => {
+			writeDeviceSide(this.#config.externalPadding, isMobilePreview(this.api), side, value);
+			this.#apply("Columns paddings");
+		});
+		this.api.onEditorStatePropUpdated(EditorStatePropertyType.previewDeviceMode, () => {
+			this.#syncForm();
+			this.#apply("Preview device mode");
+		});
+	}
+	onTemplateNodeUpdated(node) {
+		this.#node = node;
+		this.#config = readBlockConfig(node, COLUMNS_BLOCK_CONFIG_ATTRIBUTE, DEFAULT_COLUMNS_CONFIG);
+		this.#syncForm();
+	}
+	#syncForm() {
+		if (!this.#node) return;
+		const mobile = isMobilePreview(this.api);
+		const mode = this.#config.roundingMode || "ALL_CORNERS";
+		this.api.updateValues({
+			columnsBackground: this.#config.columnsStyles.background,
+			rowRoundingMode: mode,
+			...radiusFormValues(this.#config.columnsBorderRadius),
+			...paddingFormValues("external", deviceBox(this.#config.externalPadding, mobile))
+		});
+	}
+	#setCorner(key, value) {
+		this.#config.columnsBorderRadius = {
+			...seedPerCornerRadius(this.#config.columnsBorderRadius),
+			[key]: `${Number(value) || 0}px`
+		};
+		this.#apply("Columns corner radius");
+	}
+	#apply(description) {
+		if (!this.#node) return;
+		const mobile = isMobilePreview(this.api);
+		const desktopPadding = this.#config.externalPadding.desktop;
+		const mobilePadding = this.#config.externalPadding.mobile;
+		const activePadding = mobile ? mobilePadding : desktopPadding;
+		const radius = this.#config.columnsBorderRadius || {};
+		const uuid = this.#node.getAttribute("data-uuid");
+		const modifier = this.api.getDocumentModifier();
+		syncMobileBoxClasses(modifier, this.#node, mobilePadding).setAttribute(COLUMNS_BLOCK_CONFIG_ATTRIBUTE, JSON.stringify(this.#config)).setStyle("background", this.#config.columnsStyles.background).setStyle("background-color", this.#config.columnsStyles.background === "transparent" ? "transparent" : this.#config.columnsStyles.background).setStyle("padding", paddingCss(activePadding));
+		syncAdaptiveStyle(modifier, this.#node, mobileBoxRule(`td.es-columns-block[data-uuid="${uuid}"]`, { padding: mobilePadding }));
+		const block = modifier.modifyHtml(this.#node);
+		if (this.#config.roundingMode === "PER_CORNER") block.setStyle("border-top-left-radius", radius["border-top-left-radius"] || "0px").setStyle("border-top-right-radius", radius["border-top-right-radius"] || "0px").setStyle("border-bottom-left-radius", radius["border-bottom-left-radius"] || "0px").setStyle("border-bottom-right-radius", radius["border-bottom-right-radius"] || "0px").removeStyle("border-radius");
+		else block.setStyle("border-radius", radius["border-radius"] || "0px").removeStyle("border-top-left-radius").removeStyle("border-top-right-radius").removeStyle("border-bottom-left-radius").removeStyle("border-bottom-right-radius");
+		modifier.apply(new ModificationDescription(description));
+	}
+};
+var ColumnsPanelRegistry = class extends SettingsPanelRegistry {
+	registerBlockControls(controls) {
+		controls[COLUMNS_BLOCK_ID] = [new SettingsPanelTab("settings", [COLUMNS_CONTROL_ID]).withLabel("Settings")];
+	}
+};
+var block_extension_es_columns_default = new ExtensionBuilder().addBlock(EsColumnsBlock).addControl(EsColumnsControl).withIconsRegistry(ColumnsBlockIconsRegistry).withSettingsPanelRegistry(ColumnsPanelRegistry).build();
+// e2e/tests/extensions/data/blocks/es-discount/block.extension.es-discount.js
+var DISCOUNT_BLOCK_ID = "es-discount-block";
+var DISCOUNT_CONTROL_ID = "es-discount-settings";
+var DISCOUNT_ICON_NAME = "discountIcon";
+var DISCOUNT_CONFIG_ATTRIBUTE = "esd-dev-discount-config";
+var DISCOUNT_ICON = `
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 3L21 7.5V16.5L12 21L3 16.5V7.5L12 3Z" stroke="#5E6B91" stroke-width="1.65"/>
+    <path d="M8 12H16" stroke="#5E6B91" stroke-width="1.65" stroke-linecap="round"/>
+  </svg>`;
+var DEFAULT_DISCOUNT_CONFIG = {
+	discountStyles: {
+		"font-size": "14px",
+		"font-family": "Arial, sans-serif",
+		"font-weight": "400",
+		"font-style": "normal",
+		color: "#ffffff",
+		background: "#da3832",
+		"border-radius": "5px"
+	},
+	blockAlign: {
+		align: "left",
+		mobileAlign: "left"
+	},
+	internalPadding: {
+		desktop: {
+			left: 10,
+			top: 5,
+			right: 10,
+			bottom: 5
+		},
+		mobile: {
+			left: 10,
+			top: 5,
+			right: 10,
+			bottom: 5
+		}
+	},
+	externalPadding: {
+		desktop: {
+			left: 0,
+			top: 0,
+			right: 0,
+			bottom: 0
+		},
+		mobile: {
+			left: 0,
+			top: 0,
+			right: 0,
+			bottom: 0
+		}
+	},
+	roundingMode: "ALL_CORNERS"
+};
+var DiscountBlockIconsRegistry = class extends IconsRegistry {
+	registerIconsSvg(iconsMap) {
+		iconsMap[DISCOUNT_ICON_NAME] = DISCOUNT_ICON;
+	}
+};
+var EsDiscountBlock = class extends Block {
+	getId() {
+		return DISCOUNT_BLOCK_ID;
+	}
+	getUniqueBlockClassname() {
+		return "es-discount-block";
+	}
+	getBlockCompositionType() {
+		return BlockCompositionType.BLOCK;
+	}
+	getIcon() {
+		return DISCOUNT_ICON_NAME;
+	}
+	getName() {
+		return "Discount";
+	}
+	getDescription() {
+		return "SoftCube-lite Discount block for e2e";
+	}
+	isEnabled() {
+		return this.api.getEditorConfig().esDiscountBlock?.enabled !== false;
+	}
+	getTemplate() {
+		const config = JSON.stringify(DEFAULT_DISCOUNT_CONFIG).replaceAll("\"", "&quot;");
+		return `
+      <td align="left"
+          class="es-discount-block esd-extension-block"
+          data-uuid="${v4()}"
+          style="padding: 0;"
+          ${DISCOUNT_CONFIG_ATTRIBUTE}="${config}">
+        <table class="es-discount-content" width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
+          <tbody>
+            <tr>
+              <td>
+                <span class="es-discount-container"
+                      style="display:inline-block;font-size:14px;font-family:Arial, sans-serif;font-weight:400;font-style:normal;color:#ffffff;background-color:#da3832;border-radius:5px;padding:5px 10px;">
+                  -16%
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </td>`;
+	}
+	onCreated(node) {
+		refreshBlockUuid(this.api, node, v4());
+	}
+};
+var EsDiscountControl = class extends Control {
+	#node;
+	#config = cloneConfig(DEFAULT_DISCOUNT_CONFIG);
+	getId() {
+		return DISCOUNT_CONTROL_ID;
+	}
+	getTemplate() {
+		return `
+      <div class="container e2e-es-discount-settings">
+        ${label("Alignment")}
+        ${radioButtons("discountAlignment", ALIGNMENT_ITEMS)}
+        <hr>
+        ${label("Font family")}
+        ${selectPicker("discountFontFamily", FONT_FAMILY_ITEMS)}
+        ${label("Font size")}
+        ${selectPicker("discountFontSize", FONT_SIZE_ITEMS)}
+        ${label("Text style")}
+        ${checkButtons("discountTextStyle", [["Bold", "bold"], ["Italic", "italic"]])}
+        <hr>
+        ${label("Text color")}
+        ${colorInput("discountFontColor")}
+        ${label("Background")}
+        ${colorInput("discountBackground")}
+        <hr>
+        ${label("Rounding")}
+        ${radioButtons("rowRoundingMode", ROUNDING_MODE_ITEMS)}
+        <div name="allCornersGroup">
+          ${label("Radius")}
+          ${counter("allCornersRadius")}
+        </div>
+        <div name="perCornerGroup">
+          ${label("Top left")}${counter("topLeft")}
+          ${label("Top right")}${counter("topRight")}
+          ${label("Bottom left")}${counter("bottomLeft")}
+          ${label("Bottom right")}${counter("bottomRight")}
+        </div>
+        <hr>
+        ${label("Internal paddings")}
+        ${paddingsBlock("e2e-discount-internal-paddings", "internal")}
+        ${label("External paddings")}
+        ${paddingsBlock("e2e-discount-external-paddings", "external")}
+      </div>`;
+	}
+	onRender() {
+		this.api.onValueChanged("discountAlignment", (value) => this.#updateAlignment(value));
+		this.api.onValueChanged("discountFontFamily", (value) => this.#patchStyle("font-family", value));
+		this.api.onValueChanged("discountFontSize", (value) => this.#patchStyle("font-size", value));
+		this.api.onValueChanged("discountTextStyle", (value) => this.#updateTextStyle(value));
+		this.api.onValueChanged("discountFontColor", (value) => this.#patchStyle("color", value));
+		this.api.onValueChanged("discountBackground", (value) => this.#patchStyle("background", value));
+		this.api.onValueChanged("rowRoundingMode", (value) => this.#updateRoundingMode(value));
+		this.api.onValueChanged("allCornersRadius", (value) => this.#updateAllCorners(value));
+		bindCornerRadius(this.api, (styleKey, value) => this.#updateCorner(styleKey, value));
+		bindPaddingSides(this.api, "internal", (side, value) => this.#updatePadding("internalPadding", side, value));
+		bindPaddingSides(this.api, "external", (side, value) => this.#updatePadding("externalPadding", side, value));
+		this.api.onEditorStatePropUpdated(EditorStatePropertyType.previewDeviceMode, () => {
+			this.#syncForm();
+			this.#apply(() => {}, "Preview device mode");
+		});
+	}
+	onTemplateNodeUpdated(node) {
+		this.#node = node;
+		this.#config = readBlockConfig(node, DISCOUNT_CONFIG_ATTRIBUTE, DEFAULT_DISCOUNT_CONFIG);
+		this.#syncForm();
+	}
+	#badge() {
+		return this.#node?.querySelector(".es-discount-container");
+	}
+	#syncForm() {
+		if (!this.#node) return;
+		const mobile = isMobilePreview(this.api);
+		const styles = this.#config.discountStyles;
+		const mode = this.#config.roundingMode || "ALL_CORNERS";
+		this.api.updateValues({
+			discountAlignment: mobile ? this.#config.blockAlign.mobileAlign : this.#config.blockAlign.align,
+			discountFontFamily: styles["font-family"],
+			discountFontSize: styles["font-size"],
+			discountTextStyle: textStyleFlags(styles),
+			discountFontColor: styles.color,
+			discountBackground: styles.background,
+			rowRoundingMode: mode,
+			...radiusFormValues(styles),
+			...paddingFormValues("internal", deviceBox(this.#config.internalPadding, mobile)),
+			...paddingFormValues("external", deviceBox(this.#config.externalPadding, mobile))
+		});
+		this.api.setVisibility("allCornersGroup", mode === "ALL_CORNERS");
+		this.api.setVisibility("perCornerGroup", mode === "PER_CORNER");
+	}
+	#apply(mutator, description) {
+		const badge = this.#badge();
+		if (!this.#node || !badge) return;
+		mutator();
+		const styles = this.#config.discountStyles;
+		const mobile = isMobilePreview(this.api);
+		const internalDesktop = this.#config.internalPadding.desktop;
+		const internalMobile = this.#config.internalPadding.mobile;
+		const externalDesktop = this.#config.externalPadding.desktop;
+		const externalMobile = this.#config.externalPadding.mobile;
+		const desktopAlign = this.#config.blockAlign.align;
+		const mobileAlign = this.#config.blockAlign.mobileAlign;
+		const activeExternal = mobile ? externalMobile : externalDesktop;
+		const activeInternal = mobile ? internalMobile : internalDesktop;
+		const activeAlign = mobile ? mobileAlign : desktopAlign;
+		const blockSelector = `td.es-discount-block[data-uuid="${this.#node.getAttribute("data-uuid")}"]`;
+		const modifier = this.api.getDocumentModifier();
+		syncMobileBoxClasses(modifier, this.#node, externalMobile, mobileAlign).setAttribute(DISCOUNT_CONFIG_ATTRIBUTE, JSON.stringify(this.#config)).setAttribute("align", desktopAlign).setStyle("padding", paddingCss(activeExternal)).setStyle("text-align", activeAlign);
+		syncMobileBoxClasses(modifier, badge, internalMobile).setStyle("font-size", styles["font-size"]).setStyle("font-family", styles["font-family"]).setStyle("font-weight", styles["font-weight"]).setStyle("font-style", styles["font-style"]).setStyle("color", styles.color).setStyle("background-color", styles.background).setStyle("padding", paddingCss(activeInternal));
+		syncAdaptiveStyle(modifier, this.#node, [mobileBoxRule(blockSelector, {
+			padding: externalMobile,
+			align: mobileAlign
+		}), mobileBoxRule(`${blockSelector} .es-discount-container`, { padding: internalMobile })].join(""));
+		if (this.#config.roundingMode === "PER_CORNER") modifier.modifyHtml(badge).setStyle("border-top-left-radius", styles["border-top-left-radius"] || "0px").setStyle("border-top-right-radius", styles["border-top-right-radius"] || "0px").setStyle("border-bottom-left-radius", styles["border-bottom-left-radius"] || "0px").setStyle("border-bottom-right-radius", styles["border-bottom-right-radius"] || "0px").removeStyle("border-radius");
+		else modifier.modifyHtml(badge).setStyle("border-radius", styles["border-radius"] || "0px").removeStyle("border-top-left-radius").removeStyle("border-top-right-radius").removeStyle("border-bottom-left-radius").removeStyle("border-bottom-right-radius");
+		modifier.apply(new ModificationDescription(description));
+	}
+	#updateAlignment(value) {
+		this.#apply(() => {
+			setAlignment(this.#config.blockAlign, isMobilePreview(this.api), value);
+		}, "Discount alignment");
+	}
+	#patchStyle(key, value) {
+		this.#apply(() => {
+			this.#config.discountStyles[key] = value;
+		}, `Discount ${key}`);
+	}
+	#updateTextStyle(value) {
+		this.#apply(() => {
+			assignTextStyle(this.#config.discountStyles, value);
+		}, "Discount text style");
+	}
+	#updateRoundingMode(value) {
+		this.#apply(() => {
+			this.#config.roundingMode = value;
+			if (value === "PER_CORNER") {
+				this.#config.discountStyles = {
+					...this.#config.discountStyles,
+					...seedPerCornerRadius(this.#config.discountStyles)
+				};
+				delete this.#config.discountStyles["border-radius"];
+			}
+		}, "Discount rounding mode");
+		this.api.setVisibility("allCornersGroup", value === "ALL_CORNERS");
+		this.api.setVisibility("perCornerGroup", value === "PER_CORNER");
+	}
+	#updateAllCorners(value) {
+		this.#apply(() => {
+			this.#config.discountStyles["border-radius"] = `${Number(value) || 0}px`;
+			delete this.#config.discountStyles["border-top-left-radius"];
+			delete this.#config.discountStyles["border-top-right-radius"];
+			delete this.#config.discountStyles["border-bottom-left-radius"];
+			delete this.#config.discountStyles["border-bottom-right-radius"];
+		}, "Discount radius");
+	}
+	#updateCorner(key, value) {
+		this.#apply(() => {
+			this.#config.discountStyles = {
+				...this.#config.discountStyles,
+				...seedPerCornerRadius(this.#config.discountStyles),
+				[key]: `${Number(value) || 0}px`
+			};
+			delete this.#config.discountStyles["border-radius"];
+		}, "Discount corner radius");
+	}
+	#updatePadding(section, side, value) {
+		this.#apply(() => {
+			writeDeviceSide(this.#config[section], isMobilePreview(this.api), side, value);
+		}, `Discount ${section}`);
+	}
+};
+var DiscountPanelRegistry = class extends SettingsPanelRegistry {
+	registerBlockControls(controls) {
+		controls[DISCOUNT_BLOCK_ID] = [new SettingsPanelTab("settings", [DISCOUNT_CONTROL_ID]).withLabel("Settings")];
+	}
+};
+var block_extension_es_discount_default = new ExtensionBuilder().addBlock(EsDiscountBlock).addControl(EsDiscountControl).withIconsRegistry(DiscountBlockIconsRegistry).withSettingsPanelRegistry(DiscountPanelRegistry).build();
+// e2e/tests/extensions/data/blocks/es-price/block.extension.es-price.js
+var PRICE_BLOCK_ID = "es-price-block";
+var PRICE_CONTROL_ID = "es-price-settings";
+var PRICE_ICON_NAME = "priceIcon";
+var PRICE_CONFIG_ATTRIBUTE = "esd-dev-price-config";
+var PRICE_ICON = `
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="12" r="8.25" stroke="#5E6B91" stroke-width="1.65"/>
+    <path d="M12 7.5V16.5M9.5 9.5H13.5C14.3284 9.5 15 10.1716 15 11C15 11.8284 14.3284 12.5 13.5 12.5H10.5C9.67157 12.5 9 13.1716 9 14C9 14.8284 9.67157 15.5 10.5 15.5H14.5" stroke="#5E6B91" stroke-width="1.65" stroke-linecap="round"/>
+  </svg>`;
+var DEFAULT_PRICE_CONFIG = {
+	showOldPrice: true,
+	priceStyles: {
+		"font-size": "18px",
+		"font-family": "Arial, sans-serif",
+		"font-weight": "700",
+		"font-style": "normal",
+		color: "#333333"
+	},
+	oldPriceStyles: {
+		"font-size": "14px",
+		"font-family": "Arial, sans-serif",
+		"font-weight": "400",
+		"font-style": "normal",
+		color: "#999999"
+	},
+	oldPricePosition: "RIGHT",
+	distanceBetweenPricesMode: "PIXELS_OFFSET",
+	distanceBetweenPricesOffset: 8,
+	blockAlign: {
+		align: "left",
+		mobileAlign: "left"
+	},
+	currencyFontSizeMode: "SAME_AS_PRICE",
+	currencyFontSizePixels: 14,
+	blockPadding: {
+		desktop: {
+			top: 0,
+			right: 0,
+			bottom: 0,
+			left: 0
+		},
+		mobile: {
+			top: 0,
+			right: 0,
+			bottom: 0,
+			left: 0
+		}
+	},
+	decimal: "NO",
+	separateThousands: "NO",
+	currentPrice: 1000.99,
+	oldPrice: 1200,
+	currency: "$"
+};
+var THOUSANDS_ITEMS = [
+	["None", "NO"],
+	["Space", "SPACE"],
+	["Comma", "COMMA"],
+	["Point", "POINT"]
+];
+var DECIMAL_ITEMS = [
+	["None", "NO"],
+	["Comma", "COMMA"],
+	["Point", "POINT"]
+];
+var OLD_PRICE_POSITION_ITEMS = [
+	["Right", "RIGHT"],
+	["Left", "LEFT"],
+	["Top", "TOP"],
+	["Bottom", "BOTTOM"]
+];
+var DISTANCE_MODE_ITEMS = [["Pixels", "PIXELS_OFFSET"], ["Maximum", "MAXIMUM"]];
+var CURRENCY_MODE_ITEMS = [["Same as price", "SAME_AS_PRICE"], ["Pixels", "PIXELS"]];
+function formatNumber(value, thousands, decimal) {
+	const numeric = Number(value);
+	const hasDecimal = decimal !== "NO";
+	const [integerPart, fractionPart = "00"] = hasDecimal ? numeric.toFixed(2).split(".") : [String(Math.trunc(numeric)), ""];
+	let grouped = integerPart;
+	if (thousands === "SPACE") grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+	else if (thousands === "COMMA") grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+	else if (thousands === "POINT") grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+	if (!hasDecimal) return grouped;
+	return `${grouped}${decimal === "COMMA" ? "," : "."}${fractionPart}`;
+}
+function oldPriceOffset(config) {
+	if (config.distanceBetweenPricesMode !== "PIXELS_OFFSET") return 0;
+	return Number(config.distanceBetweenPricesOffset) || 0;
+}
+function oldPriceSpacing(config) {
+	const offset = oldPriceOffset(config);
+	const position = config.oldPricePosition;
+	if (position === "RIGHT") return `margin-left:${offset}px;`;
+	if (position === "LEFT") return `margin-right:${offset}px;`;
+	if (position === "BOTTOM") return `margin-top:${offset}px;display:block;`;
+	return `margin-bottom:${offset}px;display:block;`;
+}
+function applyPriceSlot(modifier, slot, config) {
+	const chain = modifier.modifyHtml(slot).setInnerHtml(priceInnerHtml(config));
+	chain.removeStyle("display").removeStyle("justify-content").removeStyle("align-items").removeStyle("flex-direction").removeStyle("width").removeStyle("min-height");
+	if (!config.showOldPrice || config.distanceBetweenPricesMode !== "MAXIMUM") return;
+	chain.setStyle("display", "flex").setStyle("width", "100%").setStyle("justify-content", "space-between");
+	if (config.oldPricePosition === "TOP" || config.oldPricePosition === "BOTTOM") {
+		chain.setStyle("flex-direction", "column").setStyle("min-height", "72px");
+		return;
+	}
+	chain.setStyle("align-items", "center");
+}
+function oldPriceHtml(config) {
+	if (!config.showOldPrice) return "";
+	const styles = config.oldPriceStyles;
+	const margin = oldPriceSpacing(config);
+	const currencySize = config.currencyFontSizeMode === "PIXELS" ? `${config.currencyFontSizePixels}px` : styles["font-size"];
+	return `<span class="es-old-price-container" style="color:${styles.color};font-size:${styles["font-size"]};font-family:${styles["font-family"]};font-weight:${styles["font-weight"]};font-style:${styles["font-style"]};text-decoration:line-through;${margin}">
+    <span class="es-old-price">${formatNumber(config.oldPrice, config.separateThousands, config.decimal)}</span>
+    <span class="es-old-price-currency" style="font-size:${currencySize}">${config.currency}</span>
+  </span>`;
+}
+function priceInnerHtml(config) {
+	const styles = config.priceStyles;
+	const currencySize = config.currencyFontSizeMode === "PIXELS" ? `${config.currencyFontSizePixels}px` : styles["font-size"];
+	const current = `<span class="es-price-container" style="color:${styles.color};font-size:${styles["font-size"]};font-family:${styles["font-family"]};font-weight:${styles["font-weight"]};font-style:${styles["font-style"]};">
+    <span class="es-price">${formatNumber(config.currentPrice, config.separateThousands, config.decimal)}</span>
+    <span class="es-price-currency" style="font-size:${currencySize}">${config.currency}</span>
+  </span>`;
+	const old = oldPriceHtml(config);
+	if (config.oldPricePosition === "LEFT" || config.oldPricePosition === "TOP") return `${old}${current}`;
+	return `${current}${old}`;
+}
+var PriceBlockIconsRegistry = class extends IconsRegistry {
+	registerIconsSvg(iconsMap) {
+		iconsMap[PRICE_ICON_NAME] = PRICE_ICON;
+	}
+};
+var EsPriceBlock = class extends Block {
+	getId() {
+		return PRICE_BLOCK_ID;
+	}
+	getUniqueBlockClassname() {
+		return "es-price-block";
+	}
+	getBlockCompositionType() {
+		return BlockCompositionType.BLOCK;
+	}
+	getIcon() {
+		return PRICE_ICON_NAME;
+	}
+	getName() {
+		return "Price";
+	}
+	getDescription() {
+		return "SoftCube-lite Price block for e2e";
+	}
+	isEnabled() {
+		return this.api.getEditorConfig().esPriceBlock?.enabled !== false;
+	}
+	getTemplate() {
+		const config = JSON.stringify(DEFAULT_PRICE_CONFIG).replaceAll("\"", "&quot;");
+		return `
+      <td align="left"
+          class="es-price-block esd-extension-block"
+          data-uuid="${v4()}"
+          style="padding: 0;"
+          ${PRICE_CONFIG_ATTRIBUTE}="${config}">
+        <table class="es-price-content" width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
+          <tbody>
+            <tr>
+              <td class="es-price-slot">
+                ${priceInnerHtml(DEFAULT_PRICE_CONFIG)}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </td>`;
+	}
+	onCreated(node) {
+		refreshBlockUuid(this.api, node, v4());
+	}
+};
+var EsPriceControl = class extends Control {
+	#node;
+	#config = cloneConfig(DEFAULT_PRICE_CONFIG);
+	getId() {
+		return PRICE_CONTROL_ID;
+	}
+	getTemplate() {
+		return `
+      <div class="container e2e-es-price-settings">
+        ${label("Show old price")}
+        ${switcher("showOldPrice")}
+        ${label("Old price position")}
+        ${radioButtons("oldPricePosition", OLD_PRICE_POSITION_ITEMS)}
+        ${label("Distance mode")}
+        ${radioButtons("distanceBetweenPricesMode", DISTANCE_MODE_ITEMS)}
+        ${label("Distance")}
+        ${counter("distanceBetweenPricesOffset")}
+        ${label("Alignment")}
+        ${radioButtons("priceAlignment", ALIGNMENT_ITEMS)}
+        <hr>
+        ${label("Thousands")}
+        ${radioButtons("es-thousands", THOUSANDS_ITEMS)}
+        ${label("Decimal")}
+        ${radioButtons("es-decimal", DECIMAL_ITEMS)}
+        <hr>
+        ${label("Current font")}
+        ${selectPicker("newPriceFontFamily", FONT_FAMILY_ITEMS)}
+        ${selectPicker("newPriceFontSize", FONT_SIZE_ITEMS)}
+        ${checkButtons("newPriceTextStyle", [["Bold", "bold"], ["Italic", "italic"]])}
+        ${colorInput("newPriceFontColor")}
+        <hr>
+        ${label("Old font")}
+        ${selectPicker("oldPriceFontFamily", FONT_FAMILY_ITEMS)}
+        ${selectPicker("oldPriceFontSize", FONT_SIZE_ITEMS)}
+        ${checkButtons("oldPriceTextStyle", [["Bold", "bold"], ["Italic", "italic"]])}
+        ${colorInput("oldPriceFontColor")}
+        <hr>
+        ${label("Currency font size")}
+        ${radioButtons("currencyFontSizeMode", CURRENCY_MODE_ITEMS)}
+        <div name="currencyFontSizeGroup">
+          ${counter("currencyFontSizePixels", 8, 48)}
+        </div>
+        <hr>
+        ${label("Paddings")}
+        ${paddingsBlock("e2e-price-paddings", "padding")}
+      </div>`;
+	}
+	onRender() {
+		this.api.onValueChanged("showOldPrice", (value) => this.#patch({ showOldPrice: Boolean(value) }, "Show old price"));
+		this.api.onValueChanged("oldPricePosition", (value) => this.#patch({ oldPricePosition: value }, "Old price position"));
+		this.api.onValueChanged("distanceBetweenPricesMode", (value) => this.#patch({ distanceBetweenPricesMode: value }, "Distance mode"));
+		this.api.onValueChanged("distanceBetweenPricesOffset", (value) => this.#patch({ distanceBetweenPricesOffset: Number(value) || 0 }, "Distance"));
+		this.api.onValueChanged("priceAlignment", (value) => {
+			setAlignment(this.#config.blockAlign, isMobilePreview(this.api), value);
+			this.#apply("Price alignment");
+		});
+		this.api.onValueChanged("es-thousands", (value) => this.#patch({ separateThousands: value }, "Thousands"));
+		this.api.onValueChanged("es-decimal", (value) => this.#patch({ decimal: value }, "Decimal"));
+		this.api.onValueChanged("newPriceFontFamily", (value) => this.#patchStyle("priceStyles", "font-family", value));
+		this.api.onValueChanged("newPriceFontSize", (value) => this.#patchStyle("priceStyles", "font-size", value));
+		this.api.onValueChanged("newPriceTextStyle", (value) => {
+			assignTextStyle(this.#config.priceStyles, value);
+			this.#apply("Price text style");
+		});
+		this.api.onValueChanged("newPriceFontColor", (value) => this.#patchStyle("priceStyles", "color", value));
+		this.api.onValueChanged("oldPriceFontFamily", (value) => this.#patchStyle("oldPriceStyles", "font-family", value));
+		this.api.onValueChanged("oldPriceFontSize", (value) => this.#patchStyle("oldPriceStyles", "font-size", value));
+		this.api.onValueChanged("oldPriceTextStyle", (value) => {
+			assignTextStyle(this.#config.oldPriceStyles, value);
+			this.#apply("Price text style");
+		});
+		this.api.onValueChanged("oldPriceFontColor", (value) => this.#patchStyle("oldPriceStyles", "color", value));
+		this.api.onValueChanged("currencyFontSizeMode", (value) => this.#updateCurrencyMode(value));
+		this.api.onValueChanged("currencyFontSizePixels", (value) => this.#patch({ currencyFontSizePixels: Number(value) || 14 }, "Currency size"));
+		bindPaddingSides(this.api, "padding", (side, value) => {
+			writeDeviceSide(this.#config.blockPadding, isMobilePreview(this.api), side, value);
+			this.#apply("Price paddings");
+		});
+		this.api.onEditorStatePropUpdated(EditorStatePropertyType.previewDeviceMode, () => {
+			this.#syncForm();
+			this.#apply("Preview device mode");
+		});
+	}
+	onTemplateNodeUpdated(node) {
+		this.#node = node;
+		this.#config = readBlockConfig(node, PRICE_CONFIG_ATTRIBUTE, DEFAULT_PRICE_CONFIG);
+		this.#syncForm();
+	}
+	#syncForm() {
+		if (!this.#node) return;
+		const mobile = isMobilePreview(this.api);
+		this.api.updateValues({
+			showOldPrice: this.#config.showOldPrice,
+			oldPricePosition: this.#config.oldPricePosition,
+			distanceBetweenPricesMode: this.#config.distanceBetweenPricesMode,
+			distanceBetweenPricesOffset: this.#config.distanceBetweenPricesOffset,
+			priceAlignment: mobile ? this.#config.blockAlign.mobileAlign : this.#config.blockAlign.align,
+			"es-thousands": this.#config.separateThousands,
+			"es-decimal": this.#config.decimal,
+			newPriceFontFamily: this.#config.priceStyles["font-family"],
+			newPriceFontSize: this.#config.priceStyles["font-size"],
+			newPriceTextStyle: textStyleFlags(this.#config.priceStyles),
+			newPriceFontColor: this.#config.priceStyles.color,
+			oldPriceFontFamily: this.#config.oldPriceStyles["font-family"],
+			oldPriceFontSize: this.#config.oldPriceStyles["font-size"],
+			oldPriceTextStyle: textStyleFlags(this.#config.oldPriceStyles),
+			oldPriceFontColor: this.#config.oldPriceStyles.color,
+			currencyFontSizeMode: this.#config.currencyFontSizeMode,
+			currencyFontSizePixels: this.#config.currencyFontSizePixels,
+			...paddingFormValues("padding", deviceBox(this.#config.blockPadding, mobile))
+		});
+		this.api.setVisibility("currencyFontSizeGroup", this.#config.currencyFontSizeMode === "PIXELS");
+	}
+	#apply(description) {
+		const slot = this.#node?.querySelector(".es-price-slot");
+		if (!this.#node || !slot) return;
+		const mobile = isMobilePreview(this.api);
+		const desktopPadding = this.#config.blockPadding.desktop;
+		const mobilePadding = this.#config.blockPadding.mobile;
+		const desktopAlign = this.#config.blockAlign.align;
+		const mobileAlign = this.#config.blockAlign.mobileAlign;
+		const activePadding = mobile ? mobilePadding : desktopPadding;
+		const activeAlign = mobile ? mobileAlign : desktopAlign;
+		const uuid = this.#node.getAttribute("data-uuid");
+		const modifier = this.api.getDocumentModifier();
+		syncMobileBoxClasses(modifier, this.#node, mobilePadding, mobileAlign).setAttribute(PRICE_CONFIG_ATTRIBUTE, JSON.stringify(this.#config)).setAttribute("align", desktopAlign).setStyle("padding", paddingCss(activePadding)).setStyle("text-align", activeAlign);
+		syncAdaptiveStyle(modifier, this.#node, mobileBoxRule(`td.es-price-block[data-uuid="${uuid}"]`, {
+			padding: mobilePadding,
+			align: mobileAlign
+		}));
+		applyPriceSlot(modifier, slot, this.#config);
+		modifier.apply(new ModificationDescription(description));
+	}
+	#patch(partial, description) {
+		Object.assign(this.#config, partial);
+		this.#apply(description);
+	}
+	#patchStyle(bucket, key, value) {
+		this.#config[bucket][key] = value;
+		this.#apply(`Price ${key}`);
+	}
+	#updateCurrencyMode(value) {
+		this.#config.currencyFontSizeMode = value;
+		this.api.setVisibility("currencyFontSizeGroup", value === "PIXELS");
+		this.#apply("Currency font size mode");
+	}
+};
+var PricePanelRegistry = class extends SettingsPanelRegistry {
+	registerBlockControls(controls) {
+		controls[PRICE_BLOCK_ID] = [new SettingsPanelTab("settings", [PRICE_CONTROL_ID]).withLabel("Settings")];
+	}
+};
+var block_extension_es_price_default = new ExtensionBuilder().addBlock(EsPriceBlock).addControl(EsPriceControl).withIconsRegistry(PriceBlockIconsRegistry).withSettingsPanelRegistry(PricePanelRegistry).build();
+// e2e/tests/extensions/data/blocks/es-products/block.extension.es-products.js
+var PRODUCTS_BLOCK_ID = "PRODUCTS_BLOCK_ID";
+var PRODUCTS_VIEW_CONTROL_ID = "es-products-view-settings";
+var PRODUCTS_MODULES_CONTROL_ID = "es-products-modules";
+var PRODUCTS_DATA_CONTROL_ID = "es-products-datasources";
+var PRODUCTS_ICON_NAME = "shoppingCartIcon";
+var PRODUCTS_CONFIG_ATTRIBUTE = "esd-dev-product-config";
+var PRODUCT_CATALOGS = {
+	stub: Array.from({ length: 10 }, (_, index) => `P${index + 1}`),
+	healthcheck_trigger: Array.from({ length: 10 }, (_, index) => `H${index + 1}`)
+};
+var DATA_SOURCES = [{
+	id: 1,
+	name: "stub"
+}, {
+	id: 2278,
+	name: "healthcheck_trigger"
+}];
+var MODULE_OPTIONS = [
+	["Default product card", "default-card"],
+	["Fashion product card", "fashion-card"],
+	["Product Card No.24", "card-24"]
+];
+var PRODUCTS_ICON = `
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6 6H21L19 14H8L6 6Z" stroke="#5E6B91" stroke-width="1.65" stroke-linejoin="round"/>
+    <circle cx="9" cy="19" r="1.25" fill="#5E6B91"/>
+    <circle cx="17" cy="19" r="1.25" fill="#5E6B91"/>
+  </svg>`;
+var DEFAULT_PRODUCT_CONFIG = {
+	productCardOrientation: "VERTICAL",
+	distanceBetweenCards: 10,
+	distanceBetweenRows: 10,
+	emptyProductsBehaviorType: "HIDE_PRODUCT_LIST",
+	columnsCount: 2,
+	mobileColumnsCount: 1,
+	rowsCount: 2,
+	rowsCountType: "UPTO",
+	theme: {
+		blockPadding: {
+			desktop: {
+				top: 0,
+				right: 0,
+				bottom: 0,
+				left: 0
+			},
+			mobile: {
+				top: 0,
+				right: 0,
+				bottom: 0,
+				left: 0
+			}
+		},
+		rowBackground: "transparent",
+		productBackground: "transparent"
+	},
+	selectedModuleId: "default-card",
+	selectedProductCardHorizontalModuleId: "default-card",
+	selectedDataSourceName: "stub",
+	selectedDataSourceId: 1,
+	isDisplayedHeader: false,
+	isDisplayedFooter: false,
+	selectedHeaderId: "header-a",
+	selectedFooterId: null,
+	lastRowDesignType: "ALIGN_LEFT",
+	lastRowVisibility: "SHOW_PARTIALLY",
+	rowBorderRadiusStyles: { "border-radius": "0px" },
+	roundingMode: "ALL_CORNERS",
+	horizontalLayout: {
+		blockPadding: {
+			desktop: {
+				top: 0,
+				right: 0,
+				bottom: 0,
+				left: 0
+			},
+			mobile: {
+				top: 0,
+				right: 0,
+				bottom: 0,
+				left: 0
+			}
+		},
+		columnsCount: 2,
+		mobileColumnsCount: 1
+	}
+};
+function moduleLabel(moduleId) {
+	return MODULE_OPTIONS.find(([, value]) => value === moduleId)?.[0] || moduleId;
+}
+function productCard(labelText, config, widthPercent) {
+	const radius = config.rowBorderRadiusStyles || {};
+	const radiusCss = Object.entries(radius).map(([key, value]) => `${key}:${value}`).join(";");
+	return `
+    <td class="es-products-block-card" style="width:${widthPercent}%;vertical-align:top;background:${config.theme.productBackground || "transparent"};">
+      <div class="esd-structure esd-extension-internal-block" style="background:${config.theme.rowBackground || "transparent"};${radiusCss}">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
+          <tbody>
+            <tr><td align="center" style="height:${config.productCardOrientation === "HORIZONTAL" ? "40px" : "80px"};background:#eee;">${labelText}</td></tr>
+            <tr><td align="center" style="padding-top:8px;">${labelText} · ${moduleLabel(config.selectedModuleId)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </td>`;
+}
+function isMobilePreviewColumns(config, mobile) {
+	if (config.productCardOrientation === "HORIZONTAL") return 1;
+	return mobile ? Number(config.mobileColumnsCount || 1) : Number(config.columnsCount || 1);
+}
+function chunkProducts(products, columns, lastRowVisibility) {
+	const rows = [];
+	for (let index = 0; index < products.length; index += columns) rows.push(products.slice(index, index + columns));
+	if (lastRowVisibility === "DO_NOT_SHOW_LAST_ROW" && rows.length > 1 && rows[rows.length - 1].length < columns) rows.pop();
+	return rows;
+}
+function lastRowAlignAttr(designType) {
+	if (designType === "ALIGN_CENTER") return "center";
+	if (designType === "ALIGN_RIGHT") return "right";
+	return "left";
+}
+function catalogFor(config) {
+	return PRODUCT_CATALOGS[config.selectedDataSourceName] || PRODUCT_CATALOGS.stub;
+}
+function productsForConfig(config, mobile) {
+	const catalog = catalogFor(config);
+	const columns = isMobilePreviewColumns(config, mobile);
+	if (config.productCardOrientation === "HORIZONTAL") return catalog.slice(0, 2);
+	if (config.rowsCountType === "ALL") return catalog.slice();
+	return catalog.slice(0, columns * Number(config.rowsCount || 1));
+}
+function layoutRows(config, mobile) {
+	const products = productsForConfig(config, mobile);
+	const columns = isMobilePreviewColumns(config, mobile);
+	const rows = chunkProducts(products, columns, config.lastRowVisibility);
+	const rowGap = Number(config.distanceBetweenRows) || 0;
+	const widthPercent = config.productCardOrientation === "HORIZONTAL" ? 100 : Math.floor(100 / Math.max(columns, 1));
+	const layoutClass = mobile ? "es-products-layout-mobile" : "es-products-layout-desktop";
+	return rows.map((row, rowIndex) => {
+		const isLast = rowIndex === rows.length - 1;
+		const stretch = isLast && config.lastRowDesignType === "STRETCH_CARDS" && row.length < columns;
+		const cardWidth = stretch ? Math.floor(100 / Math.max(row.length, 1)) : widthPercent;
+		const align = isLast ? lastRowAlignAttr(config.lastRowDesignType) : "left";
+		const tableWidth = stretch || config.lastRowDesignType === "ALIGN_LEFT" || !isLast ? "100%" : `${Math.max(row.length, 1) * widthPercent}%`;
+		const cardGap = Number(config.distanceBetweenCards) || 0;
+		return `${`<tr class="es-products-block-row ${layoutClass}">
+      <td>
+        <table width="${tableWidth}" align="${align}" cellpadding="0" cellspacing="0" border="0" role="presentation"
+               style="border-collapse:separate;border-spacing:${cardGap}px 0;">
+          <tbody>
+            <tr>
+              ${row.map((item) => productCard(item, config, cardWidth)).join("")}
+            </tr>
+          </tbody>
+        </table>
+      </td>
+    </tr>`}${rowIndex < rows.length - 1 ? `<tr class="es-products-block-row-spacer ${layoutClass}"><td style="height:${rowGap}px;line-height:0;font-size:0;">&nbsp;</td></tr>` : ""}`;
+	}).join("");
+}
+function renderBlockHtml(config, blockUuid) {
+	const desktopPadding = paddingCss(config.theme.blockPadding.desktop);
+	const mobilePadding = paddingCss(config.theme.blockPadding.mobile);
+	const scope = blockUuid ? `td.es-products-block[data-uuid="${blockUuid}"] .es-product-container` : ".es-product-container";
+	const mobileClasses = mobilePaddingClassNames(config.theme.blockPadding.mobile).join(" ");
+	const adaptiveCss = [
+		"tr.es-products-layout-mobile{display:none !important}",
+		".ue-mobile-mode tr.es-products-layout-mobile{display:table-row !important}",
+		".ue-mobile-mode tr.es-products-layout-desktop{display:none !important}",
+		`.ue-mobile-mode ${scope}{padding:${mobilePadding} !important}`
+	].join("");
+	const header = config.isDisplayedHeader ? `<tr class="esdev-header"><td align="center" style="padding:8px;background:#f5f5f5;">Header · ${config.selectedHeaderId || "none"}</td></tr>` : "";
+	const footer = config.isDisplayedFooter ? `<tr class="esdev-footer"><td align="center" style="padding:8px;background:#f5f5f5;">Footer · ${config.selectedFooterId || "none"}</td></tr>` : "";
+	return `<div class="es-product-container ${mobileClasses}" style="padding:${desktopPadding};background:${config.theme.productBackground || "transparent"};">
+    <style data-es-adaptive="1">${adaptiveCss}</style>
+    <table class="products-block-content" width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
+      <tbody>
+        ${header}
+        ${layoutRows(config, false)}
+        ${layoutRows(config, true)}
+        ${footer}
+      </tbody>
+    </table>
+  </div>`;
+}
+var ProductsBlockIconsRegistry = class extends IconsRegistry {
+	registerIconsSvg(iconsMap) {
+		iconsMap[PRODUCTS_ICON_NAME] = PRODUCTS_ICON;
+	}
+};
+var EsProductsBlock = class extends Block {
+	getId() {
+		return PRODUCTS_BLOCK_ID;
+	}
+	getUniqueBlockClassname() {
+		return "es-products-block";
+	}
+	getBlockCompositionType() {
+		return BlockCompositionType.STRUCTURE;
+	}
+	getIcon() {
+		return PRODUCTS_ICON_NAME;
+	}
+	getName() {
+		return "Products";
+	}
+	getDescription() {
+		return "SoftCube-lite Products block stub for e2e";
+	}
+	isEnabled() {
+		return this.api.getEditorConfig().esProductsBlock?.enabled !== false;
+	}
+	getTemplate() {
+		const blockUuid = v4();
+		return `
+      <td align="left"
+          class="es-products-block esd-extension-block"
+          esd-extension-block-id="${PRODUCTS_BLOCK_ID}"
+          data-uuid="${blockUuid}"
+          ${PRODUCTS_CONFIG_ATTRIBUTE}="${JSON.stringify(DEFAULT_PRODUCT_CONFIG).replaceAll("\"", "&quot;")}">
+        ${renderBlockHtml(DEFAULT_PRODUCT_CONFIG, blockUuid)}
+      </td>`;
+	}
+	onCreated(node) {
+		refreshBlockUuid(this.api, node, v4(), node.querySelector(".es-product-container"));
+	}
+};
+function readConfig(node) {
+	const stored = parseConfigAttribute(node.getAttribute(PRODUCTS_CONFIG_ATTRIBUTE));
+	const theme = stored.theme || {};
+	const padding = theme.blockPadding || {};
+	return {
+		...cloneConfig(DEFAULT_PRODUCT_CONFIG),
+		...stored,
+		theme: {
+			...cloneConfig(DEFAULT_PRODUCT_CONFIG.theme),
+			...theme,
+			blockPadding: {
+				desktop: {
+					...DEFAULT_PRODUCT_CONFIG.theme.blockPadding.desktop,
+					...padding.desktop || {}
+				},
+				mobile: {
+					...DEFAULT_PRODUCT_CONFIG.theme.blockPadding.mobile,
+					...padding.mobile || {}
+				}
+			}
+		}
+	};
+}
+function applyProducts(api, node, config, description) {
+	api.getDocumentModifier().modifyHtml(node).setAttribute(PRODUCTS_CONFIG_ATTRIBUTE, JSON.stringify(config)).setInnerHtml(renderBlockHtml(config, node.getAttribute("data-uuid"))).apply(new ModificationDescription(description));
+}
+var EsProductsViewControl = class extends Control {
+	#node;
+	#config = cloneConfig(DEFAULT_PRODUCT_CONFIG);
+	getId() {
+		return PRODUCTS_VIEW_CONTROL_ID;
+	}
+	getTemplate() {
+		return `
+      <div class="container e2e-es-products-view">
+        ${label("Orientation")}
+        ${radioButtons("productCardOrientation", [["Vertical", "VERTICAL"], ["Horizontal", "HORIZONTAL"]])}
+        ${label("Desktop columns")}
+        ${radioButtons("desktopColumnsCount", [
+			["1", "1"],
+			["2", "2"],
+			["3", "3"],
+			["4", "4"]
+		])}
+        ${label("Rows type")}
+        ${radioButtons("rowsCountType", [["Up to", "UPTO"], ["All", "ALL"]])}
+        ${label("Rows count")}
+        ${counter("rowsCount", 1, 10)}
+        ${label("Last row visibility")}
+        ${radioButtons("lastRowVisibility", [["Show partially", "SHOW_PARTIALLY"], ["Hide last row", "DO_NOT_SHOW_LAST_ROW"]])}
+        ${label("Last row alignment")}
+        ${radioButtons("lastRowAlignment", [
+			["Left", "ALIGN_LEFT"],
+			["Center", "ALIGN_CENTER"],
+			["Right", "ALIGN_RIGHT"],
+			["Stretch", "STRETCH_CARDS"]
+		])}
+        ${label("Empty products")}
+        ${radioButtons("emptyProductsBehavior", [["Hide list", "HIDE_PRODUCT_LIST"], ["Do not send", "DO_NOT_SEND_MESSAGE"]])}
+        <hr>
+        ${label("Indent between cards")}
+        ${counter("indentBetweenCards")}
+        ${label("Indent between rows")}
+        ${counter("indentBetweenRows")}
+        <hr>
+        ${label("Row background")}
+        <div class="e2e-structure-bg-color">${colorInput("rowBackground")}</div>
+        ${label("Product background")}
+        <div class="e2e-structure-bg-color">${colorInput("productBackground")}</div>
+        <hr>
+        ${label("Rounding")}
+        ${radioButtons("rowRoundingMode", ROUNDING_MODE_ITEMS)}
+        <div name="allCornersGroup">${counter("allCornersRadius")}</div>
+        <div name="perCornerGroup">
+          ${counter("topLeft")}
+          ${counter("topRight")}
+          ${counter("bottomLeft")}
+          ${counter("bottomRight")}
+        </div>
+        <hr>
+        ${label("Paddings")}
+        ${paddingsBlock("e2e-products-paddings", "padding")}
+      </div>`;
+	}
+	onRender() {
+		this.api.onValueChanged("productCardOrientation", (value) => this.#patch({ productCardOrientation: value }, "Orientation"));
+		this.api.onValueChanged("desktopColumnsCount", (value) => this.#updateColumns(value));
+		this.api.onValueChanged("rowsCountType", (value) => this.#patch({ rowsCountType: value }, "Rows type"));
+		this.api.onValueChanged("rowsCount", (value) => this.#patch({ rowsCount: Number(value) || 1 }, "Rows count"));
+		this.api.onValueChanged("lastRowVisibility", (value) => this.#patch({ lastRowVisibility: value }, "Last row visibility"));
+		this.api.onValueChanged("lastRowAlignment", (value) => this.#patch({ lastRowDesignType: value }, "Last row alignment"));
+		this.api.onValueChanged("emptyProductsBehavior", (value) => this.#patch({ emptyProductsBehaviorType: value }, "Empty products"));
+		this.api.onValueChanged("indentBetweenCards", (value) => this.#patch({ distanceBetweenCards: Number(value) || 0 }, "Card indent"));
+		this.api.onValueChanged("indentBetweenRows", (value) => this.#patch({ distanceBetweenRows: Number(value) || 0 }, "Row indent"));
+		this.api.onValueChanged("rowBackground", (value) => {
+			this.#config.theme.rowBackground = value;
+			applyProducts(this.api, this.#node, this.#config, "Row background");
+		});
+		this.api.onValueChanged("productBackground", (value) => {
+			this.#config.theme.productBackground = value;
+			applyProducts(this.api, this.#node, this.#config, "Product background");
+		});
+		this.api.onValueChanged("rowRoundingMode", (value) => {
+			this.#config.roundingMode = value;
+			if (value === "PER_CORNER") this.#config.rowBorderRadiusStyles = seedPerCornerRadius(this.#config.rowBorderRadiusStyles);
+			this.api.setVisibility("allCornersGroup", value === "ALL_CORNERS");
+			this.api.setVisibility("perCornerGroup", value === "PER_CORNER");
+			applyProducts(this.api, this.#node, this.#config, "Rounding mode");
+		});
+		this.api.onValueChanged("allCornersRadius", (value) => {
+			this.#config.rowBorderRadiusStyles = { "border-radius": `${Number(value) || 0}px` };
+			applyProducts(this.api, this.#node, this.#config, "Radius");
+		});
+		bindCornerRadius(this.api, (styleKey, value) => this.#setCorner(styleKey, value));
+		bindPaddingSides(this.api, "padding", (side, value) => {
+			writeDeviceSide(this.#config.theme.blockPadding, isMobilePreview(this.api), side, value);
+			applyProducts(this.api, this.#node, this.#config, "Product paddings");
+		});
+		this.api.onEditorStatePropUpdated(EditorStatePropertyType.previewDeviceMode, () => {
+			this.#syncForm();
+		});
+	}
+	onTemplateNodeUpdated(node) {
+		this.#node = node;
+		this.#config = readConfig(node);
+		this.#syncForm();
+	}
+	#syncForm() {
+		if (!this.#node) return;
+		const mobile = isMobilePreview(this.api);
+		const mode = this.#config.roundingMode || "ALL_CORNERS";
+		this.api.updateValues({
+			productCardOrientation: this.#config.productCardOrientation,
+			desktopColumnsCount: String(mobile ? this.#config.mobileColumnsCount : this.#config.columnsCount),
+			rowsCountType: this.#config.rowsCountType,
+			rowsCount: this.#config.rowsCount,
+			lastRowVisibility: this.#config.lastRowVisibility,
+			lastRowAlignment: this.#config.lastRowDesignType,
+			emptyProductsBehavior: this.#config.emptyProductsBehaviorType,
+			indentBetweenCards: this.#config.distanceBetweenCards,
+			indentBetweenRows: this.#config.distanceBetweenRows,
+			rowBackground: this.#config.theme.rowBackground || "transparent",
+			productBackground: this.#config.theme.productBackground || "transparent",
+			rowRoundingMode: mode,
+			...radiusFormValues(this.#config.rowBorderRadiusStyles),
+			...paddingFormValues("padding", deviceBox(this.#config.theme.blockPadding, mobile))
+		});
+		this.api.setVisibility("allCornersGroup", mode === "ALL_CORNERS");
+		this.api.setVisibility("perCornerGroup", mode === "PER_CORNER");
+	}
+	#patch(partial, description) {
+		Object.assign(this.#config, partial);
+		applyProducts(this.api, this.#node, this.#config, description);
+	}
+	#updateColumns(value) {
+		if (isMobilePreview(this.api)) this.#config.mobileColumnsCount = Number(value) || 1;
+		else this.#config.columnsCount = Number(value) || 1;
+		applyProducts(this.api, this.#node, this.#config, "Columns count");
+	}
+	#setCorner(key, value) {
+		this.#config.rowBorderRadiusStyles = {
+			...seedPerCornerRadius(this.#config.rowBorderRadiusStyles),
+			[key]: `${Number(value) || 0}px`
+		};
+		applyProducts(this.api, this.#node, this.#config, "Corner radius");
+	}
+};
+var EsProductsModulesControl = class extends Control {
+	#node;
+	#config = cloneConfig(DEFAULT_PRODUCT_CONFIG);
+	getId() {
+		return PRODUCTS_MODULES_CONTROL_ID;
+	}
+	getTemplate() {
+		return `
+      <div class="container e2e-es-products-modules">
+        <div class="es-module-card-wrapper">
+          <div class="es-module-switch-control">${switcher("headerEnabled")}</div>
+          <div class="es-module-card-label">Header</div>
+          ${selectPicker("headerModule", [["Header A", "header-a"], ["Header B", "header-b"]])}
+        </div>
+        <div class="es-module-card-wrapper">
+          <div class="es-module-card-label">Product card</div>
+          ${selectPicker("cardModule", MODULE_OPTIONS)}
+        </div>
+        <div class="es-module-card-wrapper">
+          <div class="es-module-switch-control">${switcher("footerEnabled")}</div>
+          <div class="es-module-card-label">Footer</div>
+          ${selectPicker("footerModule", [["Footer A", "footer-a"], ["Footer B", "footer-b"]])}
+        </div>
+      </div>`;
+	}
+	onRender() {
+		this.api.onValueChanged("headerEnabled", (value) => {
+			this.#config.isDisplayedHeader = Boolean(value);
+			applyProducts(this.api, this.#node, this.#config, "Header toggle");
+		});
+		this.api.onValueChanged("footerEnabled", (value) => {
+			this.#config.isDisplayedFooter = Boolean(value);
+			if (value && !this.#config.selectedFooterId) this.#config.selectedFooterId = "footer-a";
+			applyProducts(this.api, this.#node, this.#config, "Footer toggle");
+		});
+		this.api.onValueChanged("headerModule", (value) => {
+			this.#config.selectedHeaderId = value;
+			applyProducts(this.api, this.#node, this.#config, "Header module");
+		});
+		this.api.onValueChanged("cardModule", (value) => {
+			this.#config.selectedModuleId = value;
+			applyProducts(this.api, this.#node, this.#config, "Card module");
+		});
+		this.api.onValueChanged("footerModule", (value) => {
+			this.#config.selectedFooterId = value;
+			this.#config.isDisplayedFooter = true;
+			applyProducts(this.api, this.#node, this.#config, "Footer module");
+		});
+	}
+	onTemplateNodeUpdated(node) {
+		this.#node = node;
+		this.#config = readConfig(node);
+		this.api.updateValues({
+			headerEnabled: this.#config.isDisplayedHeader,
+			footerEnabled: this.#config.isDisplayedFooter,
+			headerModule: this.#config.selectedHeaderId || "header-a",
+			cardModule: this.#config.selectedModuleId,
+			footerModule: this.#config.selectedFooterId || "footer-a"
+		});
+	}
+};
+var EsProductsDataControl = class extends Control {
+	#node;
+	#config = cloneConfig(DEFAULT_PRODUCT_CONFIG);
+	getId() {
+		return PRODUCTS_DATA_CONTROL_ID;
+	}
+	getTemplate() {
+		return `
+      <div class="container e2e-es-products-data">
+        <div class="es-data-source-card">${label("Selected", "selectedDsLabel")}</div>
+        <${UIElementType$1.BUTTON} ${UEAttr$1.BUTTON.name}="replaceDatasource" ${UEAttr$1.BUTTON.caption}="Replace"></${UIElementType$1.BUTTON}>
+        <div class="select-data-source--slidebar" name="datasourcePicker">
+          ${DATA_SOURCES.map((source) => `
+            <div class="dataSource--component" data-id="${source.id}" data-name="${source.name}">
+              ${source.name} (${source.id})
+            </div>`).join("")}
+          ${selectPicker("datasourceSelect", DATA_SOURCES.map((source) => [source.name, String(source.id)]))}
+        </div>
+      </div>`;
+	}
+	onRender() {
+		this.#setPickerVisible(false);
+		this.api.onValueChanged("replaceDatasource", () => this.#setPickerVisible(true));
+		this.api.onValueChanged("datasourceSelect", (value) => {
+			const source = DATA_SOURCES.find((item) => String(item.id) === String(value));
+			if (!source) return;
+			this.#config.selectedDataSourceId = source.id;
+			this.#config.selectedDataSourceName = source.name;
+			this.api.setUIEAttribute("selectedDsLabel", UEAttr$1.LABEL.text, `${source.name} (${source.id})`);
+			applyProducts(this.api, this.#node, this.#config, "Datasource");
+		});
+	}
+	onTemplateNodeUpdated(node) {
+		this.#node = node;
+		this.#config = readConfig(node);
+		this.api.updateValues({ datasourceSelect: String(this.#config.selectedDataSourceId) });
+		this.api.setUIEAttribute("selectedDsLabel", UEAttr$1.LABEL.text, `${this.#config.selectedDataSourceName} (${this.#config.selectedDataSourceId})`);
+		this.#setPickerVisible(false);
+	}
+	#setPickerVisible(visible) {
+		this.api.setVisibility("datasourcePicker", visible);
+	}
+};
+var ProductsPanelRegistry = class extends SettingsPanelRegistry {
+	registerBlockControls(controls) {
+		controls[PRODUCTS_BLOCK_ID] = [
+			new SettingsPanelTab("product-list", [PRODUCTS_VIEW_CONTROL_ID]).withLabel("Product list"),
+			new SettingsPanelTab("modules", [PRODUCTS_MODULES_CONTROL_ID]).withLabel("Modules"),
+			new SettingsPanelTab("data", [PRODUCTS_DATA_CONTROL_ID]).withLabel("Data")
+		];
+	}
+};
+var block_extension_es_products_default = new ExtensionBuilder().addBlock(EsProductsBlock).addControl(EsProductsViewControl).addControl(EsProductsModulesControl).addControl(EsProductsDataControl).withIconsRegistry(ProductsBlockIconsRegistry).withSettingsPanelRegistry(ProductsPanelRegistry).build();
 // e2e/tests/extensions/data/blocks/interactive-radio-repro/block.extension.interactive-radio-repro.js
 var ID$57 = "interactive-radio-repro";
 var InteractiveRadioReproBlock = class extends Block {
@@ -31141,7 +32925,6 @@ var ImageLibraryTabUI = class ImageLibraryTabUI {
 	];
 	container;
 	imageSelectCallback = () => {};
-	activeCategory = "all";
 	isModuleNode = false;
 	/**
 	* Initializes the UI and renders content in the provided container
@@ -31348,7 +33131,6 @@ var ImageLibraryTabUI = class ImageLibraryTabUI {
 	* Filters displayed images based on the selected category
 	*/
 	filterImages(category) {
-		this.activeCategory = category;
 		this.container.querySelectorAll(".thumbnail").forEach((thumbnail) => {
 			const shouldShow = category === "all" || thumbnail.getAttribute("data-category") === category;
 			thumbnail.style.display = shouldShow ? "block" : "none";
@@ -32827,6 +34609,12 @@ var mergeTagsPopup;
 var ExternalMergeTagsPopupLibrary = class extends ExternalMergeTagsLibrary {
 	onClose = () => {};
 	selectionInProgress = false;
+	attachEventListeners() {
+		super.attachEventListeners();
+		this.externalLibrary.addEventListener("e2e-image-path-select", (event) => {
+			this.dataSelectCallback({ value: event.detail });
+		});
+	}
 	openMergeTagsLibrary(mergeTag, isModuleNode, onDataSelectCallback, onCloseCallback) {
 		this.onClose = onCloseCallback;
 		super.openMergeTagsLibrary(mergeTag, isModuleNode, onDataSelectCallback);
@@ -32847,10 +34635,16 @@ function getMergeTagsPopup() {
 	return mergeTagsPopup;
 }
 var DemoExternalMergeTagsLibrary = class extends ExternalMergeTagsLibrary$2 {
-	openMergeTagsLibrary(currentValue, onSelectCallback, onCancelCallback, _context) {
-		getMergeTagsPopup().openMergeTagsLibrary(currentValue, false, (data) => {
+	openMergeTagsLibrary(currentValue, onSelectCallback, onCancelCallback, context) {
+		const popup = getMergeTagsPopup();
+		popup.openMergeTagsLibrary(currentValue, false, (data) => {
 			onSelectCallback(data.value);
 		}, onCancelCallback);
+		Object.assign(popup.externalLibrary.dataset, {
+			currentValue,
+			fieldType: context?.fieldType ?? "",
+			fieldName: context?.fieldName ?? ""
+		});
 	}
 	destroy() {
 		mergeTagsPopup?.destroy();
@@ -33718,6 +35512,9 @@ var WidgetsBlockConfigUtils = class WidgetsBlockConfigUtils {
 	static getBlockUUID(currentConfig) {
 		return currentConfig?.blockUUID;
 	}
+	static findWidgetBlock(root, blockUUID) {
+		return root.querySelectorAll("[esd-extension-block-id]").find((node) => WidgetsBlockConfigUtils.getBlockUUID(node.getNodeConfig()) === blockUUID);
+	}
 	static getAmpServiceUrl(currentConfig) {
 		return currentConfig?.jsonConfig?.amp_service_url;
 	}
@@ -33986,7 +35783,8 @@ var blockStates$1 = createBlockSessionState({
 	collapsed: false,
 	aiResponding: false,
 	layoutChange: void 0,
-	layoutQuestion: false
+	layoutQuestion: false,
+	appliedLayout: void 0
 });
 var layoutSettingsByBlock = /* @__PURE__ */ new Map();
 var pendingLayoutSettings = /* @__PURE__ */ new Map();
@@ -33998,6 +35796,12 @@ function getPendingKey(blockUUID, change) {
 	return `${blockUUID}\n${change}`;
 }
 var LayoutsStripState = {
+	getAppliedLayout(blockUUID) {
+		return getState(blockUUID).appliedLayout;
+	},
+	setAppliedLayout(blockUUID, appliedLayout) {
+		updateState(blockUUID, { appliedLayout });
+	},
 	isCollapsed(blockUUID) {
 		return getState(blockUUID).collapsed;
 	},
@@ -34039,14 +35843,20 @@ var LayoutsStripState = {
 	* The HTML of widget value changes is loaded concurrently and can arrive out of order
 	* (an AI change and a layout chosen right after it), so only the last change is applied.
 	*/
-	startWidgetChange(blockUUID, change) {
-		blockUUID && latestWidgetChanges.set(blockUUID, change);
+	startWidgetChange(blockUUID, change, jsonConfig) {
+		blockUUID && latestWidgetChanges.set(blockUUID, {
+			change,
+			jsonConfig
+		});
+	},
+	getPendingWidgetConfig(blockUUID) {
+		return latestWidgetChanges.get(blockUUID)?.jsonConfig;
 	},
 	isLatestWidgetChange(blockUUID, change) {
-		return !blockUUID || latestWidgetChanges.get(blockUUID) === change;
+		return !blockUUID || latestWidgetChanges.get(blockUUID)?.change === change;
 	},
 	finishWidgetChange(blockUUID, change) {
-		blockUUID && latestWidgetChanges.get(blockUUID) === change && latestWidgetChanges.delete(blockUUID);
+		blockUUID && latestWidgetChanges.get(blockUUID)?.change === change && latestWidgetChanges.delete(blockUUID);
 	},
 	/**
 	* The layout settings memory a widget value change brings is kept only once its HTML is applied.
@@ -34095,10 +35905,9 @@ var WidgetService = class WidgetService {
 		const initialConfig = JSON.stringify(jsonConfig);
 		const findUnchangedBlock = () => {
 			if (!LayoutsStripState.isLatestWidgetChange(blockUUID, change) || LayoutsStripState.isBusy(blockUUID)) return;
-			return api.getDocumentRootHtmlNode().querySelectorAll("[esd-extension-block-id]").find((node) => {
-				const currentConfig = node.getNodeConfig();
-				return currentConfig?.widgetId === widgetId && currentConfig.blockUUID === blockUUID && JSON.stringify(currentConfig.jsonConfig) === initialConfig;
-			});
+			const node = WidgetsBlockConfigUtils.findWidgetBlock(api.getDocumentRootHtmlNode(), blockUUID);
+			const currentConfig = node?.getNodeConfig();
+			if (currentConfig?.widgetId === widgetId && JSON.stringify(currentConfig.jsonConfig) === initialConfig) return node;
 		};
 		LayoutsStripState.startWidgetChange(blockUUID, change);
 		try {
@@ -34331,7 +36140,7 @@ function isPlainObject$3(value) {
 // first-party-extensions/widgets-panel/src/controls/layouts/widgetLayouts.js
 var MIN_LAYOUTS_FOR_STRIP = 2;
 /**
-* Layouts of a widget from its ui-config entry: `[{id, name, thumbnailUrl, aliases?}]`.
+* Layouts of a widget from its ui-config entry: `[{id, name, thumbnailUrl, aliases?, maxPlans?}]`.
 */
 function getWidgetLayouts(widgetConfig) {
 	return Array.isArray(widgetConfig?.layouts) ? widgetConfig.layouts.filter((layout) => layout?.id) : [];
@@ -34343,12 +36152,22 @@ function hasLayoutsStrip(layouts) {
 	return layouts.length >= MIN_LAYOUTS_FOR_STRIP;
 }
 /**
-* Id of the layout the widget currently uses. Old emails may keep a renamed layout id, so `aliases` are
-* matched too; an unknown or missing value falls back to the first layout, so one is always selected.
+* Layouts that declare a plan limit are unavailable when switching would drop plans.
+*/
+function supportsCurrentPlans(layout, jsonConfig) {
+	return !Number.isInteger(layout?.maxPlans) || !Array.isArray(jsonConfig?.plans) || jsonConfig.plans.length <= layout.maxPlans;
+}
+/**
+* Finds a known layout by its id or an alias from an older email.
+*/
+function findWidgetLayout(layouts, layoutId) {
+	return layouts.find((layout) => layout.id === layoutId) || layouts.find((layout) => Array.isArray(layout.aliases) && layout.aliases.includes(layoutId));
+}
+/**
+* An unknown or missing widget layout falls back to the first layout in the picker.
 */
 function resolveSelectedLayoutId(layouts, jsonConfig) {
-	const currentLayout = jsonConfig?.layout;
-	return (layouts.find((layout) => layout.id === currentLayout) || layouts.find((layout) => Array.isArray(layout.aliases) && layout.aliases.includes(currentLayout)) || layouts[0])?.id;
+	return (findWidgetLayout(layouts, jsonConfig?.layout) ?? layouts[0])?.id;
 }
 /**
 * How the widget JSON config changes when the panel switches it to another layout, by the rule the AI uses.
@@ -34895,7 +36714,7 @@ var NavHeaderUiElement = class extends UIElement {
 	}
 };
 // first-party-extensions/widgets-panel/src/css/panelStyles.css?raw
-var panelStyles_default = "/*Widgets Panel*/\n.widgets-panel-item .widget-icon {\n    display: block;\n    width: 100%;\n}\n\n.widgets-panel-item .widgets-hovered-icon {\n    position: relative;\n    display: block;\n    width: 100%;\n    height: 95px;\n    border-radius: 10px;\n    overflow: hidden;\n    vertical-align: top;\n}\n\n.widgets-panel-item .widgets-hovered-icon::after {\n    content: '';\n    position: absolute;\n    inset: 0;\n    border-radius: 10px;\n    pointer-events: none;\n}\n\n.widgets-panel-item .widgets-hovered-icon__image {\n    position: absolute;\n    height: 100%;\n    transform: translate(-50%, -50%);\n    left: 50%;\n    top: 50%;\n}\n\n.widgets-panel-item .widgets-hovered-icon__image--default {\n    opacity: 1;\n}\n\n.widgets-panel-item .widgets-hovered-icon__image--hover {\n    opacity: 0;\n}\n\n.widgets-panel-item .widgets-hovered-icon--hover-ready:hover .widgets-hovered-icon__image--default,\n.widgets-panel-item .widgets-hovered-icon--hover-ready:focus-within .widgets-hovered-icon__image--default {\n    opacity: 0;\n}\n\n.widgets-panel-item .widgets-hovered-icon--hover-ready:hover .widgets-hovered-icon__image--hover,\n.widgets-panel-item .widgets-hovered-icon--hover-ready:focus-within .widgets-hovered-icon__image--hover {\n    opacity: 1;\n}\n\n/*Deep-link hint (DS-557): ring + halo on the widget opened from the widgets landing*/\n@keyframes widgets-hint-halo {\n\n    0%,\n    100% {\n        box-shadow: 0 0 0 2px var(--widgets-hint-color), 0 0 0 6px var(--widgets-hint-halo-color), 0 15px 35px -5px rgba(0, 0, 0, 0.1);\n    }\n\n    50% {\n        box-shadow: 0 0 0 2px var(--widgets-hint-color), 0 0 0 12px transparent, 0 15px 35px -5px rgba(0, 0, 0, 0.1);\n    }\n}\n\n.widgets-panel-item .widgets-hovered-icon--hint {\n    --widgets-hint-color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    --widgets-hint-halo-color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 0.22);\n    box-shadow: 0 0 0 2px var(--widgets-hint-color), 0 15px 35px -5px rgba(0, 0, 0, 0.1);\n    animation: widgets-hint-halo 1.8s ease-in-out infinite;\n}\n\n.widgets-panel-item:has(.widgets-hovered-icon--hint) .info-wrapper ue-label .label {\n    color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), calc(var(--ue-primary-color_l, 50%) - 10%), 1);\n    font-weight: 500;\n}\n\n/*The row scrolls horizontally, so it clips vertically: give the halo room above the highlighted widget*/\n.widgets-category-row:not(.widgets-category-row--full):has(.widgets-hovered-icon--hint) {\n    padding-top: 12px;\n    margin-top: -12px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n    .widgets-panel-item .widgets-hovered-icon--hint {\n        animation: none;\n    }\n}\n\n.widgets-panel-item .block-thumb {\n    padding: 0;\n    overflow: hidden;\n    border-radius: 10px;\n}\n\n.widgets-panel {\n    height: 100%;\n    overflow: hidden;\n    display: flex;\n    flex-direction: column;\n}\n\n.widgets-panel-content {\n    flex: 1;\n    overflow: hidden;\n}\n\n.widgets-panel-content .ue-scrollable-content {\n    padding: 0 20px;\n}\n\n.widgets-panel-content ue-ui-form {\n    margin-top: 2px;\n}\n\n/*Zeplin: widget caption — 12px, #787878, centered under the tile*/\n.widgets-panel-item .info-wrapper {\n    display: flex;\n    justify-content: center;\n    margin: 12px 0 20px;\n    padding: 0;\n}\n\n.widgets-panel-item .info-wrapper ue-label .label {\n    font-size: 12px;\n    line-height: 16px;\n    color: hsla(var(--ue-font-color_h, 0),\n            var(--ue-font-color_s, 0%),\n            var(--ue-font-color_l, 33.33%),\n            0.85);\n    text-align: center;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: normal;\n}\n\n.widgets-panel-item .widget-name {\n    text-overflow: ellipsis;\n    overflow: hidden;\n    white-space: nowrap;\n    line-height: 20px;\n}\n\n.widgets-panel-filter-container {\n    margin-top: 0;\n    padding: 0 15px 15px;\n}\n\n.widgets-panel-separator {\n    padding-top: 1px;\n    margin: 0 -20px;\n}\n\n/*Widget categories*/\n.widgets-nav-header--empty {\n    display: none;\n}\n\n.widgets-category-section {\n    padding: 0 20px;\n    margin: 0 -20px;\n    border-top: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n}\n\n/*Zeplin: category header — a 36px row, 14px regular #555555, chevron in a 20px box after the text*/\n.widgets-nav-header__button {\n    display: flex;\n    align-items: center;\n    gap: 4px;\n    width: 100%;\n    min-height: 36px;\n    padding: 0;\n    border: 0;\n    background: none;\n    color: hsla(var(--ue-font-color_h, 0),\n            var(--ue-font-color_s, 0%),\n            var(--ue-font-color_l, 33.33%),\n            var(--ue-font-color_t, 1));\n    font: inherit;\n    font-size: 14px;\n    font-weight: normal;\n    text-align: left;\n    cursor: pointer;\n}\n\n.widgets-nav-header__arrow {\n    flex: none;\n    box-sizing: border-box;\n    display: block;\n    width: 20px;\n    height: 20px;\n}\n\n.widgets-nav-header:not(.widgets-nav-header--back) .widgets-nav-header__arrow {\n    order: 1;\n    transform: rotate(-90deg);\n}\n\n.widgets-nav-header__label {\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n.widgets-nav-header__button:hover {\n    color: hsla(var(--ue-font-color_h, 0),\n            var(--ue-font-color_s, 0%),\n            var(--ue-font-color_l, 33.33%),\n            var(--ue-font-color_t, 1));\n}\n\n/*Zeplin: the opened-category header sticks to the top with a hairline below.\n  The sticky sits on the ue-extension-input wrapper: the header itself is as tall as the wrapper,\n  so sticking the header inside it would give it no room to stick.*/\n.widgets-panel-content ue-extension-input:has(> .widgets-nav-header--back:not(.widgets-nav-header--empty)) {\n    /*custom elements default to inline, and position:sticky does not apply to inline boxes*/\n    display: block;\n    position: sticky;\n    top: 0;\n    /*above the widget tiles: .widgets-panel-item carries the editor's position:relative + z-index:1*/\n    z-index: 2;\n}\n\n.widgets-nav-header--back {\n    margin: 0 -20px;\n    padding: 0 20px;\n    background: hsla(var(--ue-option-panel-background-color_h, 0),\n            var(--ue-option-panel-background-color_s, 0%),\n            var(--ue-option-panel-background-color_l, 100%),\n            var(--ue-option-panel-background-color_t, 1));\n}\n\n.widgets-nav-header--back .widgets-nav-header__button {\n    gap: 12px;\n}\n\n/*Zeplin: main list row — 140x95 tiles, 15px gap, horizontal scroll*/\n.widgets-category-row {\n    display: flex;\n    gap: 15px;\n    overflow-x: auto;\n    overflow-y: hidden;\n    margin: 0 -20px;\n    padding: 0 20px;\n}\n\n/*Horizontal scroll of widget and layout tiles: a thin scrollbar shown on hover*/\n.widgets-category-row,\n.widgets-layouts-strip {\n    scrollbar-width: thin;\n    scrollbar-color: transparent transparent;\n}\n\n.widgets-category-row::-webkit-scrollbar,\n.widgets-layouts-strip::-webkit-scrollbar {\n    height: 4px;\n}\n\n.widgets-category-row::-webkit-scrollbar-thumb,\n.widgets-layouts-strip::-webkit-scrollbar-thumb {\n    border-radius: 2px;\n    background: transparent;\n}\n\n.widgets-category-row:hover,\n.widgets-layouts-strip:hover {\n    scrollbar-color: var(--ue-input-hover-color, rgba(0, 0, 0, 0.1)) transparent;\n}\n\n.widgets-category-row:hover::-webkit-scrollbar-thumb,\n.widgets-layouts-strip:hover::-webkit-scrollbar-thumb {\n    background: var(--ue-input-hover-color, rgba(0, 0, 0, 0.1));\n}\n\n.widgets-category-row>ue-ui-form {\n    flex: 0 0 auto;\n    width: 140px;\n}\n\n.widgets-category-row .widgets-panel-item .info-wrapper {\n    margin: 12px 0 8px;\n}\n\n/*Full-width list: inside an opened category (the back header carries a label) or for an unlabeled group*/\n.widgets-panel:has(.widgets-nav-header--back:not(.widgets-nav-header--empty)) .widgets-category-row,\n.widgets-category-row--full {\n    display: block;\n    overflow: visible;\n    margin: 0;\n    padding: 12px 0 0;\n}\n\n.widgets-panel:has(.widgets-nav-header--back:not(.widgets-nav-header--empty)) .widgets-category-row>ue-ui-form,\n.widgets-category-row--full>ue-ui-form {\n    width: auto;\n}\n\n/*Zeplin: opened category and unlabeled group — full-width 21:10 tiles*/\n.widgets-panel:has(.widgets-nav-header--back:not(.widgets-nav-header--empty)) .widgets-panel-item .widgets-hovered-icon,\n.widgets-category-row--full .widgets-panel-item .widgets-hovered-icon {\n    height: auto;\n    aspect-ratio: 21 / 10;\n}\n\n.widgets-panel:has(.widgets-nav-header--back:not(.widgets-nav-header--empty)) .widgets-panel-item .info-wrapper,\n.widgets-category-row--full .widgets-panel-item .info-wrapper {\n    margin: 12px 0 24px;\n}\n\n.widgets-panel:has(.widgets-nav-header--back:not(.widgets-nav-header--empty)) .widgets-panel-item .info-wrapper ue-label .label {\n    font-size: 14px;\n}\n\n.widgets-category-section:not(:has(.widgets-panel-item)) {\n    display: none;\n}\n\n/*AI panel*/\n#settings_widgetsAi_content .ue-scrollable-content {\n    display: flex;\n    width: 100%;\n    flex-direction: column;\n}\n\n.ui-editor-widgets-ai-panel-control {\n    position: relative;\n    display: flex;\n    flex-direction: column;\n    height: 100%;\n}\n\n/*Editor color picker of a settings card in the chat: over the bottom of the chat, where its newest messages are;\n  the chat itself is a ChatKit iframe, so the picker cannot be placed next to the card control*/\n.widgets-settings-color-layer {\n    position: absolute;\n    bottom: 9px;\n    right: 9px;\n    left: 9px;\n    z-index: 2;\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    padding: 10px 12px;\n    border: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n    border-radius: 6px;\n    background: hsla(var(--ue-option-panel-background-color_h, 0),\n            var(--ue-option-panel-background-color_s, 0%),\n            var(--ue-option-panel-background-color_l, 100%),\n            var(--ue-option-panel-background-color_t, 1));\n    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.2);\n}\n\n/*The AI panel UI element is rendered in the ue-extension-input wrapper*/\n.ui-editor-widgets-ai-panel-control > ue-extension-input {\n    flex: 1 1 auto;\n    min-height: 0;\n}\n\n/*Zeplin: the data storage block opens right under the header, in place of the layouts strip; the chat stays under it.\n  The strip is only hidden, so it comes back as it was.*/\n.widgets-storage-block {\n    display: none;\n}\n\n.widgets-storage-block-open .widgets-layouts-strip-container,\n.widgets-storage-block-open .widgets-layout-question {\n    display: none;\n}\n\n.widgets-storage-block-open .widgets-storage-block {\n    display: block;\n    flex: 0 0 auto;\n    order: -1;\n}\n\n/*Zeplin: the block has the waves and the bottom line of the layouts strip it replaces*/\n.widgets-storage-block {\n    position: relative;\n    isolation: isolate;\n    border-bottom: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n}\n\n.widgets-storage-block::before {\n    z-index: -1;\n}\n\n/*Focused only to take Escape after the menu that opened it is closed*/\n.widgets-storage-block:focus {\n    outline: none;\n}\n\n#ui-editor-widgets-ai-panel-container {\n    height: calc(100% - 9px);\n    padding: 0px 9px;\n}\n\n.widgets-ai-panel-layout {\n    display: flex;\n    flex-direction: column;\n    height: 100%;\n}\n\n.widgets-ai-panel-layout .widgets-ai-disclaimer {\n    flex: 0 0 auto;\n}\n\n.widgets-ai-panel-layout .widgets-ai-disclaimer .ai-disclaimer-message {\n    padding: 10px 20px;\n}\n\n.widgets-ai-panel-layout .ai-disclaimer-short .ai-disclaimer-message {\n    /* Compact ChatKit already leaves 9px below its composer. */\n    padding-top: 0;\n    padding-bottom: 9px;\n}\n\n/*ChatKit supplies the space below the composer; the disclaimer supplies the panel's bottom inset.*/\n.widgets-ai-panel-layout #ui-editor-widgets-ai-panel-container {\n    flex: 1 0 220px;\n    height: auto;\n    min-height: 220px;\n    padding: 0 12px;\n}\n\n/*Zeplin: layouts strip — 15px 20px padding, 110x75 tiles 15px apart, waves in the background.\n  The waves sit on a wrapper: on the scrolling strip itself they would scroll away with the tiles.*/\n.widgets-layouts-strip-container {\n    position: relative;\n    flex: 0 0 auto;\n}\n\n.widgets-layouts-strip-container::before,\n.widgets-storage-block::before {\n    content: '';\n    position: absolute;\n    inset: 0;\n    pointer-events: none;\n    background-color: hsla(var(--ue-font-color_h, 0), var(--ue-font-color_s, 0%), var(--ue-font-color_l, 33.33%), 0.05);\n    -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='14'%3E%3Cpath d='M0 7C23 2 47 2 70 7S117 12 140 7' fill='none' stroke='%23000'/%3E%3C/svg%3E\") repeat;\n    mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='14'%3E%3Cpath d='M0 7C23 2 47 2 70 7S117 12 140 7' fill='none' stroke='%23000'/%3E%3C/svg%3E\") repeat;\n}\n\n.widgets-layouts-strip {\n    position: relative;\n    display: flex;\n    gap: 15px;\n    padding: 15px 20px;\n    overflow-x: auto;\n    overflow-y: hidden;\n    border-bottom: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n}\n\n.widgets-layouts-strip[hidden] {\n    display: none;\n}\n\n.widgets-layout-tile {\n    display: flex;\n    flex: 0 0 110px;\n    flex-direction: column;\n    gap: 7px;\n    padding: 0;\n    border: none;\n    background: none;\n    font: inherit;\n    text-align: center;\n    cursor: pointer;\n    color: hsla(var(--ue-font-color_h, 0), var(--ue-font-color_s, 0%), var(--ue-font-color_l, 33.33%), 0.85);\n}\n\n.widgets-layout-tile:disabled {\n    cursor: default;\n    opacity: 0.5;\n}\n\n.widgets-layout-tile__preview {\n    position: relative;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    height: 75px;\n    overflow: hidden;\n    border-radius: 10px;\n    background-color: hsla(var(--ue-option-panel-background-color_h, 0), var(--ue-option-panel-background-color_s, 0%), var(--ue-option-panel-background-color_l, 100%), var(--ue-option-panel-background-color_t, 1));\n}\n\n/*Zeplin: the tile border is a 2px inner shadow; an overlay keeps it above the thumbnail*/\n.widgets-layout-tile__preview::after {\n    content: '';\n    position: absolute;\n    inset: 0;\n    border-radius: inherit;\n    pointer-events: none;\n    box-shadow: inset 0 0 0 2px var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n}\n\n.widgets-layout-tile__preview img {\n    width: 100%;\n    height: 100%;\n    object-fit: contain;\n}\n\n.widgets-layout-tile:not(:disabled):hover .widgets-layout-tile__preview::after {\n    box-shadow: inset 0 0 0 2px var(--ue-input-hover-color, rgba(0, 0, 0, 0.1));\n}\n\n.widgets-layout-tile--selected .widgets-layout-tile__preview::after,\n.widgets-layout-tile--selected:not(:disabled):hover .widgets-layout-tile__preview::after {\n    box-shadow: inset 0 0 0 2px hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n}\n\n.widgets-layout-tile:focus-visible {\n    outline: none;\n}\n\n.widgets-layout-tile:focus-visible .widgets-layout-tile__preview {\n    outline: 2px solid hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    outline-offset: 1px;\n}\n\n.widgets-layout-tile__name {\n    display: -webkit-box;\n    overflow: hidden;\n    font-size: 12px;\n    line-height: 14px;\n    -webkit-line-clamp: 2;\n    -webkit-box-orient: vertical;\n}\n\n/*Question whether to carry design changes to the chosen layout; no Zeplin design yet*/\n.widgets-layout-question {\n    position: relative;\n    flex: 0 0 auto;\n    padding: 12px 36px 12px 12px;\n    border-bottom: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n    color: hsla(var(--ue-font-color_h, 0), var(--ue-font-color_s, 0%), var(--ue-font-color_l, 33.33%), var(--ue-font-color_t, 1));\n    font-size: 13px;\n    line-height: 18px;\n}\n\n.widgets-layout-question[hidden] {\n    display: none;\n}\n\n.widgets-layout-question__text {\n    margin: 0 0 10px;\n}\n\n.widgets-layout-question__actions {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 8px;\n}\n\n.widgets-layout-question__button,\n.widgets-layout-question__close {\n    border: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n    border-radius: 4px;\n    background: none;\n    color: inherit;\n    font: inherit;\n    cursor: pointer;\n}\n\n.widgets-layout-question__button {\n    padding: 5px 12px;\n}\n\n.widgets-layout-question__button--primary {\n    border-color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    background-color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    color: #ffffff;\n}\n\n.widgets-layout-question__close {\n    position: absolute;\n    top: 8px;\n    right: 8px;\n    width: 24px;\n    height: 24px;\n    padding: 0;\n    border: none;\n    font-size: 18px;\n    line-height: 24px;\n}\n\n.widgets-layout-question__button:hover,\n.widgets-layout-question__close:hover {\n    border-color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n}\n\n.widgets-layout-question__button:focus-visible,\n.widgets-layout-question__close:focus-visible {\n    outline: 2px solid hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    outline-offset: 1px;\n}\n\n/*Zeplin: layouts toggle in the settings panel header — a flat 34px icon button like its neighbours, the margin\n  stands for their 2px border wrapper; the pressed state is the editor's pressed button background*/\n.widgets-layouts-toggle {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    width: 34px;\n    height: 34px;\n    margin: 2px;\n    padding: 0;\n    border: none;\n    border-radius: 10px;\n    background: none;\n    cursor: pointer;\n}\n\n.widgets-layouts-toggle:hover {\n    background-color: hsla(var(--ue-secondary-color_h, 0), var(--ue-secondary-color_s, 0%), calc(var(--ue-secondary-color_l, 100%) - 2%), var(--ue-secondary-color_t, 1));\n}\n\n.widgets-layouts-toggle[aria-pressed=\"true\"] {\n    background-color: hsla(var(--ue-secondary-color_h, 0), calc(var(--ue-secondary-color_s, 0%) + 3%), calc(var(--ue-secondary-color_l, 100%) - 7%), var(--ue-secondary-color_t, 1));\n}\n\n/*Zeplin: while the strip is shown, the header line has an ear under the pressed toggle that points at it;\n  the same ear points at the panel menu toggle while the data storage block is open. The ear is the editor's\n  popover pointer in its own size, centered under the toggle (its static position in the flex container),\n  standing on the header line over the border and over the toggle, so its tip cuts into the toggle background.\n  The header is not a stacking context, the panel menu dropdown has to stay over the panel*/\nue-header-control-panel:has(.widgets-layouts-toggle, .widgets-panel-menu) {\n    position: relative;\n}\n\n.widgets-layouts-toggle-wrapper {\n    display: flex;\n    justify-content: center;\n}\n\n.widgets-header-ear {\n    display: none;\n    position: absolute;\n    bottom: -1px;\n    pointer-events: none;\n}\n\n.widgets-header-ear svg {\n    display: block;\n    width: 48px;\n    height: 14px;\n    fill: hsla(var(--ue-option-panel-background-color_h, 0),\n            var(--ue-option-panel-background-color_s, 0%),\n            var(--ue-option-panel-background-color_l, 100%),\n            var(--ue-option-panel-background-color_t, 1));\n    color: var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n}\n\n.widgets-layouts-toggle[aria-pressed=\"true\"] ~ .widgets-header-ear,\n.widgets-panel-menu[data-storage-open=\"true\"] .widgets-header-ear {\n    display: block;\n}\n\n.widgets-layouts-toggle:focus-visible {\n    outline: 2px solid hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    outline-offset: -2px;\n}\n\n/*Zeplin: panel menu in the settings panel header — a flat icon button like the layouts toggle,\n  with a storage indicator dot: red while a needed storage is not chosen, green once it is.*/\n/*Not positioned and centered: the ear under the toggle takes its static position, see the layouts toggle ear*/\n.widgets-panel-menu {\n    display: flex;\n    justify-content: center;\n}\n\n.widgets-panel-menu__toggle {\n    position: relative;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    width: 34px;\n    height: 34px;\n    margin: 2px;\n    padding: 0;\n    border: none;\n    border-radius: 10px;\n    background: none;\n    cursor: pointer;\n}\n\n.widgets-panel-menu__toggle:hover,\n.widgets-panel-menu__toggle[aria-expanded=\"true\"] {\n    background-color: hsla(var(--ue-secondary-color_h, 0), var(--ue-secondary-color_s, 0%), calc(var(--ue-secondary-color_l, 100%) - 2%), var(--ue-secondary-color_t, 1));\n}\n\n.widgets-panel-menu__toggle:focus-visible {\n    outline: 2px solid hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    outline-offset: -2px;\n}\n\n.widgets-panel-menu[data-storage-state=\"missing\"] .widgets-panel-menu__toggle::after,\n.widgets-panel-menu[data-storage-state=\"chosen\"] .widgets-panel-menu__toggle::after {\n    content: '';\n    position: absolute;\n    top: 4px;\n    right: 4px;\n    width: 6px;\n    height: 6px;\n    border-radius: 50%;\n}\n\n.widgets-panel-menu[data-storage-state=\"missing\"] .widgets-panel-menu__toggle::after {\n    background-color: hsla(var(--ue-danger-color_h, 2), var(--ue-danger-color_s, 77%), var(--ue-danger-color_l, 64%), var(--ue-danger-color_t, 1));\n}\n\n.widgets-panel-menu[data-storage-state=\"chosen\"] .widgets-panel-menu__toggle::after {\n    background-color: hsla(var(--ue-success-color_h, 129), var(--ue-success-color_s, 60%), var(--ue-success-color_l, 50%), var(--ue-success-color_t, 1));\n}\n\n/*Fixed, so the settings panel header does not clip it; the items take the editor's .menu look*/\n.widgets-panel-menu__dropdown {\n    position: fixed;\n    z-index: 1000;\n    width: 220px;\n    border-radius: 10px;\n    background-color: hsla(var(--ue-option-panel-background-color_h, 0), var(--ue-option-panel-background-color_s, 0%), var(--ue-option-panel-background-color_l, 100%), var(--ue-option-panel-background-color_t, 1));\n    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);\n}\n\n.widgets-panel-menu__dropdown[hidden] {\n    display: none;\n}\n\n.widgets-panel-menu__dropdown .menu {\n    grid-template-columns: minmax(0, 1fr);\n}\n\n.widgets-panel-menu__dropdown .menu-item {\n    width: 100%;\n    min-width: 0;\n    border: none;\n    background: none;\n    color: inherit;\n    text-align: left;\n}\n\n.widgets-panel-menu__dropdown .menu-item[hidden] {\n    display: none;\n}\n\n.widgets-panel-menu__dropdown .menu-item:disabled {\n    opacity: 0.5;\n    cursor: default;\n}\n\n.widgets-panel-menu__dropdown .menu-item:focus-visible {\n    outline: 2px solid hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    outline-offset: -2px;\n}\n\n.widgets-panel-menu__dropdown .menu-item-text {\n    flex: 1 1 auto;\n    min-width: 0;\n}\n\n.widgets-panel-menu__storage-name {\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis;\n    font-size: 12px;\n    line-height: 16px;\n    color: hsla(var(--ue-font-color_h, 0), var(--ue-font-color_s, 0%), var(--ue-font-color_l, 33.33%), 0.6);\n}\n\n.widgets-panel-menu[data-storage-state=\"missing\"] .widgets-panel-menu__storage-icon {\n    color: hsla(var(--ue-danger-color_h, 2), var(--ue-danger-color_s, 77%), var(--ue-danger-color_l, 64%), var(--ue-danger-color_t, 1));\n}\n\n.widgets-panel-menu[data-storage-state=\"chosen\"] .widgets-panel-menu__storage-icon {\n    color: hsla(var(--ue-success-color_h, 129), var(--ue-success-color_s, 60%), var(--ue-success-color_l, 50%), var(--ue-success-color_t, 1));\n}\n";
+var panelStyles_default = "/*Widgets Panel*/\n.widgets-panel-item .widget-icon {\n    display: block;\n    width: 100%;\n}\n\n.widgets-panel-item .widgets-hovered-icon {\n    position: relative;\n    display: block;\n    width: 100%;\n    height: 95px;\n    border-radius: 10px;\n    overflow: hidden;\n    vertical-align: top;\n}\n\n.widgets-panel-item .widgets-hovered-icon__image {\n    position: absolute;\n    height: 100%;\n    transform: translate(-50%, -50%);\n    left: 50%;\n    top: 50%;\n}\n\n.widgets-panel-item .widgets-hovered-icon__image--default {\n    opacity: 1;\n}\n\n.widgets-panel-item .widgets-hovered-icon__image--hover {\n    opacity: 0;\n}\n\n.widgets-panel-item .widgets-hovered-icon--hover-ready:hover .widgets-hovered-icon__image--default,\n.widgets-panel-item .widgets-hovered-icon--hover-ready:focus-within .widgets-hovered-icon__image--default {\n    opacity: 0;\n}\n\n.widgets-panel-item .widgets-hovered-icon--hover-ready:hover .widgets-hovered-icon__image--hover,\n.widgets-panel-item .widgets-hovered-icon--hover-ready:focus-within .widgets-hovered-icon__image--hover {\n    opacity: 1;\n}\n\n/*Deep-link hint (DS-557): ring + halo on the widget opened from the widgets landing*/\n@keyframes widgets-hint-halo {\n\n    0%,\n    100% {\n        box-shadow: 0 0 0 2px var(--widgets-hint-color), 0 0 0 6px var(--widgets-hint-halo-color), 0 15px 35px -5px rgba(0, 0, 0, 0.1);\n    }\n\n    50% {\n        box-shadow: 0 0 0 2px var(--widgets-hint-color), 0 0 0 12px transparent, 0 15px 35px -5px rgba(0, 0, 0, 0.1);\n    }\n}\n\n.widgets-panel-item .widgets-hovered-icon--hint {\n    --widgets-hint-color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    --widgets-hint-halo-color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 0.22);\n    box-shadow: 0 0 0 2px var(--widgets-hint-color), 0 15px 35px -5px rgba(0, 0, 0, 0.1);\n    animation: widgets-hint-halo 1.8s ease-in-out infinite;\n}\n\n.widgets-panel-item:has(.widgets-hovered-icon--hint) .info-wrapper ue-label .label {\n    color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), calc(var(--ue-primary-color_l, 50%) - 10%), 1);\n    font-weight: 500;\n}\n\n/*The row scrolls horizontally, so it clips vertically: give the halo room above the highlighted widget*/\n.widgets-category-row:not(.widgets-category-row--full):has(.widgets-hovered-icon--hint) {\n    padding-top: 12px;\n    margin-top: -12px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n    .widgets-panel-item .widgets-hovered-icon--hint {\n        animation: none;\n    }\n}\n\n.widgets-panel-item .block-thumb,\n.widgets-panel-item .block-thumb:hover:not(.disabled) {\n    padding: 0;\n    overflow: hidden;\n    border-radius: 10px;\n    box-shadow: none;\n}\n\n.widgets-panel {\n    height: 100%;\n    overflow: hidden;\n    display: flex;\n    flex-direction: column;\n}\n\n.widgets-panel-content {\n    flex: 1;\n    overflow: hidden;\n}\n\n.widgets-panel-content .ue-scrollable-content {\n    padding: 0 20px;\n}\n\n.widgets-panel-content ue-ui-form {\n    margin-top: 2px;\n}\n\n/*Zeplin: widget caption — 12px, #787878, centered under the tile*/\n.widgets-panel-item .info-wrapper {\n    display: flex;\n    justify-content: center;\n    margin: 12px 0 20px;\n    padding: 0;\n}\n\n.widgets-panel-item .info-wrapper ue-label .label {\n    font-size: 12px;\n    line-height: 16px;\n    color: hsla(var(--ue-font-color_h, 0),\n            var(--ue-font-color_s, 0%),\n            var(--ue-font-color_l, 33.33%),\n            0.85);\n    text-align: center;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: normal;\n}\n\n.widgets-panel-item .widget-name {\n    text-overflow: ellipsis;\n    overflow: hidden;\n    white-space: nowrap;\n    line-height: 20px;\n}\n\n.widgets-panel-filter-container {\n    margin-top: 0;\n    padding: 0 15px 15px;\n}\n\n.widgets-panel-separator {\n    padding-top: 1px;\n    margin: 0 -20px;\n}\n\n/*Widget categories*/\n.widgets-nav-header--empty {\n    display: none;\n}\n\n.widgets-category-section {\n    padding: 0 20px;\n    margin: 0 -20px;\n    border-top: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n}\n\n/*Zeplin: category header — a 36px row, 14px regular #555555, chevron in a 20px box after the text*/\n.widgets-nav-header__button {\n    display: flex;\n    align-items: center;\n    gap: 4px;\n    width: 100%;\n    min-height: 36px;\n    padding: 0;\n    border: 0;\n    background: none;\n    color: hsla(var(--ue-font-color_h, 0),\n            var(--ue-font-color_s, 0%),\n            var(--ue-font-color_l, 33.33%),\n            var(--ue-font-color_t, 1));\n    font: inherit;\n    font-size: 14px;\n    font-weight: normal;\n    text-align: left;\n    cursor: pointer;\n}\n\n.widgets-nav-header__arrow {\n    flex: none;\n    box-sizing: border-box;\n    display: block;\n    width: 20px;\n    height: 20px;\n}\n\n.widgets-nav-header:not(.widgets-nav-header--back) .widgets-nav-header__arrow {\n    order: 1;\n    transform: rotate(-90deg);\n}\n\n.widgets-nav-header__label {\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n.widgets-nav-header__button:hover {\n    color: hsla(var(--ue-font-color_h, 0),\n            var(--ue-font-color_s, 0%),\n            var(--ue-font-color_l, 33.33%),\n            var(--ue-font-color_t, 1));\n}\n\n/*Zeplin: the opened-category header sticks to the top with a hairline below.\n  The sticky sits on the ue-extension-input wrapper: the header itself is as tall as the wrapper,\n  so sticking the header inside it would give it no room to stick.*/\n.widgets-panel-content ue-extension-input:has(> .widgets-nav-header--back:not(.widgets-nav-header--empty)) {\n    /*custom elements default to inline, and position:sticky does not apply to inline boxes*/\n    display: block;\n    position: sticky;\n    top: 0;\n    /*above the widget tiles: .widgets-panel-item carries the editor's position:relative + z-index:1*/\n    z-index: 2;\n}\n\n.widgets-nav-header--back {\n    margin: 0 -20px;\n    padding: 0 20px;\n    background: hsla(var(--ue-option-panel-background-color_h, 0),\n            var(--ue-option-panel-background-color_s, 0%),\n            var(--ue-option-panel-background-color_l, 100%),\n            var(--ue-option-panel-background-color_t, 1));\n}\n\n.widgets-nav-header--back .widgets-nav-header__button {\n    gap: 12px;\n}\n\n/*Zeplin: main list row — 140x95 tiles, 15px gap, horizontal scroll*/\n.widgets-category-row {\n    display: flex;\n    gap: 15px;\n    overflow-x: auto;\n    overflow-y: hidden;\n    margin: 0 -20px;\n    padding: 0 20px;\n}\n\n/*Horizontal scroll of widget and layout tiles: a thin scrollbar shown on hover*/\n.widgets-category-row,\n.widgets-layouts-strip {\n    scrollbar-width: thin;\n    scrollbar-color: transparent transparent;\n}\n\n.widgets-category-row::-webkit-scrollbar,\n.widgets-layouts-strip::-webkit-scrollbar {\n    height: 4px;\n}\n\n.widgets-category-row::-webkit-scrollbar-thumb,\n.widgets-layouts-strip::-webkit-scrollbar-thumb {\n    border-radius: 2px;\n    background: transparent;\n}\n\n.widgets-category-row:hover,\n.widgets-layouts-strip:hover {\n    scrollbar-color: var(--ue-input-hover-color, rgba(0, 0, 0, 0.1)) transparent;\n}\n\n.widgets-category-row:hover::-webkit-scrollbar-thumb,\n.widgets-layouts-strip:hover::-webkit-scrollbar-thumb {\n    background: var(--ue-input-hover-color, rgba(0, 0, 0, 0.1));\n}\n\n.widgets-category-row>ue-ui-form {\n    flex: 0 0 auto;\n    width: 140px;\n}\n\n.widgets-category-row .widgets-panel-item .info-wrapper {\n    margin: 12px 0 8px;\n}\n\n/*Full-width list: inside an opened category (the back header carries a label) or for an unlabeled group*/\n.widgets-panel:has(.widgets-nav-header--back:not(.widgets-nav-header--empty)) .widgets-category-row,\n.widgets-category-row--full {\n    display: block;\n    overflow: visible;\n    margin: 0;\n    padding: 12px 0 0;\n}\n\n.widgets-panel:has(.widgets-nav-header--back:not(.widgets-nav-header--empty)) .widgets-category-row>ue-ui-form,\n.widgets-category-row--full>ue-ui-form {\n    width: auto;\n}\n\n/*Zeplin: opened category and unlabeled group — full-width 21:10 tiles*/\n.widgets-panel:has(.widgets-nav-header--back:not(.widgets-nav-header--empty)) .widgets-panel-item .widgets-hovered-icon,\n.widgets-category-row--full .widgets-panel-item .widgets-hovered-icon {\n    height: auto;\n    aspect-ratio: 21 / 10;\n}\n\n.widgets-panel:has(.widgets-nav-header--back:not(.widgets-nav-header--empty)) .widgets-panel-item .info-wrapper,\n.widgets-category-row--full .widgets-panel-item .info-wrapper {\n    margin: 12px 0 24px;\n}\n\n.widgets-panel:has(.widgets-nav-header--back:not(.widgets-nav-header--empty)) .widgets-panel-item .info-wrapper ue-label .label {\n    font-size: 14px;\n}\n\n.widgets-category-section:not(:has(.widgets-panel-item)) {\n    display: none;\n}\n\n/*AI panel*/\n#settings_widgetsAi_content .ue-scrollable-content {\n    display: flex;\n    width: 100%;\n    flex-direction: column;\n}\n\n.ui-editor-widgets-ai-panel-control {\n    position: relative;\n    display: flex;\n    flex-direction: column;\n    height: 100%;\n}\n\n/*Editor color picker of a settings card in the chat: over the bottom of the chat, where its newest messages are;\n  the chat itself is a ChatKit iframe, so the picker cannot be placed next to the card control*/\n.widgets-settings-color-layer {\n    position: absolute;\n    bottom: 9px;\n    right: 9px;\n    left: 9px;\n    z-index: 2;\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    padding: 10px 12px;\n    border: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n    border-radius: 6px;\n    background: hsla(var(--ue-option-panel-background-color_h, 0),\n            var(--ue-option-panel-background-color_s, 0%),\n            var(--ue-option-panel-background-color_l, 100%),\n            var(--ue-option-panel-background-color_t, 1));\n    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.2);\n}\n\n/*The AI panel UI element is rendered in the ue-extension-input wrapper*/\n.ui-editor-widgets-ai-panel-control > ue-extension-input {\n    flex: 1 1 auto;\n    min-height: 0;\n}\n\n/*Zeplin: the data storage block opens right under the header, in place of the layouts strip; the chat stays under it.\n  The strip is only hidden, so it comes back as it was.*/\n.widgets-storage-block {\n    display: none;\n}\n\n.widgets-storage-block-open .widgets-layouts-strip-container,\n.widgets-storage-block-open .widgets-layout-question {\n    display: none;\n}\n\n.widgets-storage-block-open .widgets-storage-block {\n    display: block;\n    flex: 0 0 auto;\n    order: -1;\n}\n\n/*Zeplin: the block has the waves and the bottom line of the layouts strip it replaces*/\n.widgets-storage-block {\n    position: relative;\n    isolation: isolate;\n    border-bottom: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n}\n\n.widgets-storage-block::before {\n    z-index: -1;\n}\n\n/*Focused only to take Escape after the menu that opened it is closed*/\n.widgets-storage-block:focus {\n    outline: none;\n}\n\n#ui-editor-widgets-ai-panel-container {\n    height: calc(100% - 9px);\n    padding: 0px 9px;\n}\n\n.widgets-ai-panel-layout {\n    display: flex;\n    flex-direction: column;\n    height: 100%;\n}\n\n.widgets-ai-panel-layout .widgets-ai-disclaimer {\n    flex: 0 0 auto;\n}\n\n.widgets-ai-panel-layout .widgets-ai-disclaimer .ai-disclaimer-message {\n    padding: 10px 20px;\n}\n\n.widgets-ai-panel-layout .ai-disclaimer-short .ai-disclaimer-message {\n    /* Compact ChatKit already leaves 9px below its composer. */\n    padding-top: 0;\n    padding-bottom: 9px;\n}\n\n/*ChatKit supplies the space below the composer; the disclaimer supplies the panel's bottom inset.*/\n.widgets-ai-panel-layout #ui-editor-widgets-ai-panel-container {\n    flex: 1 0 220px;\n    height: auto;\n    min-height: 220px;\n    padding: 0 12px;\n}\n\n/*Zeplin: layouts strip — 15px 20px padding, 110x75 tiles 15px apart, waves in the background.\n  The waves sit on a wrapper: on the scrolling strip itself they would scroll away with the tiles.*/\n.widgets-layouts-strip-container {\n    position: relative;\n    flex: 0 0 auto;\n}\n\n.widgets-layouts-strip-container::before,\n.widgets-storage-block::before {\n    content: '';\n    position: absolute;\n    inset: 0;\n    pointer-events: none;\n    background-color: hsla(var(--ue-font-color_h, 0), var(--ue-font-color_s, 0%), var(--ue-font-color_l, 33.33%), 0.05);\n    -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='14'%3E%3Cpath d='M0 7C23 2 47 2 70 7S117 12 140 7' fill='none' stroke='%23000'/%3E%3C/svg%3E\") repeat;\n    mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='14'%3E%3Cpath d='M0 7C23 2 47 2 70 7S117 12 140 7' fill='none' stroke='%23000'/%3E%3C/svg%3E\") repeat;\n}\n\n.widgets-layouts-strip {\n    position: relative;\n    display: flex;\n    gap: 15px;\n    padding: 15px 20px;\n    overflow-x: auto;\n    overflow-y: hidden;\n    border-bottom: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n}\n\n.widgets-layouts-strip[hidden] {\n    display: none;\n}\n\n.widgets-layout-tile {\n    display: flex;\n    flex: 0 0 110px;\n    flex-direction: column;\n    gap: 7px;\n    padding: 0;\n    border: none;\n    background: none;\n    font: inherit;\n    text-align: center;\n    cursor: pointer;\n    color: hsla(var(--ue-font-color_h, 0), var(--ue-font-color_s, 0%), var(--ue-font-color_l, 33.33%), 0.85);\n}\n\n.widgets-layout-tile:disabled {\n    cursor: default;\n    opacity: 0.5;\n}\n\n.widgets-layout-tile__preview {\n    position: relative;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    height: 75px;\n    overflow: hidden;\n    border-radius: 10px;\n    background-color: hsla(var(--ue-option-panel-background-color_h, 0), var(--ue-option-panel-background-color_s, 0%), var(--ue-option-panel-background-color_l, 100%), var(--ue-option-panel-background-color_t, 1));\n}\n\n/*The tile border is a 2px inner shadow; an overlay keeps it above the thumbnail*/\n.widgets-panel-item .widgets-hovered-icon::after,\n.widgets-layout-tile__preview::after {\n    content: '';\n    position: absolute;\n    inset: 0;\n    border-radius: inherit;\n    pointer-events: none;\n    box-shadow: inset 0 0 0 2px var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n}\n\n.widgets-layout-tile__preview img {\n    width: 100%;\n    height: 100%;\n    object-fit: contain;\n}\n\n.widgets-layout-tile:not(:disabled):hover .widgets-layout-tile__preview::after {\n    box-shadow: inset 0 0 0 2px var(--ue-input-hover-color, rgba(0, 0, 0, 0.1));\n}\n\n.widgets-panel-item .block-thumb:hover:not(.disabled) .widgets-hovered-icon::after,\n.widgets-panel-item .ue-dragged-node-component > .block-thumb .widgets-hovered-icon::after,\n.widgets-layout-tile--selected .widgets-layout-tile__preview::after,\n.widgets-layout-tile--selected:not(:disabled):hover .widgets-layout-tile__preview::after {\n    box-shadow: inset 0 0 0 2px hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n}\n\n.widgets-layout-tile:focus-visible {\n    outline: none;\n}\n\n.widgets-layout-tile:focus-visible .widgets-layout-tile__preview {\n    outline: 2px solid hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    outline-offset: 1px;\n}\n\n.widgets-layout-tile__name {\n    display: -webkit-box;\n    overflow: hidden;\n    font-size: 12px;\n    line-height: 14px;\n    -webkit-line-clamp: 2;\n    -webkit-box-orient: vertical;\n}\n\n/*Question whether to carry design changes to the chosen layout; no Zeplin design yet*/\n.widgets-layout-question {\n    position: relative;\n    flex: 0 0 auto;\n    padding: 12px 36px 12px 12px;\n    border-bottom: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n    color: hsla(var(--ue-font-color_h, 0), var(--ue-font-color_s, 0%), var(--ue-font-color_l, 33.33%), var(--ue-font-color_t, 1));\n    font-size: 13px;\n    line-height: 18px;\n}\n\n.widgets-layout-question[hidden] {\n    display: none;\n}\n\n.widgets-layout-question__text {\n    margin: 0 0 10px;\n}\n\n.widgets-layout-question__actions {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 8px;\n}\n\n.widgets-layout-question__button,\n.widgets-layout-question__close {\n    border: 1px solid var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n    border-radius: 4px;\n    background: none;\n    color: inherit;\n    font: inherit;\n    cursor: pointer;\n}\n\n.widgets-layout-question__button {\n    padding: 5px 12px;\n}\n\n.widgets-layout-question__button--primary {\n    border-color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    background-color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    color: #ffffff;\n}\n\n.widgets-layout-question__close {\n    position: absolute;\n    top: 8px;\n    right: 8px;\n    width: 24px;\n    height: 24px;\n    padding: 0;\n    border: none;\n    font-size: 18px;\n    line-height: 24px;\n}\n\n.widgets-layout-question__button:hover,\n.widgets-layout-question__close:hover {\n    border-color: hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n}\n\n.widgets-layout-question__button:focus-visible,\n.widgets-layout-question__close:focus-visible {\n    outline: 2px solid hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    outline-offset: 1px;\n}\n\n/*Zeplin: layouts toggle in the settings panel header — a flat 34px icon button like its neighbours, the margin\n  stands for their 2px border wrapper; the pressed state is the editor's pressed button background*/\n.widgets-layouts-toggle {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    width: 34px;\n    height: 34px;\n    margin: 2px;\n    padding: 0;\n    border: none;\n    border-radius: 10px;\n    background: none;\n    cursor: pointer;\n}\n\n.widgets-layouts-toggle:hover {\n    background-color: hsla(var(--ue-secondary-color_h, 0), var(--ue-secondary-color_s, 0%), calc(var(--ue-secondary-color_l, 100%) - 2%), var(--ue-secondary-color_t, 1));\n}\n\n.widgets-layouts-toggle[aria-pressed=\"true\"] {\n    background-color: hsla(var(--ue-secondary-color_h, 0), calc(var(--ue-secondary-color_s, 0%) + 3%), calc(var(--ue-secondary-color_l, 100%) - 7%), var(--ue-secondary-color_t, 1));\n}\n\n/*Zeplin: while the strip is shown, the header line has an ear under the pressed toggle that points at it;\n  the same ear points at the panel menu toggle while the data storage block is open. The ear is the editor's\n  popover pointer in its own size, centered under the toggle (its static position in the flex container),\n  standing on the header line over the border and over the toggle, so its tip cuts into the toggle background.\n  The header is not a stacking context, the panel menu dropdown has to stay over the panel*/\nue-header-control-panel:has(.widgets-layouts-toggle, .widgets-panel-menu) {\n    position: relative;\n}\n\n.widgets-layouts-toggle-wrapper {\n    display: flex;\n    justify-content: center;\n}\n\n.widgets-header-ear {\n    display: none;\n    position: absolute;\n    bottom: -1px;\n    pointer-events: none;\n}\n\n.widgets-header-ear svg {\n    display: block;\n    width: 48px;\n    height: 14px;\n    fill: hsla(var(--ue-option-panel-background-color_h, 0),\n            var(--ue-option-panel-background-color_s, 0%),\n            var(--ue-option-panel-background-color_l, 100%),\n            var(--ue-option-panel-background-color_t, 1));\n    color: var(--ue-panels-border-color, rgba(0, 0, 0, 0.07));\n}\n\n.widgets-layouts-toggle[aria-pressed=\"true\"] ~ .widgets-header-ear,\n.widgets-panel-menu[data-storage-open=\"true\"] .widgets-header-ear {\n    display: block;\n}\n\n.widgets-layouts-toggle:focus-visible {\n    outline: 2px solid hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    outline-offset: -2px;\n}\n\n/*Zeplin: panel menu in the settings panel header — a flat icon button like the layouts toggle,\n  with a storage indicator dot: red while a needed storage is not chosen, green once it is.*/\n/*Not positioned and centered: the ear under the toggle takes its static position, see the layouts toggle ear*/\n.widgets-panel-menu {\n    display: flex;\n    justify-content: center;\n}\n\n.widgets-panel-menu__toggle {\n    position: relative;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    width: 34px;\n    height: 34px;\n    margin: 2px;\n    padding: 0;\n    border: none;\n    border-radius: 10px;\n    background: none;\n    cursor: pointer;\n}\n\n.widgets-panel-menu__toggle:hover,\n.widgets-panel-menu__toggle[aria-expanded=\"true\"] {\n    background-color: hsla(var(--ue-secondary-color_h, 0), var(--ue-secondary-color_s, 0%), calc(var(--ue-secondary-color_l, 100%) - 2%), var(--ue-secondary-color_t, 1));\n}\n\n.widgets-panel-menu__toggle:focus-visible {\n    outline: 2px solid hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    outline-offset: -2px;\n}\n\n.widgets-panel-menu[data-storage-state=\"missing\"] .widgets-panel-menu__toggle::after,\n.widgets-panel-menu[data-storage-state=\"chosen\"] .widgets-panel-menu__toggle::after {\n    content: '';\n    position: absolute;\n    top: 4px;\n    right: 4px;\n    width: 6px;\n    height: 6px;\n    border-radius: 50%;\n}\n\n.widgets-panel-menu[data-storage-state=\"missing\"] .widgets-panel-menu__toggle::after {\n    background-color: hsla(var(--ue-danger-color_h, 2), var(--ue-danger-color_s, 77%), var(--ue-danger-color_l, 64%), var(--ue-danger-color_t, 1));\n}\n\n.widgets-panel-menu[data-storage-state=\"chosen\"] .widgets-panel-menu__toggle::after {\n    background-color: hsla(var(--ue-success-color_h, 129), var(--ue-success-color_s, 60%), var(--ue-success-color_l, 50%), var(--ue-success-color_t, 1));\n}\n\n/*Fixed, so the settings panel header does not clip it; the items take the editor's .menu look*/\n.widgets-panel-menu__dropdown {\n    position: fixed;\n    z-index: 1000;\n    width: 220px;\n    border-radius: 10px;\n    background-color: hsla(var(--ue-option-panel-background-color_h, 0), var(--ue-option-panel-background-color_s, 0%), var(--ue-option-panel-background-color_l, 100%), var(--ue-option-panel-background-color_t, 1));\n    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);\n}\n\n.widgets-panel-menu__dropdown[hidden] {\n    display: none;\n}\n\n.widgets-panel-menu__dropdown .menu {\n    grid-template-columns: minmax(0, 1fr);\n}\n\n.widgets-panel-menu__dropdown .menu-item {\n    width: 100%;\n    min-width: 0;\n    border: none;\n    background: none;\n    color: inherit;\n    text-align: left;\n}\n\n.widgets-panel-menu__dropdown .menu-item[hidden] {\n    display: none;\n}\n\n.widgets-panel-menu__dropdown .menu-item:disabled {\n    opacity: 0.5;\n    cursor: default;\n}\n\n.widgets-panel-menu__dropdown .menu-item:focus-visible {\n    outline: 2px solid hsla(var(--ue-primary-color_h, 129), var(--ue-primary-color_s, 60%), var(--ue-primary-color_l, 50%), 1);\n    outline-offset: -2px;\n}\n\n.widgets-panel-menu__dropdown .menu-item-text {\n    flex: 1 1 auto;\n    min-width: 0;\n}\n\n.widgets-panel-menu__storage-name {\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis;\n    font-size: 12px;\n    line-height: 16px;\n    color: hsla(var(--ue-font-color_h, 0), var(--ue-font-color_s, 0%), var(--ue-font-color_l, 33.33%), 0.6);\n}\n\n.widgets-panel-menu[data-storage-state=\"missing\"] .widgets-panel-menu__storage-icon {\n    color: hsla(var(--ue-danger-color_h, 2), var(--ue-danger-color_s, 77%), var(--ue-danger-color_l, 64%), var(--ue-danger-color_t, 1));\n}\n\n.widgets-panel-menu[data-storage-state=\"chosen\"] .widgets-panel-menu__storage-icon {\n    color: hsla(var(--ue-success-color_h, 129), var(--ue-success-color_s, 60%), var(--ue-success-color_l, 50%), var(--ue-success-color_t, 1));\n}\n";
 // first-party-extensions/widgets-panel/src/panel/widgetCategories.js
 var DEFAULT_CATEGORY_ID = "UTILITY_CONTENT";
 var WIDGET_CATEGORIES = [
@@ -35787,6 +37606,7 @@ var SETTINGS_CONTROL_CHANGE_ACTION = "settings_control_change";
 var SETTINGS_CONTROL_STEP_ACTION = "settings_control_step";
 var SETTINGS_COLOR_PICK_ACTION = "settings_color_pick";
 var SETTINGS_VALUE_UPDATED_ACTION = "settings_value_updated";
+var SETTINGS_LAYOUT_CHANGED_ACTION = "settings_layout_changed";
 var SETTINGS_VALUE_TYPE = Object.freeze({
 	BOOLEAN: "boolean",
 	NUMBER: "number",
@@ -36184,12 +38004,15 @@ var AiPanelUiElementBuilder = class {
 			setValue(widgetBlockNodeConfig) {
 				widgetBlockNodeConfig = typeof widgetBlockNodeConfig === "string" ? JSON.parse(widgetBlockNodeConfig) : widgetBlockNodeConfig;
 				const blockUUID = WidgetsBlockConfigUtils.getBlockUUID(widgetBlockNodeConfig);
-				if (!WidgetsBlockConfigUtils.isSameWidget({
+				const blockChanged = !WidgetsBlockConfigUtils.isSameWidget({
 					currentConfig: this.getValue(),
 					newConfig: widgetBlockNodeConfig
-				})) {
+				});
+				if (blockChanged) {
 					this.closeLayoutQuestion();
 					this.resetSettingsControls(WidgetsBlockConfigUtils.getBlockUUID(this.getValue()));
+					this.settingsLayout = void 0;
+					this.settingsInvalidation = void 0;
 					this.subscribeToLayoutsState(WidgetsBlockConfigUtils.getBlockUUID(this.getValue()), blockUUID);
 					this.subscribeToMenuState(WidgetsBlockConfigUtils.getBlockUUID(this.getValue()), blockUUID);
 					this.chatKitSdk.initPanel({
@@ -36203,13 +38026,46 @@ var AiPanelUiElementBuilder = class {
 						}
 					});
 				}
+				const previousLayout = this.getSettingsLayout();
 				this.nodeConfig = { ...widgetBlockNodeConfig };
+				if (previousLayout !== this.getSettingsLayout()) {
+					this.resetSettingsControls(blockUUID);
+					if (this.aiResponseInProgress) this.settingsChanges.hold();
+				}
+				if (blockChanged && this.hasLayoutsStrip()) this.syncSettingsLayout(LayoutsStripState.getAppliedLayout(blockUUID));
 				this.updateLayoutsStrip();
+			}
+			getSettingsLayout() {
+				return this.hasLayoutsStrip() ? resolveSelectedLayoutId(this.layouts, this.getDomainModelRevision()) : void 0;
+			}
+			syncSettingsLayout(layout) {
+				const previousLayout = this.settingsLayout;
+				this.settingsLayout = layout;
+				if (!previousLayout || !layout || previousLayout === layout || !this.chatKitSdk.getThreadId()) return;
+				const layoutAliases = findWidgetLayout(this.layouts, layout)?.aliases ?? [];
+				const previousAliases = findWidgetLayout(this.layouts, previousLayout)?.aliases ?? [];
+				const invalidation = this.chatKitSdk.sendCustomAction({
+					type: SETTINGS_LAYOUT_CHANGED_ACTION,
+					payload: {
+						previousLayout,
+						...layoutAliases.length || previousAliases.length ? {
+							layout,
+							layoutAliases
+						} : {}
+					}
+				});
+				this.settingsInvalidation = invalidation;
+				invalidation.finally(() => {
+					if (this.settingsInvalidation === invalidation) this.settingsInvalidation = void 0;
+				});
 			}
 			subscribeToLayoutsState(previousBlockUUID, blockUUID) {
 				this.unsubscribeLayoutsState?.();
 				LayoutsStripState.setAiResponding(previousBlockUUID, false);
-				this.unsubscribeLayoutsState = this.hasLayoutsStrip() ? LayoutsStripState.subscribe(blockUUID, () => this.updateLayoutsStrip()) : void 0;
+				this.unsubscribeLayoutsState = this.hasLayoutsStrip() ? LayoutsStripState.subscribe(blockUUID, () => {
+					this.syncSettingsLayout(LayoutsStripState.getAppliedLayout(blockUUID));
+					this.updateLayoutsStrip();
+				}) : void 0;
 			}
 			/**
 			* The panel menu sends its prompts to this chat and opens the data storage block over it.
@@ -36285,15 +38141,16 @@ var AiPanelUiElementBuilder = class {
 			updateLayoutsStrip() {
 				if (!this.hasLayoutsStrip() || !this.layoutTiles) return;
 				const blockUUID = WidgetsBlockConfigUtils.getBlockUUID(this.getValue());
-				const selectedLayoutId = resolveSelectedLayoutId(this.layouts, WidgetsBlockConfigUtils.getJsonConfig(this.getValue()));
+				const jsonConfig = WidgetsBlockConfigUtils.getJsonConfig(this.getValue());
+				const selectedLayoutId = resolveSelectedLayoutId(this.layouts, jsonConfig);
 				const busy = LayoutsStripState.isBusy(blockUUID);
 				this.layoutsStrip.hidden = !blockUUID || LayoutsStripState.isCollapsed(blockUUID);
 				this.layoutsStrip.setAttribute("aria-busy", `${busy}`);
-				this.layoutTiles.forEach((tile) => {
+				this.layoutTiles.forEach((tile, index) => {
 					const selected = tile.dataset.layoutId === selectedLayoutId;
 					tile.setAttribute("aria-checked", `${selected}`);
 					tile.classList.toggle("widgets-layout-tile--selected", selected);
-					tile.disabled = busy;
+					tile.disabled = busy || !supportsCurrentPlans(this.layouts[index], jsonConfig);
 				});
 			}
 			renderLayoutQuestion() {
@@ -36374,7 +38231,8 @@ var AiPanelUiElementBuilder = class {
 			}
 			planLayoutSwitch(blockUUID, layoutId) {
 				const jsonConfig = WidgetsBlockConfigUtils.getJsonConfig(this.getValue());
-				if (resolveSelectedLayoutId(this.layouts, jsonConfig) === layoutId) return;
+				const layout = this.layouts.find((item) => item.id === layoutId);
+				if (!layout || !supportsCurrentPlans(layout, jsonConfig) || resolveSelectedLayoutId(this.layouts, jsonConfig) === layoutId) return;
 				return planLayoutSwitch({
 					layouts: this.layouts,
 					jsonConfig,
@@ -36435,6 +38293,9 @@ var AiPanelUiElementBuilder = class {
 			* Actions of the settings cards the assistant shows in the chat; the model is not run for them.
 			*/
 			onWidgetAction(action, widgetItem) {
+				const layout = this.getSettingsLayout();
+				const cardLayout = action?.payload?.layout;
+				if (this.settingsInvalidation || layout !== this.settingsLayout || layout && cardLayout !== void 0 && findWidgetLayout(this.layouts, cardLayout)?.id !== layout) return;
 				handleSettingsControlAction(action, widgetItem?.id, {
 					onChange: (change) => this.settingsChanges.push(change),
 					onStep: (change) => this.stepSettingsControl(change),
@@ -36497,7 +38358,11 @@ var AiPanelUiElementBuilder = class {
 				});
 			}
 			getDomainModelRevision() {
-				return WidgetsBlockConfigUtils.getJsonConfig(this.getValue());
+				const blockUUID = WidgetsBlockConfigUtils.getBlockUUID(this.getValue());
+				if (!blockUUID) return;
+				const node = WidgetsBlockConfigUtils.findWidgetBlock(this.api.getDocumentRootHtmlNode(), blockUUID);
+				if (!node) return;
+				return LayoutsStripState.getPendingWidgetConfig(blockUUID) ?? WidgetsBlockConfigUtils.getJsonConfig(node.getNodeConfig());
 			}
 			getChatkitTheme(container) {
 				return createChatKitTheme(createEditorThemeVariableReader(this.api.getEditorConfig()?.editorThemeVariables, container));
@@ -36548,6 +38413,7 @@ var SETTINGS_COLOR_CLOSE = "settingsColorClose";
 var AI_PANEL_CONTROL_ID = "widgets-ai-panel-control";
 var AiPanelControlBuilder = class {
 	static buildControl(widgetConfig) {
+		const layouts = getWidgetLayouts(widgetConfig);
 		return class extends Control {
 			getId() {
 				return `${AI_PANEL_CONTROL_ID}_${widgetConfig.widgetId}`;
@@ -36584,7 +38450,8 @@ var AiPanelControlBuilder = class {
 					const isLayoutChange = LayoutsStripState.isLayoutChange(blockUUID, updatedNodeConfigStr);
 					const change = isLayoutChange ? "layout has been changed" : "widget has been updated";
 					let applied = false;
-					LayoutsStripState.startWidgetChange(blockUUID, updatedNodeConfigStr);
+					const request = Symbol();
+					LayoutsStripState.startWidgetChange(blockUUID, request, WidgetsBlockConfigUtils.getJsonConfig(updatedNodeConfig));
 					try {
 						applied = await WidgetService.applyWidgetModification({
 							updatedNodeConfig,
@@ -36593,14 +38460,14 @@ var AiPanelControlBuilder = class {
 							documentModifier: this.api.getDocumentModifier(),
 							node,
 							versionHistoryMessage: `"${this.api.translate(widgetConfig.name)}" ${this.api.translate(change)}`,
-							isActual: () => LayoutsStripState.isLatestWidgetChange(blockUUID, updatedNodeConfigStr)
+							isActual: () => LayoutsStripState.isLatestWidgetChange(blockUUID, request)
 						});
 					} catch (e) {
 						if (!isLayoutChange) throw e;
 						console.error("Failed to apply widget layout:", e);
 						node === this.node && this.api.updateValues({ "widgetAiPanel": node.getNodeConfig() });
 					} finally {
-						LayoutsStripState.finishWidgetChange(blockUUID, updatedNodeConfigStr);
+						LayoutsStripState.finishWidgetChange(blockUUID, request);
 						LayoutsStripState.settleLayoutSettings(blockUUID, updatedNodeConfigStr, applied);
 						isLayoutChange && LayoutsStripState.finishLayoutChange(blockUUID, updatedNodeConfigStr);
 					}
@@ -36632,6 +38499,10 @@ var AiPanelControlBuilder = class {
 					"widgetAiPanel": nodeConfig,
 					...widgetConfig.hasDataService ? { "dataService": WidgetsBlockConfigUtils.getAmpServiceUrl(nodeConfig) } : {}
 				});
+				if (hasLayoutsStrip(layouts)) {
+					const layout = resolveSelectedLayoutId(layouts, WidgetsBlockConfigUtils.getJsonConfig(nodeConfig));
+					LayoutsStripState.setAppliedLayout(this.getBlockUUID(), layout);
+				}
 			}
 			onDestroy() {
 				this.unsubscribeSettingsColorPicker?.();
@@ -37136,28 +39007,27 @@ var uk_default = {
 // first-party-extensions/widgets-panel/src/i18n/LocalizationBuilder.js
 var LocalizationBuilder = class {
 	static buildLocalization(widgetsConfig) {
-		const localizations = {
-			"cs": cs_default,
-			"de": de_default,
-			"en": en_default,
-			"es": es_default,
-			"fr": fr_default,
-			"it": it_default,
-			"pt-br": pt_br_default,
-			"ru": ru_default,
-			"tr": tr_default,
-			"uk": uk_default
-		};
-		widgetsConfig.forEach((widgetConfig) => {
-			if (widgetConfig.translations) for (const key in widgetConfig.translations) {
-				const langTranslations = widgetConfig.translations[key];
-				if (langTranslations && typeof langTranslations === "object") localizations[key] = {
-					...localizations[key] || {},
-					...langTranslations
-				};
-			}
-		});
-		return localizations;
+		const localizations = /* @__PURE__ */ new Map([
+			["cs", cs_default],
+			["de", de_default],
+			["en", en_default],
+			["es", es_default],
+			["fr", fr_default],
+			["it", it_default],
+			["pt-br", pt_br_default],
+			["ru", ru_default],
+			["tr", tr_default],
+			["uk", uk_default]
+		]);
+		const entriesByLanguage = /* @__PURE__ */ new Map();
+		for (const { translations } of widgetsConfig) for (const [language, translationsForLanguage] of Object.entries(translations || {})) {
+			if (!translationsForLanguage || typeof translationsForLanguage !== "object") continue;
+			if (!entriesByLanguage.has(language)) entriesByLanguage.set(language, Object.entries(localizations.get(language) || {}));
+			const entries = entriesByLanguage.get(language);
+			for (const entry of Object.entries(translationsForLanguage)) entries.push(entry);
+		}
+		for (const [language, entries] of entriesByLanguage) localizations.set(language, Object.fromEntries(entries));
+		return Object.fromEntries(localizations);
 	}
 };
 // first-party-extensions/widgets-panel/src/controls/LayoutsToggleUiElement.js
@@ -37629,6 +39499,7 @@ var extensionsMap = {
 	hiddenModificationTabExtension: hidden_modification_extension_default,
 	modulesPanelTabExtension: modules_panel_tab_extension_default,
 	structureWithCustomMarkupExtension: block_extension_custom_markup_default,
+	legacyCompositionExtension,
 	imageMarginsControlExtension: control_extension_builtInImageMargins_default,
 	imageAlignmentControlExtension: control_extension_builtInImageAlignment_default,
 	textPaddingsControlExtension: control_extension_builtInTextPaddings_default,
@@ -37650,6 +39521,9 @@ var extensionsMap = {
 	gitSample_10_built_in_controls: extension_default,
 	customProductButtons: block_extension_custom_product_buttons_default,
 	esColumnsBlock: block_extension_es_columns_default,
+	esDiscountBlock: block_extension_es_discount_default,
+	esPriceBlock: block_extension_es_price_default,
+	esProductsBlock: block_extension_es_products_default,
 	getSample_externalImageGalleryTab: extension$4
 };
 export { extensionsMap as default };
